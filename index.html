@@ -2499,7 +2499,6 @@ function render() {
               <h1 class="cover-title-ko">준의 서재</h1>
             </div>
             <div class="cover-caption-en">ESSAYS, POEMS &amp; JOURNALISM</div>
-            <div class="cover-menu-hint">양옆 메뉴를 눌러 이동하세요</div>
             <div class="cover-award-line"><span class="award-star">✦</span><span>제41회 현대계간문학 신인문학상 수필부문 당선</span><span class="award-star">✦</span></div>
           </div>
         </div>
@@ -2653,24 +2652,24 @@ function render() {
           <span class="section-meta">PROFILE · 장동준</span>
         </header>
 
-        <section class="author-hero">
-          <img src="jun-portrait.png" class="author-avatar-lg" alt="장동준 작가님 일러스트">
-          <h1 class="author-name">장동준</h1>
-          <div class="author-sub">1961년 의정부 生 · 수필가 · 실버넷뉴스 기자</div>
-        </section>
-
-        <section class="info-card">
-          <div class="info-row"><span class="info-lbl">소개</span><span>평생 금융 현장에서 숫자와 사람을 마주했습니다.<br>근면과 성실을 삶의 원칙으로 삼아 온 그는, 익숙함에 안주하지 않고 끊임없이 배우는 사람입니다.<br>일상의 작은 순간에서도 의미를 찾고 깊이 사유하며 글을 빚습니다.<br><br>제41회 현대계간문학 신인문학상 수필 부문으로 등단했으며,<br>현재 실버넷뉴스 기자로 활동하며 시와 수필에 사람과 세상을 향한 따뜻한 시선을 담고 있습니다.</span></div>
-          <div class="info-row"><span class="info-lbl">활동</span><span>詩人모임 〈강남글숲〉 회원 · 실버넷뉴스 기자</span></div>
-          <div class="info-row"><span class="info-lbl">대표작</span><span>〈어머니의 걸레질〉, 〈돈의 얼굴〉, 〈하늘을 꿈꾸던 소년, 다른 항로를 날다〉, 〈심연의 꽃〉</span></div>
-        </section>
-
-        <div class="author-tabs" role="tablist" aria-label="수상 기록 및 당선소감·심사평">
+        <div class="author-tabs" role="tablist" aria-label="수상 기록 및 당선소감·심사평" style="margin-bottom:18px;">
           <button type="button" class="author-tab ${curTab==='award'?'active':''}" data-atab="award">수상 기록</button>
           <button type="button" class="author-tab ${curTab==='review'?'active':''}" data-atab="review">당선소감 · 심사평</button>
         </div>
 
         ${curTab === 'award' ? `
+          <section class="author-hero">
+            <img src="jun-portrait.png" class="author-avatar-lg" alt="장동준 작가님 일러스트">
+            <h1 class="author-name">장동준</h1>
+            <div class="author-sub">1961년 의정부 生 · 수필가 · 실버넷뉴스 기자</div>
+          </section>
+
+          <section class="info-card">
+            <div class="info-row"><span class="info-lbl">소개</span><span>평생 금융 현장에서 숫자와 사람을 마주했습니다.<br><br>일상의 작은 순간에서도 의미를 찾고 깊이 사유하며 글을 빚습니다.<br><br>제41회 현대계간문학 신인문학상 수필 부문으로 등단했으며, 현재 실버넷뉴스 기자로 활동하며 시와 수필에 사람과 세상을 향한 따뜻한 시선을 담고 있습니다.</span></div>
+            <div class="info-row"><span class="info-lbl">활동</span><span>詩人모임 〈강남글숲〉 회원 · 실버넷뉴스 기자</span></div>
+            <div class="info-row"><span class="info-lbl">대표작</span><span>〈어머니의 걸레질〉, 〈돈의 얼굴〉, 〈하늘을 꿈꾸던 소년, 다른 항로를 날다〉, 〈심연의 꽃〉</span></div>
+          </section>
+
           <section class="info-card" style="border-color:rgba(158,132,82,0.55);background:var(--surface);">
             <div class="info-row"><span class="info-lbl">수상</span><span style="font-weight:700;color:var(--ink);">제41회 현대계간문학 신인문학상 수필부문 당선</span></div>
             <div class="info-row"><span class="info-lbl">등단패</span><span>제26-13호 · 성명 장동준</span></div>
