@@ -232,9 +232,9 @@ body {
 .cover-orbit-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: 96px 1fr 96px;
+  grid-template-columns: 104px 1fr 104px;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .cover-side-col {
@@ -515,8 +515,8 @@ body {
 
 .circle-num {
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
   border: 1px solid var(--line-strong);
   display: inline-flex;
@@ -1537,7 +1537,7 @@ body {
   </button>
   <button type="button" class="bnav-btn" data-nav="author">
     <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
-    <span>작가소개</span>
+    <span>작가 소개</span>
   </button>
   <button type="button" class="bnav-btn" data-nav="guestbook">
     <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
@@ -2098,7 +2098,7 @@ function render() {
               </button>
               <button type="button" class="cover-menu-btn left m-amber" id="sideAuthorBtn">
                 <span class="cover-menu-en"><i class="menu-dot"></i>03. PROFILE</span>
-                <span class="cover-menu-ko">작가소개<span class="menu-chev">›</span></span>
+                <span class="cover-menu-ko">작가 소개<span class="menu-chev">›</span></span>
               </button>
             </div>
 
@@ -2164,19 +2164,19 @@ function render() {
               </div>
               <span class="index-arrow">→</span>
             </button>
-            <button type="button" class="index-row" id="idxAwardBtn">
+            <button type="button" class="index-row" id="idxAuthorBtn">
               <span class="circle-num">4</span>
               <div class="index-body">
-                <span class="index-label">수상 · 방명록</span>
-                <span class="index-sub">2026.09 신인문학상 시상날 사진 3장 · 응원 ${wishes.length}개</span>
+                <span class="index-label">작가 소개</span>
+                <span class="index-sub">장동준 · 수필가 · 실버넷뉴스 기자 · 수상 기록</span>
               </div>
               <span class="index-arrow">→</span>
             </button>
-            <button type="button" class="index-row" id="idxAuthorBtn">
+            <button type="button" class="index-row" id="idxAwardBtn">
               <span class="circle-num">5</span>
               <div class="index-body">
-                <span class="index-label">작가 소개</span>
-                <span class="index-sub">장동준 · 수필가 · 실버넷뉴스 기자</span>
+                <span class="index-label">방명록</span>
+                <span class="index-sub">2026.09 신인문학상 시상날 사진 3장 · 응원 ${wishes.length}개</span>
               </div>
               <span class="index-arrow">→</span>
             </button>
