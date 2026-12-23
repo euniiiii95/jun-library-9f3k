@@ -696,6 +696,28 @@ body {
 }
 
 /* ---------- Work List ---------- */
+.sort-row {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: -4px 0 12px;
+}
+.sort-pill {
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sort-pill.active {
+  background: #141414;
+  border-color: #141414;
+  color: #F6F4EF;
+}
 .work-list {
   display: flex;
   flex-direction: column;
@@ -2773,28 +2795,34 @@ function render() {
             <div class="lit-doc-body">
               <p>어떤 봄은 스무 살에 오고 어떤 봄은 예순다섯에 오기도 하는 모양입니다. 30여 년 동안 금융기관에서 정신없이 근무하고 은퇴를 맞이해 삶의 속도가 느려졌습니다.</p>
               <p>전에는 목적지를 향해 걸었다면, 이제는 길가의 꽃도 보고, 오래된 나무도 보고, 풍경을 바라보는 제 마음도 들여다보게 되었습니다. 이제 지나온 삶을 뒤돌아보며 글로 정리할 때가 되었다는 생각이 들었습니다.</p>
-              <p>그 길에서 강남 시니어플라자 수필반에서 만난 설경 김영월 지도교수님과의 인연은 내면에 묻어 둔 문학을 향한 꿈을 이루게 된 계기가 되었습니다. 현대계간문학(가을호) 신인상 공모에 제출한 작품 2편은 “어머니의 걸레질”에서 어머니가 걸레를 다시 드셨을 때 그 모습이 제게 한 편의 글이 되었고, 지인 부친의 돈에 대한 모습은 세상을 좀 더 깊은 눈으로 바라볼 수 있는 “돈의 얼굴”이 되었습니다.</p>
+              <p>그 길에서 강남 시니어플라자 수필반에서 만난 설경 김영월 지도교수님과의 인연은 내면에 묻어 둔 문학을 향한 꿈을 이루게 된 계기가 되었습니다.</p>
+              <p>현대계간문학(가을호) 신인상 공모에 제출한 작품 2편 중 ‘어머니의 걸레질’은 어머니가 걸레를 다시 드셨을 때의 모습이 제게 한 편의 글이 되었고, ‘돈의 얼굴’은 지인 부친의 돈에 대한 모습에서 세상을 좀 더 깊은 눈으로 바라보게 되어 탄생했습니다.</p>
               <p>부족한 글을 따뜻한 눈으로 읽어 주시고 등단의 자리를 허락해 주신 현대계간문학 심사위원님들께 깊이 감사드립니다.</p>
               <p>이번 신인상은 저에게 ‘잘했다’는 상이 아니라 ‘이제부터 잘 써 보라’는 숙제를 받은 것 같습니다.<br>기쁘면서도 어깨가 무겁습니다. 그래도 이 숙제는 평생 즐겁게 해 보고 싶습니다.</p>
-              <p>다시 한번 제 부족한 글에 애정과 격려를 보내 주신 설경 선생님과 수필쓰기반 문우님들께 고개 숙여 인사드립니다.<br>글쓰기를 항상 응원해 준 아내를 비롯한 사랑하는 아들, 딸과 사위에게도 감사합니다.</p>
+              <p>다시 한번 제 부족한 글에 애정과 격려를 보내 주신 설경 선생님과 수필쓰기반 문우님들께 고개 숙여 인사드립니다.</p>
+              <p>글쓰기를 항상 응원해 준 아내를 비롯한 사랑하는 아들, 딸과 사위에게도 감사합니다.</p>
             </div>
           </article>
 
           <article class="lit-doc-card">
             <div class="lit-doc-kicker">JUDGES’ REVIEW · 《현대계간문학》 수록</div>
             <h2 class="lit-doc-title">심사평</h2>
-            <div class="lit-doc-sub">장동준 신인문학상 수필 부문 응모작</div>
+            <div class="lit-doc-sub">장동준 신인문학상 수필부문 응모작</div>
             <div class="lit-doc-body">
-              <p>장동준 님의 작품 ‘어머니의 걸레질’과 ‘돈의 얼굴’ 2편을 신인 문학상 당선작으로 한다.</p>
-              <p>수필은 인생과 사물을 통한 깊은 사색의 결과물이다. 예리한 관찰자의 눈으로 일상의 삶에서 건져 올리는 보석 같은 의미 부여이다. 곧 타인의 생각이 아닌 나의 생각을 숙성 과정을 통해 얻어내는 공감대의 형성이다. 이로써 나를 떠난 글은 독자들에게 가만히 마음의 촉을 터치하는 감동의 손길로 다가설 수 있다.</p>
-              <p>어머니의 걸레질은 우리 민족 이산의 아픔과 어머니의 사랑을 그린 작품이다. 얼마나 많은 한민족이 조국의 분단으로 인한 비극과 고통을 70여 년이 지나도록 겪어 내야 하는 안타까운 현실이다. 작가의 어머니도 고향에 두고 온 가족을 그리워하면서도 일상의 걸레질을 통해 이산의 아픔을 잊으려 몸부림치며 사랑을 표현한다. 결국 치매라는 병을 앓게 되지만 다시 그 걸레질이란 일상을 회복함으로 마음의 치유에 다가선다.</p>
+              <p>장동준 님의 작품 ‘어머니의 걸레질’과 ‘돈의 얼굴’ 2편을 신인문학상 당선작으로 선정합니다.</p>
+              <p>수필은 인생과 사물을 통한 깊은 사색의 결과물입니다. 예리한 관찰자의 눈으로 일상의 삶에서 건져 올리는 보석 같은 의미 부여이며, 곧 타인의 생각이 아닌 나의 생각을 숙성 과정을 통해 얻어내는 공감대의 형성입니다.</p>
+              <p>이로써 나를 떠난 글은 독자들에게 가만히 마음의 촉을 터치하는 감동의 손길로 다가설 수 있습니다.</p>
+              <p>‘어머니의 걸레질’은 우리 민족 이산의 아픔과 어머니의 사랑을 그린 작품입니다. 얼마나 많은 한민족이 조국의 분단으로 인한 비극과 고통을 70여 년이 지나도록 겪어 내야 하는 안타까운 현실입니까.</p>
+              <p>작가의 어머니도 고향에 두고 온 가족을 그리워하면서도 일상의 걸레질을 통해 이산의 아픔을 잊으려 몸부림치며 사랑을 표현합니다. 결국 치매라는 병을 앓게 되지만, 다시 그 걸레질이란 일상을 회복함으로써 마음의 치유에 다가섭니다.</p>
               <blockquote class="lit-doc-quote">
-                ‘어머니가 닦고 계신 것은 마룻바닥이 아니었다. 병으로 끊어진 시간과 흐려진 기억 사이에서 어머니는 자신이 살아 온 삶을 다시 이어 붙이고 계셨다.’<br>
-                ‘분단이 민족의 이산이라면 치매는 가족의 이산이다. 그러나 사랑은 그 어떤 철책보다 강하다’<br>
-                <span style="font-size:12.5px;color:var(--soft);">— 본문 작품 중 일부</span>
+                “어머니가 닦고 계신 것은 마룻바닥이 아니었다. 병으로 끊어진 시간과 흐려진 기억 사이에서 어머니는 자신이 살아온 삶을 다시 이어 붙이고 계셨다.”<br><br>
+                “분단이 민족의 이산이라면 치매는 가족의 이산이다. 그러나 사랑은 그 어떤 철책보다 강하다.”<br>
+                <span style="display:inline-block;margin-top:6px;font-size:12.5px;color:var(--soft);">— 본문 작품 중 일부</span>
               </blockquote>
-              <p>‘돈의 얼굴’은 작가가 평생 금융인 생활을 통해 돈과 함께해 온 체험에서 터득한 사유의 결과물이다. 자본주의 시대에서 물고기가 물을 떠나 살 수 없듯이 사람도 돈을 떠나 삶을 영위할 수 없다. 돈의 가치는 긍정과 부정의 양면성을 지닌다. 돈을 버는 것 못지않게 어떻게 돈을 바라보고 잘 쓰느냐가 중요하다. 작가가 깨달은 돈에 대한 사유는 나의 삶을 편리하게 해 주고 무엇보다 싫은 일을 하지 않아도 되는 자유이면 충분하다고 한다. 얼마나 많은 사람이 돈의 노예가 되어 참된 삶의 가치를 잃어버리고 살아가고 있는지 깨닫게 한다. 황금만능주의 세상에서 독자들에게 한 번쯤 자신의 경제 관념을 돌아보게 하는 수작이다.</p>
-              <p>다시 한번 수필 문학을 통해 장동준 님이 인생 후반부가 풍성해지기를 바랍니다. 프로 작가라는 등단 과정을 거쳐 더욱 노력하는 작가, 역량 있는 작가로 성장할 수 있는 가능성을 기대하며 문단의 새 식구가 된 것을 환영하고 축하드립니다.</p>
+              <p>‘돈의 얼굴’은 작가가 평생 금융인 생활을 통해 돈과 함께해 온 체험에서 터득한 사유의 결과물입니다. 자본주의 시대에서 물고기가 물을 떠나 살 수 없듯이 사람도 돈을 떠나 삶을 영위할 수 없습니다. 돈의 가치는 긍정과 부정의 양면성을 지니며, 돈을 버는 것 못지않게 어떻게 돈을 바라보고 잘 쓰느냐가 중요합니다.</p>
+              <p>작가가 깨달은 돈에 대한 사유는 “나의 삶을 편리하게 해 주고 무엇보다 싫은 일을 하지 않아도 되는 자유이면 충분하다”고 합니다. 얼마나 많은 사람이 돈의 노예가 되어 참된 삶의 가치를 잃어버리고 살아가고 있는지 깨닫게 하며, 황금만능주의 세상에서 독자들에게 한 번쯤 자신의 경제 관념을 돌아보게 하는 수작입니다.</p>
+              <p>다시 한번 수필 문학을 통해 장동준 님의 인생 후반부가 풍성해지기를 바랍니다.</p>
+              <p>프로 작가라는 등단 과정을 거쳐 더욱 노력하는 작가, 역량 있는 작가로 성장할 수 있는 가능성을 기대하며 문단의 새 식구가 된 것을 환영하고 축하드립니다.</p>
             </div>
             <div class="judges-box">
               <div class="judges-box-title">[심사위원]</div>
@@ -2884,7 +2912,24 @@ function render() {
   if (state.view === 'list') {
     const isLit = (state.genre === 'poem' || state.genre === 'novel');
     const meta = GENRE_META[state.genre] || GENRE_META.novel;
-    const list = works.filter(w => w.genre === state.genre);
+    const sortMode = state.listSort === 'best' ? 'best' : 'latest';
+    const rawList = works.filter(w => w.genre === state.genre);
+    const getYearNum = (w) => {
+      const m = String(formatYear(w.date) || '').match(/(\d{4})/);
+      return m ? Number(m[1]) : 0;
+    };
+    const list = isLit ? rawList.slice().sort((a, b) => {
+      const la = getLikes(a.id);
+      const lb = getLikes(b.id);
+      const ya = getYearNum(a);
+      const yb = getYearNum(b);
+      if (sortMode === 'best') {
+        if (lb !== la) return lb - la;
+        return yb - ya;
+      }
+      if (yb !== ya) return yb - ya;
+      return lb - la;
+    }) : rawList;
     root.innerHTML = `
       <main class="page-shell">
         <header class="top-bar">
@@ -2895,6 +2940,10 @@ function render() {
           <div class="lit-tabs" role="tablist" aria-label="시/수필 갈래">
             <button type="button" class="lit-tab ${state.genre==='novel'?'active':''}" data-genre="novel">수필 (${counts.novel})</button>
             <button type="button" class="lit-tab ${state.genre==='poem'?'active':''}" data-genre="poem">시 (${counts.poem})</button>
+          </div>
+          <div class="sort-row" role="tablist" aria-label="정렬 방식">
+            <button type="button" class="sort-pill ${sortMode==='latest'?'active':''}" data-sort="latest">최신순</button>
+            <button type="button" class="sort-pill ${sortMode==='best'?'active':''}" data-sort="best">베스트순</button>
           </div>
         ` : ''}
 
@@ -2927,6 +2976,7 @@ function render() {
     syncBottomNav();
     root.querySelector('#toCover').addEventListener('click', () => go('cover'));
     root.querySelectorAll('[data-genre]').forEach(btn => btn.addEventListener('click', () => go('list', { genre: btn.dataset.genre })));
+    root.querySelectorAll('[data-sort]').forEach(btn => btn.addEventListener('click', () => { state.listSort = btn.dataset.sort; render(); }));
     root.querySelectorAll('[data-open-work]').forEach(btn => btn.addEventListener('click', () => go('reader', { workId: btn.dataset.openWork })));
     return;
   }
@@ -2955,11 +3005,17 @@ function render() {
         <div class="article-kicker">${escapeHtml(work.tag || meta.label)}</div>
         <h1 class="article-title">${escapeHtml(work.title)}</h1>
         <div class="article-byline">${escapeHtml(work.author)} · ${escapeHtml(formatYear(work.date))}</div>
-        <div class="article-action-row">
-          <button type="button" class="quote-open-btn" id="openQuoteCardBtn">문장 카드 저장</button>
-        </div>
+        ${work.sourceUrl ? `<div class="static-link-wrap" id="articleLinkSlot" style="margin:0 0 18px;"></div>` : ''}
+        ${work.genre !== 'article' ? `
+          <div class="article-action-row">
+            <button type="button" class="quote-open-btn" id="openQuoteCardBtn">문장 카드 저장</button>
+          </div>
+        ` : ''}
 
         ${(() => {
+          if (work.genre === 'article') {
+            return `<div class="article-body">${work.body.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
+          }
           const hint = `<div class="tap-quote-hint">마음에 드는 문장(시는 한 줄)을 톡 눌러 카드로 저장할 수 있어요 · 최대 2문장</div>`;
           const splitSentences = (text) => {
             const raw = String(text || '').trim();
@@ -2994,7 +3050,6 @@ function render() {
           ` : '';
           return navHtml + hint + `<div class="article-body">${rendered}</div>`;
         })()}
-        <div class="static-link-wrap" id="articleLinkSlot"></div>
       </article>
 
       <section class="react-box">
