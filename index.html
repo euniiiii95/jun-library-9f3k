@@ -1,0 +1,2421 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>준의 서재</title>
+<meta name="description" content="장동준 문집 · 제41회 현대계간문학 신인문학상 수필부문 당선 · 시, 수필, 기사 모음">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://euniiiii95.github.io/jun-library/">
+<!-- OpenGraph (KakaoTalk link preview) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="준의 서재">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="준의 서재 — 장동준 문집">
+<meta property="og:description" content="제41회 현대계간문학 신인문학상 수필부문 당선 · 시, 수필, 기사 모음">
+<meta property="og:image" content="https://euniiiii95.github.io/jun-library/og-cover.jpg">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1350">
+<meta property="og:url" content="https://euniiiii95.github.io/jun-library/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="준의 서재 — 장동준 문집">
+<meta name="twitter:description" content="제41회 현대계간문학 신인문학상 수필부문 당선 · 시, 수필, 기사 모음">
+<meta name="twitter:image" content="https://euniiiii95.github.io/jun-library/og-cover.jpg">
+<!-- Web fonts: Pickle app had these built in; standalone browsers load them from CDN -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&amp;family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&amp;family=Hahmlet:wght@300..800&amp;display=swap">
+<style>
+:root {
+  --paper: #F6F4EF;
+  --paper-deep: #ECE9E1;
+  --surface: #FFFFFF;
+  --ink: #141414;
+  --muted: #4A4A46;
+  --soft: #75746E;
+  --line: rgba(20, 20, 20, 0.14);
+  --line-strong: rgba(20, 20, 20, 0.78);
+  --accent: #1B365D;
+  --accent-soft: rgba(27, 54, 93, 0.08);
+  --body-size: 18px;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+body {
+  overflow-x: hidden;
+  padding-bottom: calc(82px + env(safe-area-inset-bottom));
+}
+
+.app {
+  max-width: 680px;
+  margin: 0 auto;
+  min-height: 100dvh;
+  position: relative;
+  background: var(--paper);
+}
+
+/* ---------- Top Editorial Ticker (BEST <-> Guestbook) ---------- */
+.ticker-bar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(246, 244, 239, 0.96);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  transition: background 280ms ease, border-color 280ms ease;
+}
+.ticker-bar.is-gb {
+  background: rgba(243, 234, 239, 0.98);
+  border-bottom-color: rgba(122, 59, 94, 0.28);
+}
+
+.ticker-inner {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ticker-badge {
+  flex: 0 0 auto;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink);
+  background: var(--surface);
+  white-space: nowrap;
+  transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
+}
+.ticker-badge.gb {
+  background: #7A3B5E;
+  border-color: #7A3B5E;
+  color: #FFFFFF;
+  font-family: 'Pretendard', sans-serif;
+  letter-spacing: 0.04em;
+}
+
+.ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ticker-text {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+.ticker-bar.is-gb .ticker-text {
+  font-family: 'Hahmlet', Georgia, serif;
+  color: #462035;
+}
+.ticker-text.swap-out {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.ticker-text strong { font-weight: 700; }
+
+.ticker-dots {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.ticker-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(20, 20, 20, 0.22);
+  transition: background 200ms ease, width 200ms ease;
+}
+.ticker-dot.active {
+  width: 12px;
+  border-radius: 99px;
+  background: var(--ink);
+}
+.ticker-bar.is-gb .ticker-dot.active {
+  background: #7A3B5E;
+}
+
+.ticker-chev {
+  flex: 0 0 auto;
+  font-size: 15px;
+  color: var(--soft);
+}
+
+/* ---------- Magazine B Cover Hero ---------- */
+.cover-poster {
+  position: relative;
+  min-height: clamp(580px, 79dvh, 720px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 20px 18px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--line);
+  background-color: #F2F0EA;
+  background-image:
+    linear-gradient(to bottom,
+      rgba(244, 242, 236, 0.96) 0%,
+      rgba(244, 242, 236, 0.88) 42%,
+      rgba(244, 242, 236, 0.36) 68%,
+      rgba(20, 20, 20, 0.14) 100%),
+    url('cover-writing-hand.png');
+  background-size: cover;
+  background-position: center calc(100% + 26px);
+  background-repeat: no-repeat;
+}
+
+.cover-grain {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  opacity: 0.04;
+  background-image: radial-gradient(rgba(20, 20, 20, 0.9) 0.55px, transparent 0.55px);
+  background-size: 3px 3px;
+}
+
+.cover-eyebrow {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+/* Centered Focal Composition: 4 monochrome black menus with subtle color accents orbiting J + 준의 서재 */
+.cover-center-hub {
+  position: relative;
+  z-index: 2;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 0 38px;
+}
+
+.cover-orbit-grid {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 96px 1fr 96px;
+  align-items: center;
+  gap: 8px;
+}
+
+.cover-side-col {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+.cover-side-col.left { align-items: flex-start; }
+.cover-side-col.right { align-items: flex-end; }
+
+.cover-menu-btn {
+  min-height: 44px;
+  padding: 4px 2px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  font-family: inherit;
+  transition: transform 150ms ease, opacity 150ms ease;
+}
+.cover-menu-btn:active { transform: scale(0.95); opacity: 0.65; }
+.cover-menu-btn.left { align-items: flex-start; text-align: left; }
+.cover-menu-btn.right { align-items: flex-end; text-align: right; }
+
+.cover-menu-en {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--soft);
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.menu-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  display: inline-block;
+  flex: 0 0 auto;
+}
+
+.cover-menu-top,
+.cover-menu-bottom {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+.cover-menu-top { margin-bottom: 4px; }
+.cover-menu-bottom { margin-top: 10px; }
+
+.cover-menu-btn.center {
+  align-items: center;
+  text-align: center;
+}
+
+.cover-menu-ko {
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  padding: 2px 1px;
+  white-space: nowrap;
+  border-bottom: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: opacity 150ms ease;
+  text-shadow: 0 1px 8px rgba(246, 244, 239, 0.9);
+}
+
+.menu-chev {
+  font-family: 'Pretendard', sans-serif;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1;
+  display: inline-block;
+  transform: translateY(-1px);
+}
+
+.cover-menu-btn.m-green .menu-dot { background: #5B6B62; }
+.cover-menu-btn.m-green .menu-chev { color: #5B6B62; }
+.cover-menu-btn.m-blue .menu-dot { background: #4E6074; }
+.cover-menu-btn.m-blue .menu-chev { color: #4E6074; }
+.cover-menu-btn.m-amber .menu-dot { background: #7D6B5A; }
+.cover-menu-btn.m-amber .menu-chev { color: #7D6B5A; }
+.cover-menu-btn.m-plum .menu-dot { background: #735B66; }
+.cover-menu-btn.m-plum .menu-chev { color: #735B66; }
+
+.cover-j-wrap {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0 8px;
+}
+
+.cover-j-letter {
+  font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
+  font-size: clamp(114px, 30vw, 146px);
+  font-weight: 800;
+  line-height: 0.88;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    118deg,
+    #111111 0%,
+    #111111 38%,
+    #6C7A8E 46%,
+    #F3EFE6 50%,
+    #6C7A8E 54%,
+    #111111 62%,
+    #111111 100%
+  );
+  background-size: 260% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: jShimmer 3.0s ease-in-out infinite;
+  user-select: none;
+}
+
+@keyframes jShimmer {
+  0%, 18% { background-position: 100% 0; }
+  58%, 100% { background-position: 0% 0; }
+}
+
+.cover-j-spark {
+  position: absolute;
+  top: 10%;
+  right: 0;
+  font-size: 14px;
+  color: var(--ink);
+  opacity: 0.35;
+  animation: sparkPulse 2.4s ease-in-out infinite;
+  pointer-events: none;
+}
+@keyframes sparkPulse {
+  0%, 100% { opacity: 0.18; transform: scale(0.85) rotate(0deg); }
+  50% { opacity: 0.82; transform: scale(1.15) rotate(18deg); }
+}
+
+/* Typographic Hierarchy under J */
+.cover-title-block {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+}
+
+.cover-rule-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+.cover-rule-line {
+  width: 26px;
+  height: 1px;
+  background: rgba(20, 20, 20, 0.52);
+}
+.cover-title-ko {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: clamp(23px, 5.9vw, 27px);
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+  white-space: nowrap;
+  padding-left: 0.16em;
+}
+
+.cover-caption-en {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  color: var(--muted);
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.cover-award-line {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #141414;
+  letter-spacing: 0.02em;
+  background: rgba(255, 255, 255, 0.92);
+  padding: 6px 14px;
+  border: 1px solid rgba(158, 132, 82, 0.55);
+  box-shadow: 0 2px 10px rgba(20, 20, 20, 0.06), inset 0 0 0 1px rgba(255, 255, 255, 0.8);
+}
+.award-star {
+  color: #9E8452;
+  font-size: 10px;
+}
+
+.cover-bottom {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.scroll-hint {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.94);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Below-the-fold Editorial Index (Magazine B / MOUNTAINS circled 1·2·3) ---------- */
+.editorial-section {
+  padding: 26px 20px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ed-block-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 8px;
+}
+.ed-block-title {
+  margin: 0;
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.ed-block-meta {
+  font-size: 12px;
+  color: var(--soft);
+}
+
+.index-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.index-row {
+  width: 100%;
+  min-height: 60px;
+  padding: 13px 2px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  transition: opacity 150ms ease;
+}
+.index-row:active { opacity: 0.6; }
+
+.circle-num {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bodoni Moda', 'Hahmlet', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.index-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.index-label {
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.index-sub {
+  font-size: 12.5px;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.index-arrow {
+  flex: 0 0 auto;
+  font-size: 16px;
+  color: var(--soft);
+}
+
+.ed-add-btn {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 150ms ease, color 150ms ease;
+}
+.ed-add-btn:active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.recent-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.recent-empty {
+  padding: 16px 0;
+  font-size: 13.5px;
+  color: var(--soft);
+  border-bottom: 1px solid var(--line);
+}
+.recent-item {
+  width: 100%;
+  padding: 12px 2px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.recent-item-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.recent-item-text {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+/* ---------- Shared Inner Page Chrome ---------- */
+.page-shell {
+  padding: 16px 18px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 44px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 8px;
+}
+
+.back-btn, .pill-btn {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.pill-btn.solid {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.back-btn:active, .pill-btn:active { opacity: 0.65; }
+
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  border-bottom: 1.5px solid var(--ink);
+  padding-bottom: 8px;
+}
+.section-head h1 {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.section-meta {
+  font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+  color: var(--soft);
+}
+
+.genre-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.gtab {
+  min-height: 44px;
+  border: none;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.gtab:last-child { border-right: none; }
+.gtab.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* ---------- Work List ---------- */
+.work-list {
+  display: flex;
+  flex-direction: column;
+}
+.work-card {
+  width: 100%;
+  padding: 18px 2px;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ink);
+}
+.work-card:active { opacity: 0.6; }
+.work-kicker {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.work-title {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+}
+.work-excerpt {
+  margin: 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.work-foot {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--soft);
+  margin-top: 2px;
+}
+
+.empty-box {
+  padding: 40px 18px;
+  border: 1px dashed var(--line);
+  background: var(--surface);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ---------- Article Reader ---------- */
+.font-controls {
+  display: inline-flex;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.fbtn {
+  min-width: 38px;
+  min-height: 38px;
+  border: none;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fbtn:last-child { border-right: none; }
+.fbtn.s1 { font-size: 12px; }
+.fbtn.s2 { font-size: 14px; }
+.fbtn.s3 { font-size: 16px; }
+.fbtn.active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.article-wrap {
+  padding: 18px 4px 20px;
+  border-bottom: 1px solid var(--line);
+}
+.article-kicker {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+.article-title {
+  margin: 0 0 8px;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: clamp(25px, 6.2vw, 31px);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.article-byline {
+  font-size: 13px;
+  color: var(--soft);
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 20px;
+}
+.article-body {
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: var(--body-size);
+  line-height: 1.92;
+  color: #1F1F1D;
+  word-break: keep-all;
+}
+.article-body p { margin: 0 0 18px; }
+.article-body.poem { white-space: pre-wrap; }
+
+.static-link-wrap { display: none; margin-top: 18px; }
+.static-link-wrap.visible { display: block; }
+.source-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  text-decoration: none;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.react-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.react-label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.like-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+.like-btn.liked {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #FFFFFF;
+}
+
+/* ---------- Guestbook & Comments ---------- */
+.gb-card {
+  padding: 18px 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gb-card h3 {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.gb-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.gb-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+}
+.gb-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+}
+.gb-input:focus { outline: none; border-color: var(--ink); }
+.gb-submit {
+  min-height: 46px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.gb-list {
+  display: flex;
+  flex-direction: column;
+}
+.gb-empty {
+  padding: 14px 0;
+  font-size: 13.5px;
+  color: var(--soft);
+  text-align: center;
+}
+.gb-item {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14.5px;
+  color: var(--ink);
+  line-height: 1.55;
+}
+.gb-item-head {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--accent);
+}
+.gb-item-date { color: var(--soft); font-weight: 500; }
+.vo-note {
+  margin-bottom: 14px;
+  padding: 16px;
+  background: #F4F1EA;
+  border: 1px solid rgba(20, 20, 20, 0.14);
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #33312d;
+  text-align: center;
+}
+.vo-note-title {
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #141414;
+  margin-bottom: 6px;
+}
+.vo-ext-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 12px;
+  min-height: 44px;
+  padding: 0 20px;
+  background: #141414;
+  color: #F6F4EF;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Author & Award ---------- */
+.author-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  gap: 8px;
+}
+.author-avatar-lg {
+  width: 140px;
+  height: 164px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+.author-name {
+  margin: 4px 0 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+.author-sub {
+  font-size: 13.5px;
+  color: var(--soft);
+}
+
+.info-card {
+  padding: 16px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.info-row {
+  display: grid;
+  grid-template-columns: 62px 1fr;
+  gap: 10px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.info-lbl {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.award-jump-card {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+}
+.award-jump-thumb {
+  width: 58px;
+  height: 58px;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 1px solid var(--line);
+}
+.award-jump-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.award-jump-kicker {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent);
+  letter-spacing: 0.06em;
+}
+.award-jump-title {
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.gallery-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.gallery-card {
+  padding: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  cursor: pointer;
+  text-align: left;
+  overflow: hidden;
+}
+.gallery-card img {
+  width: 100%;
+  display: block;
+  object-fit: cover;
+}
+.gallery-cap {
+  padding: 11px 13px;
+  font-size: 13.5px;
+  color: var(--muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+.zoom-hint {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.btn-ghost {
+  min-height: 46px;
+  border: 1px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-solid {
+  min-height: 46px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Minimal Magazine B Bottom Nav (Center Black Circle Home) ---------- */
+.bottom-nav {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 100%;
+  max-width: 680px;
+  z-index: 45;
+  background: rgba(246, 244, 239, 0.97);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  align-items: center;
+  padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+}
+.bnav-btn {
+  min-height: 48px;
+  border: none;
+  background: transparent;
+  color: #3a3833;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bnav-btn svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bnav-btn.active {
+  color: #141414;
+  font-weight: 800;
+}
+.bnav-home {
+  min-height: 50px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}
+.bnav-home-circle {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(20, 20, 20, 0.22);
+  margin-top: -12px;
+  transition: transform 150ms ease, background 150ms ease;
+}
+.bnav-home-circle svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.bnav-home:active .bnav-home-circle { transform: scale(0.93); }
+.bnav-home.active .bnav-home-circle {
+  background: #000000;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3.5px var(--ink), 0 8px 18px rgba(0, 0, 0, 0.24);
+}
+
+.lit-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.lit-tab {
+  min-height: 46px;
+  border: none;
+  border-right: 1px solid var(--line);
+  background: transparent;
+  color: var(--soft);
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.lit-tab:last-child { border-right: none; }
+.lit-tab.active {
+  background: #141414;
+  color: #F6F4EF;
+}
+.author-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border: 1.5px solid var(--ink);
+  background: var(--surface);
+  overflow: hidden;
+}
+.author-tab {
+  min-height: 48px;
+  border: none;
+  border-right: 1px solid var(--ink);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  transition: background 150ms ease, color 150ms ease;
+}
+.author-tab:last-child { border-right: none; }
+.author-tab.active {
+  background: #141414;
+  color: #F6F4EF;
+}
+.author-tab:active { opacity: 0.78; }
+
+/* ---------- Sheet, Lightbox, Toast ---------- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  background: rgba(20, 20, 20, 0.45);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+}
+.sheet-backdrop.open { display: flex; }
+.sheet {
+  width: 100%;
+  max-width: 680px;
+  max-height: 88dvh;
+  overflow-y: auto;
+  background: var(--paper);
+  border-top: 1.5px solid var(--ink);
+  padding: 20px 18px calc(22px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.sheet h2 {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 20px;
+}
+.sheet label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.sheet input, .sheet select, .sheet textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 15px;
+}
+.sheet textarea { min-height: 150px; resize: vertical; line-height: 1.6; }
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(14, 14, 14, 0.94);
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  gap: 14px;
+}
+.lightbox.open { display: flex; }
+.lightbox img {
+  max-width: 100%;
+  max-height: 76dvh;
+  object-fit: contain;
+}
+.lb-cap {
+  color: #F6F4EF;
+  font-size: 14.5px;
+  text-align: center;
+}
+.lb-close {
+  position: absolute;
+  top: calc(16px + env(safe-area-inset-top));
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(20, 20, 20, 0.8);
+  color: #FFFFFF;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(82px + env(safe-area-inset-bottom));
+  transform: translateX(-50%) translateY(16px);
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 10px 18px;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 90;
+  transition: opacity 200ms ease, transform 200ms ease;
+  white-space: nowrap;
+}
+.btn-danger-ghost {
+  background: transparent;
+  color: #9e3223;
+  border: 1px solid rgba(158, 50, 35, 0.35);
+  border-radius: 999px;
+  padding: 10px 14px;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  min-height: 44px;
+}
+.btn-danger-ghost.confirm {
+  background: #9e3223;
+  color: #ffffff;
+  border-color: #9e3223;
+}
+.edit-work-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 0 12px;
+  height: 36px;
+  min-height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.edit-work-btn:active {
+  background: var(--ink);
+  color: var(--bg);
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+#staticLinksPool { display: none; }
+</style>
+</head>
+<body>
+<div id="app" class="app"></div>
+
+<!-- Static plain <a href> links written directly in HTML for sandbox-safe external opening -->
+<div id="staticLinksPool">
+  <a id="static-link-news-fda-asia-2026" class="source-link" href="https://www.silvernetnews.com/news/articleView.html?idxno=54079">실버넷뉴스 원문 보기 ↗</a>
+  <a id="static-link-news-starlight-2026" class="source-link" href="https://www.silvernetnews.com/news/articleView.html?idxno=54065">실버넷뉴스 원문 보기 ↗</a>
+</div>
+
+<nav class="bottom-nav" id="bottomNav" aria-label="서재 메뉴">
+  <button type="button" class="bnav-btn" data-nav="lit">
+    <svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>
+    <span>시/수필</span>
+  </button>
+  <button type="button" class="bnav-btn" data-nav="article">
+    <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="12" y2="17"/></svg>
+    <span>기사</span>
+  </button>
+  <button type="button" class="bnav-home active" data-nav="cover" aria-label="홈으로">
+    <span class="bnav-home-circle">
+      <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5.5 9.5V20h13V9.5"/></svg>
+    </span>
+  </button>
+  <button type="button" class="bnav-btn" data-nav="author">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+    <span>작가소개</span>
+  </button>
+  <button type="button" class="bnav-btn" data-nav="guestbook">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <span>방명록</span>
+  </button>
+</nav>
+
+<div class="lightbox" id="lightbox">
+  <button type="button" class="lb-close" id="lbClose" aria-label="닫기">×</button>
+  <img id="lbImg" src="" alt="">
+  <div class="lb-cap" id="lbCap"></div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const GENRE_META = {
+  poem: { label: '시', en: 'POEM', empty: '아직 올라온 시가 없어요.' },
+  novel: { label: '수필', en: 'ESSAY', empty: '아직 올라온 수필이 없어요.' },
+  article: { label: '기사', en: 'ARTICLE', empty: '아직 올라온 기사가 없어요.' }
+};
+
+const AWARD_PHOTOS = [
+  { src: 'award-stage.jpg', cap: '제41회 현대계간문학 신인문학상 시상식 현장 (2026.09.12)' },
+  { src: 'award-couple.jpg', cap: '“아빠.. 이제 작가야?” 가족 축하 기념사진' },
+  { src: 'award-cert.jpg', cap: '신인문학상 등단패와 등단증서 · 제26-13호' },
+  { src: 'award-plaque-flowers.jpg', cap: '축하 꽃바구니와 신인문학상 등단패' },
+  { src: 'award-banners.jpg', cap: '가족들이 정성껏 만든 축하 현수막' }
+];
+
+const BASE_WORKS = [
+  {
+    id: 'novel-mother-mopping',
+    genre: 'novel',
+    tag: '수필',
+    title: '어머니의 걸레질',
+    author: '장동준',
+    date: '2026.12',
+    excerpt: '어머니는 새벽이면 걸레를 삶으셨다. 윤이 나는 마루바닥을 바라보며 빙그레 웃던 모습은 우리 집의 아침이었다.',
+    body: [
+      '어머니는 새벽이면 걸레를 삶으셨다.\n물을 받아 여러 번 헹군 뒤 물기를 꼭 짜고, 무릎을 꿇은 채 방과 마루를 천천히 닦으셨다.\n윤이 나는 마루바닥을 바라보며 빙그레 웃던 모습은 우리 집의 아침이었다.\n그때는 몰랐다.\n그 일이 얼마나 큰 사랑이었는지.',
+      '어머니는 38선 이남 황해도 연백 땅에서 태어나셨다.\n일사 후퇴의 혼란 속에서 종손인 아버지를 대신해 작은아버지의 손을 잡고 서해 이름 모를 섬으로 피난을 나오셨다.\n며칠만 다녀오면 다시 가족을 만날 수 있을 줄 알았다.\n그러나 그 짧은 이별은 평생의 생이별이 되었다.\n가장 가까운 사람이 가장 멀어진다는 것.\n그것이 어머니가 평생 안고 살아온 이산의 아픔이었다.',
+      '얼마 전 강화도 평화전망대에 올랐다.\n북녘의 들판은 손을 뻗으면 닿을 듯 가까웠다.\n푸른 벼는 바람을 따라 일렁였고, 마을에는 평범한 하루가 흐르는 듯했다.\n그러나 철책 하나가 그 모든 풍경을 닿지 못하는 세상으로 만들고 있었다.',
+      '북녘과의 가장 짧은 거리는 불과 1.8킬로미터.\n그 짧은 거리는 어느새 70여 년의 세월이 되었고, 부모와 자식을 갈라 놓았다.\n그 풍경 앞에서 나는 문득 어머니를 떠올렸다.\n고향을 떠나 어렵게 자리 잡은 제2의 보금자리에서도 어머니는 가족을 위해 묵묵히 살아오셨다.\n북에 두고 온 고향을 평생 그리워하면서도 그 마음을 앞세우기보다 삶을 살아내는 쪽을 택하셨다.',
+      '하지만 세월은 또 한 번 어머니를 떠나게 했다.\n재개발로 오래 살아온 동네를 비워야 했고, 오래된 이웃과 친구, 추억이 깃든 집도 뒤로 해야 했다.\n새로운 곳에서 다시 삶을 시작하셨지만 설상가상으로 코로나 시기까지 겹치면서 집 안에서 보내는 시간이 점점 길어졌다.\n늘 깨끗하던 집에는 먼지가 쌓이기 시작했고, 식사를 거르는 날도 잦아졌다.\n하루 종일 누워 계시는 시간이 많아졌고, 말씀도 점점 어눌해졌다.',
+      '마침내 병원에서 경도 치매라는 진단을 들었다.\n우리 가족의 마음은 한순간 얼어붙었다.\n어머니와 우리 사이에도 눈에 보이지 않는 또 하나의 철책이 생긴 것만 같았다.',
+      '가장 먼저 사라진 것은 걸레질이었다.\n반짝이던 마룻바닥은 먼지를 품기 시작했고, 걸레는 제자리를 잃었다.\n어머니는 걸레를 어디에 두었는지 잊으셨다.\n한참을 찾다 가도 그대로 돌아서곤 하셨다.\n예전에는 하루도 거르지 않던 일이었다.\n더 가슴 아픈 것은 걸레질을 하지 않는 모습이 아니었다.\n평생 몸에 밴 삶의 습관이, 기억과 함께 조금씩 사라져 가는 모습이었다.',
+      '시간은 흘렀다.\n다행히 꾸준한 치료와 가족의 보살핌,\n그리고 주간 보호센터에서 사람들과 다시 관계를 맺으면서 어머니는 조금씩 일상을 되찾기 시작하셨다.',
+      '그러던 어느 날이었다.\n어머니는 말없이 걸레를 찾으셨다.\n물을 받아 걸레를 적시고, 두 손으로 꼭 짠 뒤 천천히 허리를 굽혀 마루를 닦기 시작하셨다.\n동작은 느렸고, 몇 번이나 쉬어야 했지만 그 모습은 오래전 우리 집 아침과 닮아 있었다.\n나는 한동안 아무 말도 하지 못했다.\n잃어버린 줄 알았던 어머니의 시간이 다시 돌아온 것 같았다.',
+      '그 순간 알았다.\n어머니가 닦고 계신 것은 마룻바닥만이 아니었다.\n병으로 끊어진 시간과 흐려진 기억 사이에서 어머니는 자신이 살아온 삶을 다시 이어 붙이고 계셨다.\n걸레를 쥔 두 손에는 가족을 위해 살아온 수많은 날들이 남아 있었다.',
+      '분단은 국토를 갈라 놓았고, 치매는 기억을 갈라 놓았다.\n하지만 사랑까지 갈라 놓지는 못했다.\n기억은 흐려질 수 있어도 몸에 새겨진 사랑은 사라지지 않는다는 것을 나는 어머니의 걸레질을 통해 배웠다.',
+      '다시 찾아간 강화도 평화 전망대 너머의 북녘은 여전히 닿지 못하는 땅이었다.\n언젠가 그 철책이 사라지고, 헤어진 가족들이 다시 만날 수 있는 날이 오기를 바란다.\n분단이 민족의 이산이라면, 치매는 가족의 이산이다.\n그러나 사랑은 그 어떤 철책보다 강하다.',
+      '어머니의 걸레질은 내게 한 가지 사실을 가르쳐 주었다.\n사람의 기억은 희미해질 수 있지만, 사랑으로 살아온 시간은 쉽게 사라지지 않는다는 것을.\n어머니의 기억이 언젠가 모두 흐려진다 해도, 가족을 사랑했던 그 손길만은 오래 남아 있을 것이다.',
+      '오늘도 나는 조용히 걸레를 본다.\n어머니의 시간을 기억하기 위해서.'
+    ]
+  },
+  {
+    id: 'novel-face-of-money',
+    genre: 'novel',
+    tag: '수필',
+    title: '돈의 얼굴',
+    author: '장동준',
+    date: '2026.12',
+    excerpt: '은행 창구에서 수많은 고객을 만나며 배운 것이 있다. 돈은 사람의 얼굴을 닮는다는 사실이다.',
+    body: [
+      '은행 창구에서 수많은 고객을 만나며 배운 것이 있다. 돈은 사람의 얼굴을 닮는다는 사실이다.\n조급한 돈은 주인을 닮아 숨이 차 있고, 불안한 돈은 늘 흔들린다. 반면 단단한 돈은 말수가 적다. 오래 기다릴 줄 알고, 꼭 필요한 순간에만 조용히 나선다.',
+      '은행원으로 살아온 세월 동안 나는 그런 돈의 얼굴을 가진 사람들을 여럿 만났다.\n그중 한 분은 지인의 아버지였다. 생전에 그분은 이런 말씀을 하셨다고 한다.\n“나는 칭찬은 별로 못 받을 것 같다. 내가 할 것은 다 했고, 그저 남은 것을 나누었을 뿐이다.”\n그분은 “배워서 남 주고, 벌어서 남 주면 좋겠다”는 뜻을 실천하며 113억 원을 HD대학에 기부했다. 그분이 평생 모은 돈은 주인을 닮아 단정했다. 모으는 데서 그치지 않고, 세상에 돌려보낼 줄 아는 돈이었다.\n돈에도 살아온 세월이 새겨지는 것일까. 그분의 돈에는 욕심보다 삶의 태도가, 소유보다 나눔의 흔적이 남아 있었다.',
+      '돈의 얼굴을 처음 만난 것은 은행 창구가 아니라 초등학교 시절 문방구 앞이었다.\n당시 학교 앞 문방구는 책과 공책만 파는 곳이 아니었다. 장난감과 학용품은 물론 떡볶이와 튀김, 빙수까지 파는 작은 만물상이었다. 특히 간식 좌판은 어린 내게 호기심과 동경의 대상이었다.\n새 학기가 시작되던 어느 날이었다. 어머니는 큰마음 먹고 표준전과(참고서)를 사라며 돈을 주셨다. 하지만 책을 사러 가던 나는 문방구 앞에서 발길을 멈췄다. 한참을 망설이다가 결국 책 대신 떡볶이와 튀김을 사 먹고 있었다.\n그 바삭하고 황홀한 맛이라니.\n내일 무슨 일이 일어나더라도 그 순간만큼은 행복했다. 처음 맛본 돈의 기쁨은 단순한 달콤함 그 이상이었다. 돈이 내게 허락한 작은 일탈이었고, 세상이 잠시 내 편이 된 듯한 순간이었다.\n그러나 그 행복은 오래가지 않았다. 표준전과 대신 배를 채운 사실이 들통나자 어머니의 불호령이 떨어졌고, 오랜 근신의 시간이 이어졌다.',
+      '그 문방구는 아버지의 지인이 운영하던 가게였다.\n아버지는 1·4후퇴 때 황해도 연백 땅에서 월남하셨다. 이후 미군 부대에서 군속으로 근무하며 성실하게 생계를 꾸리셨다. 반면 아버지의 친구분은 조직에 얽매이는 것이 싫어 자영업을 택했고, 문방구를 운영하셨다.\n어린 내 눈에 문방구는 풍족해 보였다. 어르신의 삶도 여유롭고 낭만적으로 보였다. 가게 안에는 늘 사람과 물건이 넘쳤고, 내가 꿈꾸던 것들이 손만 뻗으면 닿을 듯했다.\n평생 근면과 절약으로 살아오신 아버지의 돈이 바위 같은 모습이었다면, 문방구 어르신의 돈은 유행가 가사처럼 바람 같은 얼굴이었다.\n한쪽은 묵묵히 자리를 지키는 바위였고, 다른 한쪽은 세상 구경을 다니듯 자유롭게 흐르는 바람이었다.\n어느 쪽이 더 멋진 삶일까? 돈의 진짜 얼굴을 알아보는 데는 긴 세월이 필요했다. 두 분은 서로 다른 방식으로 돈을 벌고, 쓰며 각기 다른 노년을 보내셨다. 그러나 문방구 어르신의 노년의 병원비를 책임진 것은 아버지의 단단한 돈이었다.',
+      '젊은 시절의 나 역시 돈 앞에서 자유롭지 못했다.\n통장을 들여다볼 때마다 안도와 불안이 교차했다. 잔액이 늘면 마음이 놓였고, 줄어들면 괜히 잠을 설쳤다. 돈은 늘 나보다 앞서 달려갔다. 더 벌어야 했고, 더 모아야 했으며, 더 안전하게 굴려야 했다.\n숫자는 목표였고 통장은 성적표였다. 어느새 돈은 내가 얼마나 잘 살아 왔는지를 평가하는 기준처럼 굳어 있었다.\n은행원으로 살아온 세월 동안 돈은 늘 관리의 대상이었다. 예금과 대출, 금리와 수익률, 자산과 부채를 따져가며 돈의 흐름을 읽었다. 그러나 그 숫자 너머에 있는 사람들의 삶까지 바라보게 된 것은 시간이 흐른 뒤였다.\n돈을 맡기는 사람에게는 저마다 사연이 있었다. 평생 모은 돈을 자녀에게 건네는 부모가 있었고, 노후의 불안을 안고 작은 예금을 들고 오는 어르신도 있었다. 어떤 이에게 돈은 꿈을 이루는 수단이었고, 또 어떤 이에게는 무너지지 않기 위한 마지막 버팀목이었다.\n같은 액수의 돈이라도 사람에 따라 무게와 의미가 달랐다. 돈의 가치는 통장에 찍힌 숫자만으로 설명할 수 없었다.\n세월이 흐르면서 나의 돈에 대한 생각도 조금씩 달라졌다.\n이제 돈은 더 이상 성취의 증거가 아니다.\n병원 예약을 미루지 않게 해주고, 비 오는 날 망설이지 않고 택시를 탈 수 있게 해주며, 손자에게 책 한 권을 사 줄 수 있는 여유다. 무엇보다 하기 싫은 일을 억지로 하지 않아도 되는 자유다.\n이것이면 충분하다고 생각한다.\n돈은 더 이상 욕망의 연료가 아니다. 오히려 시간의 완충재에 가깝다. 조급함을 덜어주고, 선택의 폭을 넓혀주며, 사람답게 살아갈 수 있는 여백을 마련해 준다.\n많고 적음보다 중요한 것은 돈 때문에 마음이 쫓기지 않는 상태라는 것을 이제야 알게 되었다.\n요즘도 통장을 들여다본다. 하지만 예전처럼 숫자에 마음을 맡기지는 않는다. 잔액을 확인한 뒤에는 오늘 하루를 돌아본다.\n아내와 함께 걸었던 거리, 누군가와 나눈 대화, 따뜻한 커피 한 잔, 함께 웃고 때로는 울었던 사람들의 얼굴을 떠올린다.\n그 하루가 단정했다면, 그날의 재무 상태는 양호하다고 생각한다.\n이제 돈은 평생 쥐고 있어야 할 대상이 아니라, 삶의 길을 나란히 걸어가는 동행자라는 것을 안다. 돈이 내 삶의 주인이 되는 순간 자유는 사라지지만, 돈이 제자리를 지키면 삶은 한결 너그러워진다.',
+      '돌이켜보면 아버지의 바위 같은 돈도, 문방구 어르신의 바람 같은 돈도 각자의 삶을 지탱한 방식이었다. 한 분은 지키는 것으로, 다른 한 분은 자유롭게 살아가는 것으로 자신의 인생을 일구셨다.\n그리고 기부로 남은 것을 나눈 어르신의 돈은 바위와 바람을 넘어 또 다른 얼굴을 보여주었다. 돈은 쌓아두는 데서 끝나는 것이 아니라, 누군가의 배움과 삶으로 건너갈 때 새로운 생명을 얻는다는 사실이다.\n돈의 얼굴은 결국 돈을 가진 사람의 얼굴이 아니라, 돈을 대하는 사람의 마음에서 완성되는 것인지도 모른다.\n늦게 깨달았다는 생각이 들 때마다 나는 마음속으로 조용히 말한다. “그래도 지금이라서 다행이다.”',
+      '오늘 아파트 상가에 빵집이 새로 문을 열었다. 갓 구운 빵 냄새가 골목을 채웠다. 어린 시절 표준전과를 사지 않고 떡볶이와 튀김을 먹던 그날처럼, 나는 잠시 발길을 멈추었다.\n빵 한 조각을 베어 문다.\n그때의 돈은 내게 순간의 행복을 주었고, 오늘의 돈은 그 행복을 죄책감 없이 누릴 수 있는 여유를 주었다.\n문득 내 돈의 얼굴이 궁금해졌다.\n바위처럼 단단한가, 바람처럼 자유로운가, 아니면 이제는 누군가에게 작은 온기를 건넬 수 있는 얼굴인가.\n빵을 천천히 씹으며 생각한다.\n내 돈의 얼굴을...'
+    ]
+  },
+  {
+    id: 'news-fda-asia-2026',
+    genre: 'article',
+    tag: '실버넷뉴스 · 미래·경제',
+    title: '2026년 FDA ASIA 글로벌 진출 우수기업 시상식',
+    author: '장동준 기자',
+    date: '2026.12.20',
+    sourceUrl: 'https://www.silvernetnews.com/news/articleView.html?idxno=54079',
+    excerpt: '16개 기업 글로벌 진출 우수기업 시상 — 방글라데시·중국·태국 등 해외시장 진출 전략 공유.',
+    body: [
+      '부제 · 16개 기업 글로벌 진출 우수기업 시상 (방글라데시·중국·태국 등 해외시장 진출 전략 공유)',
+      '2026년 12월 18일 서울 여의도 국회의원회관 제2소회의실에서 열린 「2026년 FDA ASIA 글로벌 진출 우수기업 시상식」 현장 취재 기사입니다.\n김군자바이오 등 16개 기업이 글로벌 진출 우수기업으로 선정되었으며, 2부에서는 방글라데시·중국·태국 등 국가별 해외시장 진출 전략이 공유되었습니다.',
+      '※ 실버넷뉴스 게재 기사입니다. 전문은 아래 원문 링크에서 바로 읽으실 수 있습니다.'
+    ]
+  },
+  {
+    id: 'news-starlight-2026',
+    genre: 'article',
+    tag: '실버넷뉴스 · 사회·문화',
+    title: '별빛 문학회, 동인지 제3집 『나의 꿈 나의 인생』 출판기념회 및 송년회 개최',
+    author: '장동준 기자',
+    date: '2026.12.18',
+    sourceUrl: 'https://www.silvernetnews.com/news/articleView.html?idxno=54065',
+    excerpt: '삶의 이야기를 문학으로 엮고 회원들의 꿈과 인생을 담은 동인지 제3집 출판기념회 현장.',
+    body: [
+      '부제 · 삶의 이야기를 문학으로 엮고 회원들의 꿈과 인생을 담다',
+      '2026년 12월 16일 서울 강남구에서 열린 별빛 문학회 동인지 제3집 『나의 꿈 나의 인생』 출판기념회 및 송년회 현장 취재 기사입니다.\n우리 가곡 독창으로 막을 열어 회원들의 작품 소개와 발간 소감, 케이크 커팅과 송년 오찬으로 이어진 따뜻한 문학 교류의 시간을 담았습니다.',
+      '※ 실버넷뉴스 게재 기사입니다. 전문은 아래 원문 링크에서 바로 읽으실 수 있습니다.'
+    ]
+  }
+];
+
+/* ============================================================
+   Standalone web edition (GitHub Pages)
+   - Initial content comes from ./data.json (snapshot of 준의 서재).
+   - Guestbook / comments / likes are read-only until a write
+     endpoint is connected: set GUESTBOOK_API_URL below.
+   ============================================================ */
+const GUESTBOOK_API_URL = ''; // e.g. 'https://script.google.com/macros/s/XXXX/exec' — leave '' until connected
+
+let db = {
+  likes: { 'novel-mother-mopping': 3 },
+  likedByMe: [],
+  comments: {},
+  recentComments: [],
+  wishes: [],
+  customWorks: [],
+  workOverrides: {}
+};
+
+function applyServerData(data) {
+  if (!data || typeof data !== 'object') return;
+  if (data.likes) db.likes = data.likes;
+  if (Array.isArray(data.likedByMe)) db.likedByMe = data.likedByMe;
+  if (data.comments) db.comments = data.comments;
+  if (Array.isArray(data.recentComments)) db.recentComments = data.recentComments;
+  if (Array.isArray(data.wishes)) db.wishes = data.wishes;
+  if (Array.isArray(data.customWorks)) db.customWorks = data.customWorks;
+  if (data.workOverrides && typeof data.workOverrides === 'object') db.workOverrides = data.workOverrides;
+}
+
+function guestbookReadyNoteHtml(message) {
+  return `
+    <div class="vo-note">
+      <div class="vo-note-title">실시간 방명록 저장소 연결 준비 중이에요!</div>
+      <div>${message || '지금은 읽기 전용으로 열려 있어 새 응원은 저장되지 않아요.'}<br>저장소가 연결되면 이 자리에서 바로 남길 수 있어요.</div>
+    </div>
+  `;
+}
+
+function renderGuestbookControlHtml(formId, nameId, textId, btnId) {
+  if (!GUESTBOOK_API_URL) return guestbookReadyNoteHtml();
+  return `
+    <form class="gb-form" id="${formId}">
+      <div class="gb-row">
+        <input class="gb-input" id="${nameId}" type="text" placeholder="이름" maxlength="16" value="${escapeHtml(getSavedName())}">
+        <input class="gb-input" id="${textId}" type="text" placeholder="아버님께 축하와 응원을 남겨 주세요" maxlength="200">
+      </div>
+      <button type="submit" class="gb-submit" id="${btnId}">축하 남기기</button>
+    </form>
+  `;
+}
+
+/* Guestbook API contract (used only once GUESTBOOK_API_URL is set):
+   GET  {GUESTBOOK_API_URL}?action=load -> snapshot JSON {likes, comments, recentComments, wishes, ...}
+   POST {GUESTBOOK_API_URL} JSON {type:'wish', name, text}
+                             JSON {type:'comment', workId, name, text}
+                             JSON {type:'like', workId} -> {ok, count, liked} or snapshot */
+async function refreshFromServer() {
+  if (!GUESTBOOK_API_URL) return;
+  try {
+    const res = await fetch(GUESTBOOK_API_URL + '?action=load', { cache: 'no-store' });
+    if (!res.ok) return;
+    const data = await res.json();
+    applyServerData(data);
+    render();
+  } catch (_) {}
+}
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible') refreshFromServer();
+});
+
+async function loadInitialData() {
+  try {
+    const res = await fetch('./data.json', { cache: 'no-store' });
+    if (res.ok) {
+      const data = await res.json();
+      applyServerData(data);
+    }
+  } catch (_) {}
+  render();
+  refreshFromServer();
+}
+
+function bindWishForm(root, formId, nameId, textId, btnId) {
+  const wf = root.querySelector('#' + formId);
+  if (!wf) return;
+  wf.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = root.querySelector('#' + nameId).value.trim() || '가족';
+    const text = root.querySelector('#' + textId).value.trim();
+    if (!text) { showToast('축하 메시지를 입력해 주세요'); return; }
+    setSavedName(name);
+    const btn = root.querySelector('#' + btnId);
+    if (!GUESTBOOK_API_URL) { showToast('실시간 방명록 저장소 연결 준비 중이에요!'); return; }
+    btn.disabled = true;
+    btn.textContent = '저장 중...';
+    try {
+      const res = await fetch(GUESTBOOK_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'wish', name, text })
+      });
+      const data = await res.json();
+      if (!res.ok || data.ok === false) throw new Error('save_failed');
+      applyServerData(data);
+      showToast('방명록에 저장됐어요!');
+      render();
+    } catch (_) {
+      btn.disabled = false;
+      btn.textContent = '축하 남기기';
+      showToast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }
+  });
+}
+
+function pad2(n) { return String(n).padStart(2, '0'); }
+function escapeHtml(s) {
+  return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._t);
+  showToast._t = setTimeout(() => t.classList.remove('show'), 2100);
+}
+
+function isBaseWork(id) {
+  return BASE_WORKS.some(w => w.id === id);
+}
+function getAllWorks() {
+  const ovMap = db.workOverrides || {};
+  const mergedBase = BASE_WORKS.map(w => {
+    const ov = ovMap[w.id];
+    if (!ov) return w;
+    return {
+      ...w,
+      genre: ov.genre || w.genre,
+      tag: ov.tag || w.tag,
+      title: ov.title || w.title,
+      author: ov.author || w.author,
+      date: ov.date || w.date,
+      excerpt: ov.excerpt || w.excerpt,
+      body: Array.isArray(ov.body) && ov.body.length ? ov.body : w.body,
+      sourceUrl: w.sourceUrl
+    };
+  });
+  return [...(db.customWorks || []), ...mergedBase];
+}
+function getWorkTitle(workId) {
+  const w = getAllWorks().find(x => x.id === workId);
+  return w ? w.title : '작품';
+}
+function getLikes(id) { return Number((db.likes && db.likes[id]) || 0); }
+function isLiked(id) { return (db.likedByMe || []).includes(id); }
+function getComments(workId) { return (db.comments && db.comments[workId]) || []; }
+function getSavedName() { return sessionStorage.getItem('jun_reader_name') || ''; }
+function setSavedName(n) { if (n) sessionStorage.setItem('jun_reader_name', n); }
+function getFontSize() { return sessionStorage.getItem('jun_fsize') || '18px'; }
+
+let state = {
+  view: sessionStorage.getItem('jun_view') || 'cover',
+  genre: sessionStorage.getItem('jun_genre') || 'novel',
+  workId: sessionStorage.getItem('jun_workId') || 'novel-mother-mopping',
+  authorTab: sessionStorage.getItem('jun_authorTab') || 'award'
+};
+function saveState() {
+  sessionStorage.setItem('jun_view', state.view);
+  sessionStorage.setItem('jun_genre', state.genre);
+  sessionStorage.setItem('jun_workId', state.workId);
+  sessionStorage.setItem('jun_authorTab', state.authorTab);
+}
+
+/* Ticker cycling (BEST <-> Guestbook one-liner) */
+let _tickerTimer = null;
+let _tickerIdx = 0;
+
+function stopTicker() {
+  if (_tickerTimer) { clearInterval(_tickerTimer); _tickerTimer = null; }
+}
+
+function startTicker(slides, root) {
+  stopTicker();
+  const bar = root.querySelector('#tickerBar');
+  const btn = root.querySelector('#tickerBtn');
+  if (!btn || !slides.length) return;
+  const badge = btn.querySelector('#tickerBadge');
+  const textEl = btn.querySelector('#tickerText');
+  const dots = btn.querySelectorAll('.ticker-dot');
+
+  function paint(idx, animate) {
+    const s = slides[idx];
+    if (!s) return;
+    if (animate) textEl.classList.add('swap-out');
+    setTimeout(() => {
+      if (bar) bar.classList.toggle('is-gb', !!s.isGb);
+      badge.textContent = s.badge;
+      badge.classList.toggle('gb', !!s.isGb);
+      textEl.innerHTML = s.html;
+      dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      textEl.classList.remove('swap-out');
+    }, animate ? 180 : 0);
+  }
+
+  _tickerIdx = _tickerIdx % slides.length;
+  paint(_tickerIdx, false);
+
+  btn.addEventListener('click', () => {
+    const cur = slides[_tickerIdx];
+    if (cur && typeof cur.onClick === 'function') cur.onClick();
+  });
+
+  if (slides.length > 1) {
+    _tickerTimer = setInterval(() => {
+      _tickerIdx = (_tickerIdx + 1) % slides.length;
+      paint(_tickerIdx, true);
+    }, 3600);
+  }
+}
+
+/* Move static HTML <a href> nodes back to hidden pool before innerHTML swaps */
+function parkStaticLinks() {
+  const pool = document.getElementById('staticLinksPool');
+  if (!pool) return;
+  ['news-fda-asia-2026', 'news-starlight-2026'].forEach(id => {
+    const el = document.getElementById('static-link-' + id);
+    if (el && el.parentElement !== pool) pool.appendChild(el);
+  });
+}
+
+function mountStaticLink(workId, slot) {
+  const el = document.getElementById('static-link-' + workId);
+  if (el && slot) {
+    slot.innerHTML = '';
+    slot.appendChild(el);
+    slot.classList.add('visible');
+  }
+}
+
+function syncBottomNav() {
+  const nav = document.getElementById('bottomNav');
+  if (!nav) return;
+  let activeKey = 'cover';
+  if (state.view === 'cover') activeKey = 'cover';
+  else if (state.view === 'author') activeKey = 'author';
+  else if (state.view === 'guestbook' || state.view === 'award') activeKey = 'guestbook';
+  else if (state.view === 'reader') {
+    const g = (getAllWorks().find(w => w.id === state.workId)?.genre || state.genre);
+    activeKey = (g === 'article') ? 'article' : 'lit';
+  } else {
+    activeKey = (state.genre === 'article') ? 'article' : 'lit';
+  }
+  nav.querySelectorAll('[data-nav]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.nav === activeKey);
+  });
+}
+
+function go(view, opts = {}) {
+  state.view = view;
+  if (opts.genre) state.genre = opts.genre;
+  if (opts.workId) state.workId = opts.workId;
+  saveState();
+  render();
+  window.scrollTo(0, 0);
+}
+
+function render() {
+  document.documentElement.style.setProperty('--body-size', getFontSize());
+  stopTicker();
+  parkStaticLinks();
+  const root = document.getElementById('app');
+  const works = getAllWorks();
+  const counts = {
+    poem: works.filter(w => w.genre === 'poem').length,
+    novel: works.filter(w => w.genre === 'novel').length,
+    article: works.filter(w => w.genre === 'article').length
+  };
+
+  /* ---------------- HOME COVER (MAGAZINE B EDITION) ---------------- */
+  if (state.view === 'cover') {
+    const bestWork = [...works].sort((a, b) => getLikes(b.id) - getLikes(a.id))[0] || works[0];
+    const bestLikes = bestWork ? getLikes(bestWork.id) : 0;
+    const wishes = db.wishes || [];
+    const latestWish = wishes[0];
+    const recent = (db.recentComments || []).slice(0, 3);
+
+    const tickerSlides = [];
+    if (bestWork) {
+      tickerSlides.push({
+        badge: 'BEST',
+        isGb: false,
+        html: `<strong>〈${escapeHtml(bestWork.title)}〉</strong> · ${GENRE_META[bestWork.genre].label} · 공감 👍 ${bestLikes}`,
+        onClick: () => go('reader', { workId: bestWork.id })
+      });
+    }
+    tickerSlides.push({
+      badge: '💌 방명록',
+      isGb: true,
+      html: latestWish
+        ? `“${escapeHtml(latestWish.text)}” — <strong>${escapeHtml(latestWish.name || '가족')}</strong>`
+        : '“첫 번째 축하 한 줄을 남겨 주세요”',
+      onClick: () => go('guestbook')
+    });
+
+    root.innerHTML = `
+      <div class="ticker-bar" id="tickerBar">
+        <button type="button" class="ticker-inner" id="tickerBtn" aria-label="추천 글 및 방명록 바로가기">
+          <span class="ticker-badge" id="tickerBadge">BEST</span>
+          <div class="ticker-viewport">
+            <div class="ticker-text" id="tickerText"></div>
+          </div>
+          <span class="ticker-dots" aria-hidden="true">
+            ${tickerSlides.map((_, i) => `<span class="ticker-dot ${i===0?'active':''}"></span>`).join('')}
+          </span>
+          <span class="ticker-chev">›</span>
+        </button>
+      </div>
+
+      <section class="cover-poster" aria-label="준의 서재 표지">
+        <div class="cover-grain" aria-hidden="true"></div>
+        <div class="cover-eyebrow">ISSUE NO. 01 · 2026</div>
+
+        <div class="cover-center-hub">
+          <div class="cover-orbit-grid">
+            <div class="cover-side-col left">
+              <button type="button" class="cover-menu-btn left m-green" data-open-genre="novel">
+                <span class="cover-menu-en"><i class="menu-dot"></i>01. WORKS</span>
+                <span class="cover-menu-ko">시/수필<span class="menu-chev">›</span></span>
+              </button>
+              <button type="button" class="cover-menu-btn left m-amber" id="sideAuthorBtn">
+                <span class="cover-menu-en"><i class="menu-dot"></i>03. PROFILE</span>
+                <span class="cover-menu-ko">작가소개<span class="menu-chev">›</span></span>
+              </button>
+            </div>
+
+            <div class="cover-j-wrap" aria-hidden="true">
+              <span class="cover-j-letter">J</span>
+              <span class="cover-j-spark">✦</span>
+            </div>
+
+            <div class="cover-side-col right">
+              <button type="button" class="cover-menu-btn right m-blue" data-open-genre="article">
+                <span class="cover-menu-en">02. ARTICLES<i class="menu-dot"></i></span>
+                <span class="cover-menu-ko"><span class="menu-chev">‹</span>기사</span>
+              </button>
+              <button type="button" class="cover-menu-btn right m-plum" id="sideAwardGbBtn">
+                <span class="cover-menu-en">04. ARCHIVE<i class="menu-dot"></i></span>
+                <span class="cover-menu-ko"><span class="menu-chev">‹</span>방명록</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="cover-title-block">
+            <div class="cover-rule-row">
+              <h1 class="cover-title-ko">준의 서재</h1>
+            </div>
+            <div class="cover-caption-en">ESSAYS, POEMS &amp; JOURNALISM</div>
+            <div class="cover-award-line"><span class="award-star">✦</span><span>제41회 현대계간문학 신인문학상 수필부문 당선</span><span class="award-star">✦</span></div>
+          </div>
+        </div>
+
+        <div class="cover-bottom">
+          <span class="scroll-hint">↓ CONTENTS</span>
+        </div>
+      </section>
+
+      <main class="editorial-section">
+        <div>
+          <div class="ed-block-head">
+            <h2 class="ed-block-title">CONTENTS · 목차</h2>
+            <span class="ed-block-meta">${works.length}편 수록</span>
+          </div>
+          <div class="index-list">
+            <button type="button" class="index-row" data-open-genre="poem">
+              <span class="circle-num">1</span>
+              <div class="index-body">
+                <span class="index-label">시</span>
+                <span class="index-sub">${counts.poem > 0 ? `${counts.poem}편 수록` : '아직 준비 중 · 첫 시를 올려 주세요'}</span>
+              </div>
+              <span class="index-arrow">→</span>
+            </button>
+            <button type="button" class="index-row" data-open-genre="novel">
+              <span class="circle-num">2</span>
+              <div class="index-body">
+                <span class="index-label">수필</span>
+                <span class="index-sub">${counts.novel}편 · 〈어머니의 걸레질〉, 〈돈의 얼굴〉</span>
+              </div>
+              <span class="index-arrow">→</span>
+            </button>
+            <button type="button" class="index-row" data-open-genre="article">
+              <span class="circle-num">3</span>
+              <div class="index-body">
+                <span class="index-label">기사</span>
+                <span class="index-sub">${counts.article}편 · 실버넷뉴스 장동준 기자</span>
+              </div>
+              <span class="index-arrow">→</span>
+            </button>
+            <button type="button" class="index-row" id="idxAwardBtn">
+              <span class="circle-num">4</span>
+              <div class="index-body">
+                <span class="index-label">수상 · 방명록</span>
+                <span class="index-sub">2026.09 신인문학상 시상날 사진 5장 · 응원 ${wishes.length}개</span>
+              </div>
+              <span class="index-arrow">→</span>
+            </button>
+            <button type="button" class="index-row" id="idxAuthorBtn">
+              <span class="circle-num">5</span>
+              <div class="index-body">
+                <span class="index-label">작가 소개</span>
+                <span class="index-sub">장동준 · 수필가 · 실버넷뉴스 기자</span>
+              </div>
+              <span class="index-arrow">→</span>
+            </button>
+          </div>
+        </div>
+
+        <section class="recent-box" aria-label="최근 댓글">
+          <div class="ed-block-head">
+            <h3 class="ed-block-title">RECENT NOTES · 최근 댓글</h3>
+            <span class="ed-block-meta">${recent.length}건</span>
+          </div>
+          ${recent.length === 0
+            ? `<div class="recent-empty">아직 등록된 댓글이 없어요. 글에 첫 감상을 남겨 보세요.</div>`
+            : recent.map(c => `
+                <button type="button" class="recent-item" data-open-work="${escapeHtml(c.workId)}">
+                  <div class="recent-item-top">
+                    <span>〈${escapeHtml(getWorkTitle(c.workId))}〉 · ${escapeHtml(c.name)}</span>
+                    <span style="color:var(--soft);font-weight:500;">${escapeHtml(c.date)}</span>
+                  </div>
+                  <div class="recent-item-text">${escapeHtml(c.text)}</div>
+                </button>
+              `).join('')
+          }
+        </section>
+      </main>
+    `;
+    syncBottomNav();
+    startTicker(tickerSlides, root);
+    root.querySelectorAll('[data-open-genre]').forEach(b => b.addEventListener('click', () => go('list', { genre: b.dataset.openGenre })));
+    root.querySelectorAll('[data-open-work]').forEach(b => b.addEventListener('click', () => go('reader', { workId: b.dataset.openWork })));
+    root.querySelector('#sideAwardGbBtn').addEventListener('click', () => go('guestbook'));
+    root.querySelector('#sideAuthorBtn').addEventListener('click', () => go('author'));
+    root.querySelector('#idxAwardBtn').addEventListener('click', () => go('guestbook'));
+    root.querySelector('#idxAuthorBtn').addEventListener('click', () => go('author'));
+    return;
+  }
+
+  /* ---------------- GUESTBOOK & AWARD ENTRY ---------------- */
+  if (state.view === 'guestbook') {
+    const wishes = db.wishes || [];
+    root.innerHTML = `
+      <main class="page-shell">
+        <header class="top-bar">
+          <button type="button" class="back-btn" id="toCover">← 홈</button>
+          <button type="button" class="pill-btn" id="openAuthorBtn">작가 소개</button>
+        </header>
+
+        <div class="section-head">
+          <h1>수상 · 방명록</h1>
+          <span class="section-meta">${wishes.length}개의 응원</span>
+        </div>
+
+        <button type="button" class="award-jump-card" id="openAwardFromGb">
+          <img src="award-couple.jpg" class="award-jump-thumb" alt="신인문학상 시상날 사진">
+          <div class="award-jump-body">
+            <span class="award-jump-kicker">ARCHIVE · 2026.09.12</span>
+            <span class="award-jump-title">신인문학상 시상날 화보 보기</span>
+            <span style="font-size:12.5px;color:var(--soft);">등단패 · 시상식 현장 사진 5장</span>
+          </div>
+          <span style="font-size:18px;color:var(--soft);">›</span>
+        </button>
+
+        <section class="gb-card">
+          <h3>등단 축하 · 서재 방명록</h3>
+          ${renderGuestbookControlHtml('wishForm', 'wishName', 'wishText', 'wishSubmit')}
+          <div class="gb-list">
+            ${wishes.length === 0
+              ? `<div class="gb-empty">첫 번째 축하 메시지를 남겨 주세요.</div>`
+              : wishes.map(w => `
+                  <div class="gb-item">
+                    <div class="gb-item-head">
+                      <span>${escapeHtml(w.name || '가족')}</span>
+                      <span class="gb-item-date">${escapeHtml(w.date || '')}</span>
+                    </div>
+                    <div>${escapeHtml(w.text)}</div>
+                  </div>
+                `).join('')
+            }
+          </div>
+        </section>
+      </main>
+    `;
+    syncBottomNav();
+    root.querySelector('#toCover').addEventListener('click', () => go('cover'));
+    root.querySelector('#openAuthorBtn').addEventListener('click', () => go('author'));
+    root.querySelector('#openAwardFromGb').addEventListener('click', () => go('award'));
+    bindWishForm(root, 'wishForm', 'wishName', 'wishText', 'wishSubmit');
+    return;
+  }
+
+  /* ---------------- AUTHOR BIO (Black Tabbed Switcher: 수상 기록 | 축하 방명록) ---------------- */
+  if (state.view === 'author') {
+    const wishes = db.wishes || [];
+    const curTab = state.authorTab === 'gb' ? 'gb' : 'award';
+    root.innerHTML = `
+      <main class="page-shell">
+        <header class="top-bar">
+          <button type="button" class="back-btn" id="toCover">← 홈</button>
+          <span class="section-meta">PROFILE · 장동준</span>
+        </header>
+
+        <section class="author-hero">
+          <img src="jun-portrait.png" class="author-avatar-lg" alt="장동준 작가님 일러스트">
+          <h1 class="author-name">장동준</h1>
+          <div class="author-sub">1961년생 · 수필가 · 실버넷뉴스 기자</div>
+        </section>
+
+        <section class="info-card">
+          <div class="info-row"><span class="info-lbl">이력</span><span>오랜 세월 은행원으로 일한 뒤, 삶과 사람의 이야기를 글로 기록하며 실버넷뉴스 기자로 활동하고 있습니다.</span></div>
+          <div class="info-row"><span class="info-lbl">대표작</span><span>〈어머니의 걸레질〉, 〈돈의 얼굴〉</span></div>
+        </section>
+
+        <div class="author-tabs" role="tablist" aria-label="수상 기록 및 축하 방명록">
+          <button type="button" class="author-tab ${curTab==='award'?'active':''}" data-atab="award">수상 기록</button>
+          <button type="button" class="author-tab ${curTab==='gb'?'active':''}" data-atab="gb">축하 방명록 (${wishes.length})</button>
+        </div>
+
+        ${curTab === 'award' ? `
+          <section class="info-card" style="border-color:rgba(158,132,82,0.55);background:var(--surface);">
+            <div class="info-row"><span class="info-lbl">수상</span><span style="font-weight:700;color:var(--ink);">제41회 현대계간문학 신인문학상 수필부문 당선</span></div>
+            <div class="info-row"><span class="info-lbl">등단패</span><span>제26-13호 · 성명 장동준</span></div>
+            <div class="info-row"><span class="info-lbl">일시</span><span>2026년 9월 12일 (토) 오후 1시</span></div>
+            <div class="info-row"><span class="info-lbl">장소</span><span>한국문학협회 명성문화예술센터 2층</span></div>
+          </section>
+
+          <div class="gallery-list">
+            ${AWARD_PHOTOS.map((p, idx) => `
+              <button type="button" class="gallery-card" data-zoom="${idx}">
+                <img src="${p.src}" alt="${escapeHtml(p.cap)}">
+                <div class="gallery-cap">
+                  <span>${escapeHtml(p.cap)}</span>
+                  <span class="zoom-hint">크게 보기</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        ` : `
+          <section class="gb-card">
+            <h3>등단 축하 · 서재 방명록</h3>
+            ${renderGuestbookControlHtml('authorWishForm', 'awName', 'awText', 'awSubmit')}
+            <div class="gb-list">
+              ${wishes.length === 0
+                ? `<div class="gb-empty">첫 번째 축하 메시지를 남겨 주세요.</div>`
+                : wishes.map(w => `
+                    <div class="gb-item">
+                      <div class="gb-item-head">
+                        <span>${escapeHtml(w.name || '가족')}</span>
+                        <span class="gb-item-date">${escapeHtml(w.date || '')}</span>
+                      </div>
+                      <div>${escapeHtml(w.text)}</div>
+                    </div>
+                  `).join('')
+              }
+            </div>
+          </section>
+        `}
+      </main>
+    `;
+    syncBottomNav();
+    root.querySelector('#toCover').addEventListener('click', () => go('cover'));
+    root.querySelectorAll('[data-atab]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.authorTab = btn.dataset.atab;
+        saveState();
+        render();
+      });
+    });
+    root.querySelectorAll('[data-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = AWARD_PHOTOS[Number(btn.dataset.zoom)];
+        if (!p) return;
+        document.getElementById('lbImg').src = p.src;
+        document.getElementById('lbImg').alt = p.cap;
+        document.getElementById('lbCap').textContent = p.cap;
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
+    bindWishForm(root, 'authorWishForm', 'awName', 'awText', 'awSubmit');
+    return;
+  }
+
+  /* ---------------- AWARD GALLERY ---------------- */
+  if (state.view === 'award') {
+    root.innerHTML = `
+      <main class="page-shell">
+        <header class="top-bar">
+          <button type="button" class="back-btn" id="toCover">← 홈</button>
+          <button type="button" class="pill-btn" id="goGbFromAward">축하 방명록</button>
+        </header>
+
+        <div class="section-head">
+          <h1>신인문학상 시상날</h1>
+          <span class="section-meta">2026.09</span>
+        </div>
+
+        <section class="info-card">
+          <div class="info-row"><span class="info-lbl">수상</span><span>제41회 현대계간문학 신인문학상 수필부문 당선</span></div>
+          <div class="info-row"><span class="info-lbl">등단패</span><span>제26-13호 · 성명 장동준</span></div>
+          <div class="info-row"><span class="info-lbl">일시</span><span>2026년 9월 12일 (토) 오후 1시</span></div>
+          <div class="info-row"><span class="info-lbl">장소</span><span>한국문학협회 명성문화예술센터 2층</span></div>
+        </section>
+
+        <div class="gallery-list">
+          ${AWARD_PHOTOS.map((p, idx) => `
+            <button type="button" class="gallery-card" data-zoom="${idx}">
+              <img src="${p.src}" alt="${escapeHtml(p.cap)}">
+              <div class="gallery-cap">
+                <span>${escapeHtml(p.cap)}</span>
+                <span class="zoom-hint">크게 보기</span>
+              </div>
+            </button>
+          `).join('')}
+        </div>
+      </main>
+    `;
+    syncBottomNav();
+    root.querySelector('#toCover').addEventListener('click', () => go('cover'));
+    root.querySelector('#goGbFromAward').addEventListener('click', () => go('guestbook'));
+    root.querySelectorAll('[data-zoom]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const p = AWARD_PHOTOS[Number(btn.dataset.zoom)];
+        if (!p) return;
+        document.getElementById('lbImg').src = p.src;
+        document.getElementById('lbImg').alt = p.cap;
+        document.getElementById('lbCap').textContent = p.cap;
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
+    return;
+  }
+
+  /* ---------------- LIST VIEW ---------------- */
+  if (state.view === 'list') {
+    const isLit = (state.genre === 'poem' || state.genre === 'novel');
+    const meta = GENRE_META[state.genre] || GENRE_META.novel;
+    const list = works.filter(w => w.genre === state.genre);
+    root.innerHTML = `
+      <main class="page-shell">
+        <header class="top-bar">
+          <button type="button" class="back-btn" id="toCover">← 홈</button>
+        </header>
+
+        ${isLit ? `
+          <div class="lit-tabs" role="tablist" aria-label="시/수필 갈래">
+            <button type="button" class="lit-tab ${state.genre==='novel'?'active':''}" data-genre="novel">수필 (${counts.novel})</button>
+            <button type="button" class="lit-tab ${state.genre==='poem'?'active':''}" data-genre="poem">시 (${counts.poem})</button>
+          </div>
+        ` : ''}
+
+        <div class="section-head">
+          <h1>${isLit ? (state.genre==='poem' ? '시' : '수필') : '기사'}</h1>
+          <span class="section-meta">${pad2(list.length)}편</span>
+        </div>
+
+        ${list.length === 0 ? `
+          <div class="empty-box">
+            <div>${escapeHtml(meta.empty).replace(/\n/g, '<br>')}</div>
+          </div>
+        ` : `
+          <div class="work-list">
+            ${list.map(w => `
+              <button type="button" class="work-card" data-open-work="${escapeHtml(w.id)}">
+                <div class="work-kicker">${escapeHtml(w.tag || meta.label)}</div>
+                <h2 class="work-title">${escapeHtml(w.title)}</h2>
+                <p class="work-excerpt">${escapeHtml(w.excerpt || (w.body[0] || ''))}</p>
+                <div class="work-foot">
+                  <span>${escapeHtml(w.author)} · ${escapeHtml(w.date)}</span>
+                  <span>공감 👍 ${getLikes(w.id)} · 댓글 ${getComments(w.id).length}</span>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+        `}
+      </main>
+    `;
+    syncBottomNav();
+    root.querySelector('#toCover').addEventListener('click', () => go('cover'));
+    root.querySelectorAll('[data-genre]').forEach(btn => btn.addEventListener('click', () => go('list', { genre: btn.dataset.genre })));
+    root.querySelectorAll('[data-open-work]').forEach(btn => btn.addEventListener('click', () => go('reader', { workId: btn.dataset.openWork })));
+    return;
+  }
+
+  /* ---------------- READER VIEW ---------------- */
+  const work = works.find(w => w.id === state.workId) || works[0];
+  if (!work) { go('cover'); return; }
+  const meta = GENRE_META[work.genre] || GENRE_META.novel;
+  const likes = getLikes(work.id);
+  const liked = isLiked(work.id);
+  const comments = getComments(work.id);
+  const fsz = getFontSize();
+
+  root.innerHTML = `
+    <main class="page-shell">
+      <header class="top-bar">
+        <button type="button" class="back-btn" id="toList">← ${meta.label} 목록</button>
+        <div class="font-controls" aria-label="글씨 크기 조절">
+          <button type="button" class="fbtn s1 ${fsz==='16.5px'?'active':''}" data-fs="16.5px">가</button>
+          <button type="button" class="fbtn s2 ${fsz==='18px'?'active':''}" data-fs="18px">가</button>
+          <button type="button" class="fbtn s3 ${fsz==='21.5px'?'active':''}" data-fs="21.5px">가</button>
+        </div>
+      </header>
+
+      <article class="article-wrap">
+        <div class="article-kicker">${escapeHtml(work.tag || meta.label)}</div>
+        <h1 class="article-title">${escapeHtml(work.title)}</h1>
+        <div class="article-byline">${escapeHtml(work.author)} · ${escapeHtml(work.date)}</div>
+
+        <div class="article-body ${work.genre === 'poem' ? 'poem' : ''}">${work.genre === 'poem'
+            ? escapeHtml(work.body.join('\n\n').trim())
+            : work.body.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')
+          }</div>
+        <div class="static-link-wrap" id="articleLinkSlot"></div>
+      </article>
+
+      <section class="react-box">
+        <span class="react-label">${work.genre === 'article' ? '이 기사가 좋았다면' : '이 글이 마음에 남았다면'}</span>
+        <button type="button" class="like-btn ${liked ? 'liked' : ''}" id="likeBtn">
+          <span>공감 👍</span>
+          <strong id="likeCount">${likes}</strong>
+        </button>
+      </section>
+
+      <section class="gb-card">
+        <h3>댓글 (${comments.length})</h3>
+        ${GUESTBOOK_API_URL ? `
+        <form class="gb-form" id="cmtForm">
+          <div class="gb-row">
+            <input class="gb-input" id="cmtName" type="text" placeholder="이름" maxlength="16" value="${escapeHtml(getSavedName())}">
+            <input class="gb-input" id="cmtText" type="text" placeholder="이 글에 한 줄 감상을 남겨 주세요" maxlength="200">
+          </div>
+          <button type="submit" class="gb-submit" id="cmtSubmit">댓글 남기기</button>
+        </form>
+        ` : guestbookReadyNoteHtml('지금은 읽기 전용으로 열려 있어 새 댓글은 저장되지 않아요.')}
+        <div class="gb-list">
+          ${comments.length === 0
+            ? `<div class="gb-empty">첫 번째 댓글을 남겨 주세요.</div>`
+            : comments.map(c => `
+                <div class="gb-item">
+                  <div class="gb-item-head">
+                    <span>${escapeHtml(c.name || '가족')}</span>
+                    <span class="gb-item-date">${escapeHtml(c.date || '')}</span>
+                  </div>
+                  <div>${escapeHtml(c.text)}</div>
+                </div>
+              `).join('')
+          }
+        </div>
+      </section>
+    </main>
+  `;
+  syncBottomNav();
+
+  if (work.sourceUrl) {
+    mountStaticLink(work.id, root.querySelector('#articleLinkSlot'));
+  }
+
+  root.querySelector('#toList').addEventListener('click', () => go('list', { genre: work.genre }));
+  root.querySelectorAll('[data-fs]').forEach(btn => {
+    btn.addEventListener('click', () => { sessionStorage.setItem('jun_fsize', btn.dataset.fs); render(); });
+  });
+
+  root.querySelector('#likeBtn').addEventListener('click', async () => {
+    if (!GUESTBOOK_API_URL) {
+      showToast('실시간 공감 저장소 연결 준비 중이에요!');
+      return;
+    }
+    const btn = root.querySelector('#likeBtn');
+    btn.disabled = true;
+    try {
+      const res = await fetch(GUESTBOOK_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'like', workId: work.id })
+      });
+      const data = await res.json();
+      if (!res.ok || data.ok === false) throw new Error('like_failed');
+      if (typeof data.count === 'number') {
+        db.likes[work.id] = data.count;
+        const idx = db.likedByMe.indexOf(work.id);
+        if (data.liked && idx === -1) db.likedByMe.push(work.id);
+        if (!data.liked && idx !== -1) db.likedByMe.splice(idx, 1);
+        root.querySelector('#likeCount').textContent = String(data.count);
+        btn.classList.toggle('liked', !!data.liked);
+      } else {
+        applyServerData(data);
+        render();
+      }
+    } catch (_) {
+      showToast('공감을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  const cmtForm = root.querySelector('#cmtForm');
+  if (cmtForm) cmtForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = root.querySelector('#cmtName').value.trim() || '가족';
+    const text = root.querySelector('#cmtText').value.trim();
+    if (!text) { showToast('댓글 내용을 입력해 주세요'); return; }
+    setSavedName(name);
+    const btn = root.querySelector('#cmtSubmit');
+    if (!GUESTBOOK_API_URL) { showToast('실시간 방명록 저장소 연결 준비 중이에요!'); return; }
+    btn.disabled = true;
+    btn.textContent = '저장 중...';
+    try {
+      const res = await fetch(GUESTBOOK_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ type: 'comment', workId: work.id, name, text })
+      });
+      const data = await res.json();
+      if (!res.ok || data.ok === false) throw new Error('cmt_failed');
+      applyServerData(data);
+      showToast('댓글이 저장됐어요!');
+      render();
+    } catch (_) {
+      btn.disabled = false;
+      btn.textContent = '댓글 남기기';
+      showToast('댓글을 저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    }
+  });
+}
+
+document.querySelectorAll('#bottomNav [data-nav]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = btn.dataset.nav;
+    if (t === 'cover') go('cover');
+    else if (t === 'author') go('author');
+    else if (t === 'guestbook') go('guestbook');
+    else if (t === 'lit') go('list', { genre: 'novel' });
+    else go('list', { genre: t });
+  });
+});
+
+/* Public web edition: work register/edit/delete sheet is intentionally omitted. */
+
+document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
+document.getElementById('lightbox').addEventListener('click', (e) => {
+  if (e.target.id === 'lightbox' || e.target.id === 'lbImg') document.getElementById('lightbox').classList.remove('open');
+});
+
+// Touch left/right swipe to go back
+let _swX = 0, _swY = 0, _swActive = false;
+document.addEventListener('touchstart', (e) => {
+  if (document.getElementById('lightbox').classList.contains('open')) return;
+  const tag = (e.target && e.target.tagName) || '';
+  if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+  if (e.touches.length !== 1) return;
+  _swX = e.touches[0].clientX;
+  _swY = e.touches[0].clientY;
+  _swActive = true;
+}, { passive: true });
+document.addEventListener('touchend', (e) => {
+  if (!_swActive || state.view === 'cover') { _swActive = false; return; }
+  _swActive = false;
+  const t = e.changedTouches[0];
+  const dx = t.clientX - _swX;
+  const dy = t.clientY - _swY;
+  if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    if (state.view === 'reader') {
+      const w = getAllWorks().find(x => x.id === state.workId);
+      go('list', { genre: w ? w.genre : state.genre });
+    } else {
+      go('cover');
+    }
+  }
+}, { passive: true });
+
+loadInitialData();
+</script>
+</body>
+</html>
