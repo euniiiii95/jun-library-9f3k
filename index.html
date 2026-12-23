@@ -1270,6 +1270,71 @@ body {
   cursor: pointer;
   border: none;
 }
+.quote-save-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  background: #141414;
+  color: #F6F4EF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
+.tap-quote-hint {
+  margin: 0 0 18px;
+  font-size: 12px;
+  color: var(--soft);
+  letter-spacing: 0.01em;
+}
+.hl-para {
+  padding: 6px 10px;
+  margin-left: -10px;
+  margin-right: -10px;
+  border-left: 2.5px solid transparent;
+  border-radius: 2px;
+  transition: background 180ms ease, border-color 180ms ease;
+  cursor: pointer;
+}
+.hl-para.selected {
+  background: rgba(226, 197, 138, 0.28);
+  border-left-color: #8A6F3C;
+}
+.hl-bar {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+  z-index: 88;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #141414;
+  color: #F6F4EF;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+  white-space: nowrap;
+}
+.hl-bar button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: none;
+  background: #E2C58A;
+  color: #141414;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.hl-bar button.hl-cancel {
+  background: transparent;
+  color: #D7CFC0;
+  padding: 0 8px;
+  font-weight: 600;
+}
 .judges-box-title {
   font-weight: 700;
   color: var(--ink);
@@ -2161,11 +2226,11 @@ function bindWishForm(root, formId, nameId, textId, btnId) {
 }
 
 function pad2(n) { return String(n).padStart(2, '0'); }
-function openQuoteCardModal(work) {
+function openQuoteCardModal(work, overrideText) {
   const existing = document.getElementById('quoteModalBg');
   if (existing) existing.remove();
   let theme = 'paper';
-  const defaultText = (work.excerpt || (work.body && work.body[0]) || work.title || '').replace(/\\n/g, '\n').trim();
+  const defaultText = (overrideText || work.excerpt || (work.body && work.body[0]) || work.title || '').replace(/\\n/g, '\n').trim();
   const bg = document.createElement('div');
   bg.id = 'quoteModalBg';
   bg.className = 'quote-modal-bg';
@@ -2409,6 +2474,7 @@ function go(view, opts = {}) {
 }
 
 function render() {
+  document.querySelectorAll('.hl-bar').forEach(el => el.remove());
   document.documentElement.style.setProperty('--body-size', getFontSize());
   stopTicker();
   parkStaticLinks();
@@ -2882,8 +2948,12 @@ function render() {
         </div>
 
         ${(() => {
+          const hint = `<div class="tap-quote-hint">마음에 드는 문단을 톡 누르면 밑줄과 함께 카드로 저장할 수 있어요</div>`;
           if (work.genre === 'poem') {
-            return `<div class="article-body poem">${escapeHtml(work.body.join('\n\n').trim())}</div>`;
+            const stanzas = (work.body || []).map((p, idx) =>
+              `<div class="hl-para" data-hl-idx="${idx}">${escapeHtml(String(p || '').trim()).replace(/\n/g, '<br>')}</div>`
+            ).join('<div style="height:18px;"></div>');
+            return hint + `<div class="article-body poem">${stanzas}</div>`;
           }
           const chapters = [];
           const rendered = work.body.map((p, idx) => {
@@ -2893,7 +2963,7 @@ function render() {
               chapters.push({ id: cid, num: m[1], title: m[2] });
               return `<h2 class="chapter-heading" id="${cid}">${escapeHtml(p)}</h2>`;
             }
-            return `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
+            return `<p class="hl-para" data-hl-idx="${idx}">${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
           }).join('');
           const navHtml = chapters.length >= 2 ? `
             <nav class="chapter-nav" aria-label="차례 바로가기">
@@ -2901,7 +2971,7 @@ function render() {
               ${chapters.map(c => `<button type="button" class="chapter-jump-btn" data-jump-ch="${c.id}"><span>${escapeHtml(c.num)}부 · ${escapeHtml(c.title)}</span><span>↓</span></button>`).join('')}
             </nav>
           ` : '';
-          return navHtml + `<div class="article-body">${rendered}</div>`;
+          return navHtml + hint + `<div class="article-body">${rendered}</div>`;
         })()}
         <div class="static-link-wrap" id="articleLinkSlot"></div>
       </article>
@@ -2951,6 +3021,30 @@ function render() {
   root.querySelector('#toList').addEventListener('click', () => go('list', { genre: work.genre }));
   const qBtn = root.querySelector('#openQuoteCardBtn');
   if (qBtn) qBtn.addEventListener('click', () => openQuoteCardModal(work));
+  let hlBar = null;
+  const clearHl = () => {
+    root.querySelectorAll('.hl-para.selected').forEach(el => el.classList.remove('selected'));
+    if (hlBar) { hlBar.remove(); hlBar = null; }
+  };
+  root.querySelectorAll('.hl-para').forEach(el => {
+    el.addEventListener('click', () => {
+      const wasSelected = el.classList.contains('selected');
+      clearHl();
+      if (wasSelected) return;
+      el.classList.add('selected');
+      const idx = Number(el.dataset.hlIdx);
+      const chosenText = String((work.body && work.body[idx]) || '').trim();
+      hlBar = document.createElement('div');
+      hlBar.className = 'hl-bar';
+      hlBar.innerHTML = `<button type="button" id="hlMakeCard">이 문장으로 카드 저장</button><button type="button" class="hl-cancel" id="hlCancel">해제</button>`;
+      document.body.appendChild(hlBar);
+      hlBar.querySelector('#hlMakeCard').addEventListener('click', () => {
+        clearHl();
+        openQuoteCardModal(work, chosenText);
+      });
+      hlBar.querySelector('#hlCancel').addEventListener('click', clearHl);
+    });
+  });
   root.querySelectorAll('[data-jump-ch]').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = root.querySelector('#' + btn.dataset.jumpCh);
