@@ -79,8 +79,8 @@ body {
   transition: background 280ms ease, border-color 280ms ease;
 }
 .ticker-bar.is-gb {
-  background: rgba(244, 240, 232, 0.98);
-  border-bottom-color: rgba(158, 132, 82, 0.34);
+  background: #233040;
+  border-bottom-color: #1A2430;
 }
 
 .ticker-inner {
@@ -113,9 +113,9 @@ body {
   transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
 }
 .ticker-badge.gb {
-  background: #EDE8DE;
-  border-color: #CEC6B8;
-  color: #2B2925;
+  background: transparent;
+  border-color: rgba(226, 197, 138, 0.72);
+  color: #E2C58A;
   font-family: 'Pretendard', sans-serif;
   letter-spacing: 0.04em;
 }
@@ -142,7 +142,10 @@ body {
 }
 .ticker-bar.is-gb .ticker-text {
   font-family: 'Hahmlet', Georgia, serif;
-  color: #2A2723;
+  color: #F6F4EF;
+}
+.ticker-bar.is-gb .ticker-chev {
+  color: #E2C58A;
 }
 .ticker-text.swap-out {
   opacity: 0;
@@ -168,8 +171,11 @@ body {
   border-radius: 99px;
   background: var(--ink);
 }
+.ticker-bar.is-gb .ticker-dot {
+  background: rgba(246, 244, 239, 0.32);
+}
 .ticker-bar.is-gb .ticker-dot.active {
-  background: #8A6F3C;
+  background: #E2C58A;
 }
 
 .ticker-chev {
