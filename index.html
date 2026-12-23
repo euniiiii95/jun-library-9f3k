@@ -2064,7 +2064,8 @@ function getWorkTitle(workId) {
   const w = getAllWorks().find(x => x.id === workId);
   return w ? w.title : '작품';
 }
-function getLikes(id) { return Number((db.likes && db.likes[id]) || 0); }
+const SEED_LIKES = { 'poem-playing-alone-2025': 10 };
+function getLikes(id) { return Number((db.likes && db.likes[id]) || 0) + (SEED_LIKES[id] || 0); }
 function isLiked(id) { return (db.likedByMe || []).includes(id); }
 function getComments(workId) { return (db.comments && db.comments[workId]) || []; }
 function getSavedName() { return sessionStorage.getItem('jun_reader_name') || ''; }
@@ -2444,7 +2445,7 @@ function render() {
         </section>
 
         <section class="info-card">
-          <div class="info-row"><span class="info-lbl">소개</span><span>늦게 온 봄에도, 글은 조용히 피어납니다.<br><br>30여 년 금융 현장을 지켜 온 뒤 비로소 삶의 속도를 늦추었습니다. 지나온 날을 과장 없이 돌아보고, 우리 곁의 작은 온기를 담담히 기록하며 매일 한 걸음씩 정진하고 있습니다.<br><br>시와 수필을 쓰고 실버넷뉴스 기자로 활동하며, 제41회 현대계간문학 신인문학상 수필부문으로 등단했습니다.</span></div>
+          <div class="info-row"><span class="info-lbl">소개</span><span>평생 금융 현장에서 숫자와 사람을 마주했습니다.<br><br>은퇴 후 삶의 속도를 늦추며, 오래 품어 온 이야기를 시와 수필로 차곡차곡 엮고 있습니다. 매일 쓰고 다듬으며, 한 걸음씩 정진하는 중입니다.<br><br>실버넷뉴스 기자로 활동하며, 제41회 현대계간문학 신인문학상 수필부문으로 등단했습니다.</span></div>
           <div class="info-row"><span class="info-lbl">활동</span><span>詩人모임 〈강남글숲〉 회원 · 실버넷뉴스 기자</span></div>
           <div class="info-row"><span class="info-lbl">대표작</span><span>〈어머니의 걸레질〉, 〈돈의 얼굴〉, 〈하늘을 꿈꾸던 소년, 다른 항로를 날다〉, 〈심연의 꽃〉</span></div>
         </section>
