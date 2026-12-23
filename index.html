@@ -47,6 +47,7 @@
 html, body {
   margin: 0;
   padding: 0;
+  overscroll-behavior-x: none;
   min-height: 100%;
   background: var(--paper);
   color: var(--ink);
@@ -2533,13 +2534,32 @@ document.getElementById('scrollBottomBtn')?.addEventListener('click', () => {
   }
 });
 
-function go(view, opts = {}) {
+const _navStack = [];
+function go(view, opts = {}, isBack = false) {
+  if (!isBack && state.view && (state.view !== view || state.genre !== (opts.genre || state.genre) || state.workId !== (opts.workId || state.workId))) {
+    _navStack.push({ view: state.view, genre: state.genre, workId: state.workId, authorTab: state.authorTab });
+    if (_navStack.length > 24) _navStack.shift();
+  }
   state.view = view;
   if (opts.genre) state.genre = opts.genre;
   if (opts.workId) state.workId = opts.workId;
+  if (opts.authorTab) state.authorTab = opts.authorTab;
   saveState();
   render();
   window.scrollTo(0, 0);
+}
+function goBack() {
+  if (_navStack.length) {
+    const prev = _navStack.pop();
+    go(prev.view, prev, true);
+    return;
+  }
+  if (state.view === 'reader') {
+    const w = getAllWorks().find(x => x.id === state.workId);
+    go('list', { genre: w ? w.genre : state.genre }, true);
+  } else if (state.view !== 'cover') {
+    go('cover', {}, true);
+  }
 }
 
 function render() {
@@ -3345,30 +3365,67 @@ document.getElementById('lightbox').addEventListener('click', (e) => {
   if (e.target.id === 'lightbox' || e.target.id === 'lbImg') document.getElementById('lightbox').classList.remove('open');
 });
 
-// Touch left/right swipe to go back
-let _swX = 0, _swY = 0, _swActive = false;
+// iPhone-style in-app swipe back (from anywhere in the screen, stays inside app)
+let _swX = 0, _swY = 0, _swActive = false, _swLockedH = false, _swLastDx = 0;
 document.addEventListener('touchstart', (e) => {
   if (document.getElementById('lightbox').classList.contains('open')) return;
+  const qm = document.getElementById('quoteModal');
+  if (qm && qm.classList.contains('open')) return;
+  if (state.view === 'cover') return;
   const tag = (e.target && e.target.tagName) || '';
   if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
   if (e.touches.length !== 1) return;
   _swX = e.touches[0].clientX;
   _swY = e.touches[0].clientY;
   _swActive = true;
+  _swLockedH = false;
+  _swLastDx = 0;
 }, { passive: true });
-document.addEventListener('touchend', (e) => {
-  if (!_swActive || state.view === 'cover') { _swActive = false; return; }
-  _swActive = false;
-  const t = e.changedTouches[0];
+
+document.addEventListener('touchmove', (e) => {
+  if (!_swActive || state.view === 'cover') return;
+  const t = e.touches[0];
   const dx = t.clientX - _swX;
   const dy = t.clientY - _swY;
-  if (Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-    if (state.view === 'reader') {
-      const w = getAllWorks().find(x => x.id === state.workId);
-      go('list', { genre: w ? w.genre : state.genre });
-    } else {
-      go('cover');
+  if (!_swLockedH) {
+    if (Math.abs(dx) > 14 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+      _swLockedH = true;
+    } else if (Math.abs(dy) > 14) {
+      _swActive = false;
+      return;
     }
+  }
+  if (_swLockedH) {
+    _swLastDx = dx;
+    if (e.cancelable) e.preventDefault();
+    const shell = document.querySelector('#app .page-shell');
+    if (shell) {
+      const clamped = Math.max(-72, Math.min(110, dx * 0.45));
+      shell.style.transition = 'none';
+      shell.style.transform = `translateX(${clamped}px)`;
+      shell.style.opacity = String(Math.max(0.76, 1 - Math.abs(dx) / 520));
+    }
+  }
+}, { passive: false });
+
+document.addEventListener('touchend', (e) => {
+  if (!_swActive || state.view === 'cover') { _swActive = false; return; }
+  const wasLocked = _swLockedH;
+  const dx = _swLastDx || (e.changedTouches[0].clientX - _swX);
+  const dy = e.changedTouches[0].clientY - _swY;
+  _swActive = false;
+  _swLockedH = false;
+  _swLastDx = 0;
+  const shell = document.querySelector('#app .page-shell');
+  if (shell) {
+    shell.style.transition = 'transform 180ms ease, opacity 180ms ease';
+    shell.style.transform = '';
+    shell.style.opacity = '';
+  }
+  if (wasLocked && Math.abs(dx) > 58) {
+    goBack();
+  } else if (!wasLocked && Math.abs(dx) > 72 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+    goBack();
   }
 }, { passive: true });
 
