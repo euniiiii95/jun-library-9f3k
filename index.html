@@ -2781,7 +2781,7 @@ function render() {
     syncBottomNav();
     root.querySelector('#toCover').addEventListener('click', () => go('cover'));
     root.querySelector('#openAuthorBtn').addEventListener('click', () => go('author'));
-    root.querySelector('#openAwardFromGb').addEventListener('click', () => go('award'));
+    root.querySelector('#openAwardFromGb').addEventListener('click', () => { state.authorTab = 'award'; saveState(); go('author'); });
     bindWishForm(root, 'wishForm', 'wishName', 'wishText', 'wishSubmit');
     return;
   }
