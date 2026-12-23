@@ -1132,6 +1132,144 @@ body {
   line-height: 1.75;
   color: #3a3731;
 }
+.cover-menu-hint {
+  margin: 8px 0 6px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(20, 20, 20, 0.62);
+}
+.new-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 7px;
+  padding: 2px 6px;
+  background: #8A6F3C;
+  color: #FFFFFF;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  vertical-align: middle;
+  line-height: 1.2;
+}
+.new-badge.n-dot {
+  background: #B34B3E;
+  min-width: 18px;
+  padding: 2px 5px;
+}
+.article-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 22px;
+}
+.quote-open-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid rgba(138, 111, 60, 0.55);
+  background: #FAF8F3;
+  color: #141414;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quote-open-btn:active { background: #EDE8DC; }
+.quote-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 95;
+  background: rgba(12, 12, 14, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.quote-modal {
+  width: 100%;
+  max-width: 390px;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #F6F4EF;
+  border: 1.5px solid #141414;
+  padding: 18px;
+}
+.quote-modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.quote-modal-head h3 {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+}
+.quote-canvas-wrap {
+  width: 100%;
+  margin-bottom: 12px;
+  border: 1px solid rgba(20, 20, 20, 0.14);
+  overflow: hidden;
+  background: #fff;
+}
+.quote-canvas-wrap canvas {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.quote-theme-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.quote-theme-btn {
+  min-height: 38px;
+  border: 1px solid rgba(20, 20, 20, 0.25);
+  background: #fff;
+  color: #141414;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quote-theme-btn.active {
+  background: #141414;
+  color: #F6F4EF;
+  border-color: #141414;
+}
+.quote-textarea {
+  width: 100%;
+  min-height: 82px;
+  padding: 10px;
+  border: 1px solid rgba(20, 20, 20, 0.22);
+  background: #fff;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 14px;
+  line-height: 1.55;
+  resize: vertical;
+  margin-bottom: 12px;
+}
+.quote-save-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  background: #141414;
+  color: #F6F4EF;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+}
 .judges-box-title {
   font-weight: 700;
   color: var(--ink);
@@ -2023,6 +2161,82 @@ function bindWishForm(root, formId, nameId, textId, btnId) {
 }
 
 function pad2(n) { return String(n).padStart(2, '0'); }
+function openQuoteCardModal(work) {
+  const existing = document.getElementById('quoteModalBg');
+  if (existing) existing.remove();
+  let theme = 'paper';
+  const defaultText = (work.excerpt || (work.body && work.body[0]) || work.title || '').replace(/\\n/g, '\n').trim();
+  const bg = document.createElement('div');
+  bg.id = 'quoteModalBg';
+  bg.className = 'quote-modal-bg';
+  bg.innerHTML = `
+    <div class="quote-modal" role="dialog" aria-label="문장 인용 카드 저장">
+      <div class="quote-modal-head">
+        <h3>문장 인용 카드</h3>
+        <button type="button" class="back-btn" id="qCloseBtn">닫기</button>
+      </div>
+      <div class="quote-canvas-wrap"><canvas id="qCanvas" width="1080" height="1350"></canvas></div>
+      <div class="quote-theme-row">
+        <button type="button" class="quote-theme-btn active" data-qtheme="paper">오프화이트 종이</button>
+        <button type="button" class="quote-theme-btn" data-qtheme="navy">미드나잇 네이비</button>
+      </div>
+      <textarea class="quote-textarea" id="qText">${escapeHtml(defaultText)}</textarea>
+      <a class="quote-save-link" id="qSaveLink" download="jun-quote.png">이미지 카드로 저장</a>
+    </div>
+  `;
+  document.body.appendChild(bg);
+  const canvas = bg.querySelector('#qCanvas');
+  const ta = bg.querySelector('#qText');
+  const saveLink = bg.querySelector('#qSaveLink');
+  function drawCard() {
+    const ctx = canvas.getContext('2d');
+    const W = 1080, H = 1350;
+    const isNavy = theme === 'navy';
+    ctx.fillStyle = isNavy ? '#0E1729' : '#F6F4EF';
+    ctx.fillRect(0, 0, W, H);
+    ctx.strokeStyle = isNavy ? '#C9A96E' : '#8A6F3C';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(56, 56, W - 112, H - 112);
+    ctx.fillStyle = isNavy ? '#E2C58A' : '#8A6F3C';
+    ctx.font = 'bold 120px Hahmlet, Georgia, serif';
+    ctx.fillText('“', 112, 230);
+    ctx.fillStyle = isNavy ? '#F6F4EF' : '#141414';
+    ctx.font = '56px Hahmlet, Georgia, serif';
+    const rawLines = (ta.value || '').split('\n');
+    const lines = [];
+    rawLines.forEach(rl => {
+      let cur = '';
+      for (const ch of rl) {
+        if (ctx.measureText(cur + ch).width > W - 240) { lines.push(cur); cur = ch; }
+        else cur += ch;
+      }
+      lines.push(cur);
+    });
+    const shown = lines.slice(0, 9);
+    const startY = Math.max(330, 560 - (shown.length * 44));
+    shown.forEach((ln, i) => ctx.fillText(ln, 120, startY + i * 92));
+    ctx.fillStyle = isNavy ? '#C9A96E' : '#8A6F3C';
+    ctx.fillRect(120, H - 270, 140, 4);
+    ctx.fillStyle = isNavy ? '#D7CFC0' : '#4E4A42';
+    ctx.font = '34px Hahmlet, Georgia, serif';
+    ctx.fillText('〈' + (work.title || '') + '〉 · ' + (work.author || '장동준'), 120, H - 205);
+    ctx.fillStyle = isNavy ? '#E2C58A' : '#8A6F3C';
+    ctx.font = 'bold 24px Pretendard, sans-serif';
+    ctx.fillText("JUN'S LIBRARY · 준의 서재", 120, H - 150);
+    try { saveLink.href = canvas.toDataURL('image/png'); } catch (_) {}
+  }
+  bg.querySelector('#qCloseBtn').addEventListener('click', () => bg.remove());
+  bg.addEventListener('click', (e) => { if (e.target === bg) bg.remove(); });
+  bg.querySelectorAll('[data-qtheme]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      theme = btn.dataset.qtheme;
+      bg.querySelectorAll('[data-qtheme]').forEach(b => b.classList.toggle('active', b === btn));
+      drawCard();
+    });
+  });
+  ta.addEventListener('input', drawCard);
+  drawCard();
+}
 function formatYear(val) {
   const m = String(val || '').match(/(\d{4})/);
   return m ? m[1] : String(val || '');
@@ -2285,6 +2499,7 @@ function render() {
               <h1 class="cover-title-ko">준의 서재</h1>
             </div>
             <div class="cover-caption-en">ESSAYS, POEMS &amp; JOURNALISM</div>
+            <div class="cover-menu-hint">양옆 메뉴를 눌러 이동하세요</div>
             <div class="cover-award-line"><span class="award-star">✦</span><span>제41회 현대계간문학 신인문학상 수필부문 당선</span><span class="award-star">✦</span></div>
           </div>
         </div>
@@ -2304,7 +2519,7 @@ function render() {
             <button type="button" class="index-row" data-open-genre="poem">
               <span class="circle-num">1</span>
               <div class="index-body">
-                <span class="index-label">시</span>
+                <span class="index-label">시${counts.poem > 0 ? '<span class="new-badge">NEW</span>' : ''}</span>
                 <span class="index-sub">${counts.poem > 0 ? `${counts.poem}편 수록` : '아직 준비 중 · 첫 시를 올려 주세요'}</span>
               </div>
               <span class="index-arrow">→</span>
@@ -2312,7 +2527,7 @@ function render() {
             <button type="button" class="index-row" data-open-genre="novel">
               <span class="circle-num">2</span>
               <div class="index-body">
-                <span class="index-label">수필</span>
+                <span class="index-label">수필${counts.novel >= 3 ? '<span class="new-badge">NEW</span>' : ''}</span>
                 <span class="index-sub">${counts.novel}편 · 〈어머니의 걸레질〉, 〈돈의 얼굴〉</span>
               </div>
               <span class="index-arrow">→</span>
@@ -2336,7 +2551,7 @@ function render() {
             <button type="button" class="index-row" id="idxAwardBtn">
               <span class="circle-num">5</span>
               <div class="index-body">
-                <span class="index-label">방명록</span>
+                <span class="index-label">방명록${wishes.length > 0 ? '<span class="new-badge n-dot">N</span>' : ''}</span>
                 <span class="index-sub">2026.09 신인문학상 시상날 사진 4장 · 응원 ${wishes.length}개</span>
               </div>
               <span class="index-arrow">→</span>
@@ -2663,6 +2878,9 @@ function render() {
         <div class="article-kicker">${escapeHtml(work.tag || meta.label)}</div>
         <h1 class="article-title">${escapeHtml(work.title)}</h1>
         <div class="article-byline">${escapeHtml(work.author)} · ${escapeHtml(formatYear(work.date))}</div>
+        <div class="article-action-row">
+          <button type="button" class="quote-open-btn" id="openQuoteCardBtn">문장 카드 저장</button>
+        </div>
 
         ${(() => {
           if (work.genre === 'poem') {
@@ -2732,6 +2950,8 @@ function render() {
   }
 
   root.querySelector('#toList').addEventListener('click', () => go('list', { genre: work.genre }));
+  const qBtn = root.querySelector('#openQuoteCardBtn');
+  if (qBtn) qBtn.addEventListener('click', () => openQuoteCardModal(work));
   root.querySelectorAll('[data-jump-ch]').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = root.querySelector('#' + btn.dataset.jumpCh);
