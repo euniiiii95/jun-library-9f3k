@@ -2864,9 +2864,15 @@ function render() {
             `).join('')}
           </div>
         ` : `
-          <button type="button" id="jumpToAwardPhotos" style="width:100%;min-height:42px;margin-bottom:14px;border:1px solid rgba(158,132,82,0.6);background:var(--surface);color:var(--ink);font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
-            <span>수상 사진 보기</span>
-            <span>→</span>
+          <button type="button" id="jumpToAwardPhotos" style="width:100%;min-height:52px;margin-bottom:14px;padding:7px 14px 7px 8px;border:1px solid rgba(158,132,82,0.55);background:var(--surface);color:var(--ink);font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="display:flex;align-items:center;gap:10px;">
+              <span style="display:inline-flex;align-items:center;gap:3px;">
+                <img src="award-1-plaque.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border:1px solid var(--line);display:block;">
+                <img src="award-4-flowers.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border:1px solid var(--line);display:block;">
+              </span>
+              <span>수상 사진 4장 보기</span>
+            </span>
+            <span style="color:#8A6F3C;font-size:16px;">→</span>
           </button>
           <article class="lit-doc-card">
             <div class="lit-doc-kicker">ACCEPTANCE SPEECH · 《현대계간문학》 수록</div>
