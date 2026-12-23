@@ -2803,16 +2803,34 @@ function render() {
         </div>
 
         ${curTab === 'books' ? `
-          <article class="lit-doc-card" style="padding:16px;">
+          <article class="lit-doc-card" style="padding:16px 16px 18px;overflow:hidden;">
             <div class="lit-doc-kicker">BIBLIOGRAPHY · 2025 — 2026</div>
             <h2 class="lit-doc-title" style="margin-bottom:4px;">삶을 엮는 네 권의 문장</h2>
-            <div class="lit-doc-sub" style="margin-bottom:14px;">수필가 장동준의 출간·수록 도서 4권</div>
-            <img src="books-shelf.jpg" alt="장동준 출간·수록 도서 4권" style="width:100%;display:block;border:1px solid var(--line);margin-bottom:16px;">
-            <div class="info-card" style="border:none;padding:0;background:transparent;gap:12px;">
-              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">01</span><span><strong style="color:var(--ink);">강남글숲 17호</strong> <span style="color:var(--soft);">(2026)</span><br><span style="font-size:12.5px;color:var(--soft);">詩人모임 강남글숲 동인지</span></span></div>
-              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">02</span><span><strong style="color:var(--ink);">강남글숲 16호</strong> <span style="color:var(--soft);">(2025)</span><br><span style="font-size:12.5px;color:var(--soft);">詩人모임 강남글숲 동인지</span></span></div>
-              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">03</span><span><strong style="color:var(--ink);">나의 꿈 나의 인생 (제3집)</strong><br><span style="font-size:12.5px;color:var(--soft);">12명의 라이프 스토리 공저</span></span></div>
-              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">04</span><span><strong style="color:var(--ink);">현대계간문학</strong> <span style="color:var(--soft);">(2026 가을 · 41호)</span><br><span style="font-size:12.5px;color:var(--soft);">제41회 신인문학상 수필부문 당선작 수록</span></span></div>
+            <div class="lit-doc-sub" style="margin-bottom:14px;">수필가 장동준의 출간·수록 도서 4권 · 사진 눌러 크게 보기</div>
+            <button type="button" id="zoomBooksBtn" style="display:block;width:calc(100% + 32px);margin:0 -16px 16px;padding:0;border:none;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;cursor:pointer;">
+              <img src="books-shelf.jpg" alt="장동준 출간·수록 도서 4권" style="width:100%;display:block;">
+            </button>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;word-break:keep-all;">
+              <div style="border-top:1px solid var(--line);padding-top:9px;">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;color:var(--soft);margin-bottom:3px;">01 · 2026</div>
+                <div style="font-size:14px;font-weight:700;color:var(--ink);">강남글숲 17호</div>
+                <div style="font-size:12px;color:var(--soft);margin-top:2px;">詩人모임 강남글숲 동인지</div>
+              </div>
+              <div style="border-top:1px solid var(--line);padding-top:9px;">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;color:var(--soft);margin-bottom:3px;">02 · 2025</div>
+                <div style="font-size:14px;font-weight:700;color:var(--ink);">강남글숲 16호</div>
+                <div style="font-size:12px;color:var(--soft);margin-top:2px;">詩人모임 강남글숲 동인지</div>
+              </div>
+              <div style="border-top:1px solid var(--line);padding-top:9px;">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;color:var(--soft);margin-bottom:3px;">03 · 공저</div>
+                <div style="font-size:14px;font-weight:700;color:var(--ink);">나의 꿈 나의 인생 제3집</div>
+                <div style="font-size:12px;color:var(--soft);margin-top:2px;">12명의 라이프 스토리</div>
+              </div>
+              <div style="border-top:1px solid rgba(158,132,82,0.65);padding-top:9px;">
+                <div style="font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:700;letter-spacing:0.12em;color:#8A6F3C;margin-bottom:3px;">04 · 2026 가을 · 41호</div>
+                <div style="font-size:14px;font-weight:700;color:var(--ink);">현대계간문학</div>
+                <div style="font-size:12px;color:var(--soft);margin-top:2px;">신인문학상 당선작 수록</div>
+              </div>
             </div>
           </article>
         ` : curTab === 'award' ? `
@@ -2918,6 +2936,10 @@ function render() {
           if (gal) gal.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }, 60);
       });
+    }
+    const zoomBooksBtn = root.querySelector('#zoomBooksBtn');
+    if (zoomBooksBtn) {
+      zoomBooksBtn.addEventListener('click', () => openLightbox('books-shelf.jpg', '삶을 엮는 네 권의 문장 · 출간·수록 도서 4권'));
     }
     root.querySelectorAll('[data-zoom]').forEach(btn => {
       btn.addEventListener('click', () => {
