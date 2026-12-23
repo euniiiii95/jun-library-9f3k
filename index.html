@@ -2790,6 +2790,10 @@ function render() {
             `).join('')}
           </div>
         ` : `
+          <button type="button" id="jumpToAwardPhotos" style="width:100%;min-height:42px;margin-bottom:14px;border:1px solid rgba(158,132,82,0.6);background:var(--surface);color:var(--ink);font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;">
+            <span>수상 사진 보기</span>
+            <span>→</span>
+          </button>
           <article class="lit-doc-card">
             <div class="lit-doc-kicker">ACCEPTANCE SPEECH · 《현대계간문학》 수록</div>
             <h2 class="lit-doc-title">당선소감</h2>
@@ -2847,6 +2851,18 @@ function render() {
         render();
       });
     });
+    const jumpPhotosBtn = root.querySelector('#jumpToAwardPhotos');
+    if (jumpPhotosBtn) {
+      jumpPhotosBtn.addEventListener('click', () => {
+        state.authorTab = 'award';
+        saveState();
+        render();
+        setTimeout(() => {
+          const gal = root.querySelector('.gallery-list');
+          if (gal) gal.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 60);
+      });
+    }
     root.querySelectorAll('[data-zoom]').forEach(btn => {
       btn.addEventListener('click', () => {
         const p = AWARD_PHOTOS[Number(btn.dataset.zoom)];
