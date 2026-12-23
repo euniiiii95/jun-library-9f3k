@@ -2439,7 +2439,7 @@ function render() {
           <div class="work-list">
             ${list.map(w => `
               <button type="button" class="work-card" data-open-work="${escapeHtml(w.id)}">
-                <div class="work-kicker">${escapeHtml(w.tag || meta.label)}</div>
+                ${!isLit ? `<div class="work-kicker">${escapeHtml(w.tag || meta.label)}</div>` : ''}
                 <h2 class="work-title">${escapeHtml(w.title)}</h2>
                 <p class="work-excerpt">${escapeHtml(w.excerpt || (w.body[0] || ''))}</p>
                 <div class="work-foot">
