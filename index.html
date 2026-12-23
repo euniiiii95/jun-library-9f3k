@@ -1501,6 +1501,51 @@ body {
   font-weight: 700;
 }
 
+.chapter-pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 26px 0 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+.chapter-pager-btn {
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid #4D627A;
+  background: var(--surface);
+  color: #4D627A;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+.chapter-pager-btn.next {
+  background: #4D627A;
+  color: #F6F4EF;
+  border-color: #4D627A;
+}
+.chapter-pager-btn:active {
+  transform: scale(0.97);
+  opacity: 0.85;
+}
+.chapter-pager-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  opacity: 0.8;
+  display: block;
+}
+.chapter-pager-name {
+  font-size: 14px;
+  font-weight: 700;
+  display: block;
+  white-space: nowrap;
+}
 .gallery-list {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -2518,6 +2563,64 @@ function syncBottomNav() {
   });
   const fab = document.getElementById('scrollFabWrap');
   if (fab) fab.classList.toggle('show', state.view === 'reader');
+
+  injectChapterPager();
+}
+
+const CHAPTER_ORDER = [
+  { key: 'cover', label: '홈', view: 'cover' },
+  { key: 'poem', label: '시', view: 'list', genre: 'poem' },
+  { key: 'novel', label: '수필', view: 'list', genre: 'novel' },
+  { key: 'article', label: '기사', view: 'list', genre: 'article' },
+  { key: 'author', label: '작가 소개', view: 'author', authorTab: 'award' },
+  { key: 'guestbook', label: '방명록', view: 'guestbook' }
+];
+function getCurrentChapterIdx() {
+  if (state.view === 'cover') return 0;
+  if (state.view === 'list' || state.view === 'reader') {
+    const g = state.view === 'reader'
+      ? (getAllWorks().find(w => w.id === state.workId)?.genre || state.genre)
+      : state.genre;
+    if (g === 'poem') return 1;
+    if (g === 'novel') return 2;
+    return 3;
+  }
+  if (state.view === 'author') return 4;
+  return 5;
+}
+function injectChapterPager() {
+  if (state.view === 'cover') return;
+  const shell = document.querySelector('#app .page-shell');
+  if (!shell || shell.querySelector('.chapter-pager')) return;
+  const idx = getCurrentChapterIdx();
+  const prev = CHAPTER_ORDER[(idx - 1 + CHAPTER_ORDER.length) % CHAPTER_ORDER.length];
+  const next = CHAPTER_ORDER[(idx + 1) % CHAPTER_ORDER.length];
+  const navEl = document.createElement('nav');
+  navEl.className = 'chapter-pager';
+  navEl.setAttribute('aria-label', '이전 및 다음 페이지 이동');
+  navEl.innerHTML = `
+    <button type="button" class="chapter-pager-btn prev" data-pager="prev">
+      <span style="font-size:18px;line-height:1;">‹</span>
+      <span style="text-align:left;flex:1;min-width:0;">
+        <span class="chapter-pager-lbl">이전</span>
+        <span class="chapter-pager-name">${prev.label}</span>
+      </span>
+    </button>
+    <button type="button" class="chapter-pager-btn next" data-pager="next">
+      <span style="text-align:right;flex:1;min-width:0;">
+        <span class="chapter-pager-lbl">다음</span>
+        <span class="chapter-pager-name">${next.label}</span>
+      </span>
+      <span style="font-size:18px;line-height:1;">›</span>
+    </button>
+  `;
+  const goChapter = (ch) => {
+    if (ch.view === 'author') state.authorTab = 'award';
+    go(ch.view, ch.genre ? { genre: ch.genre } : {});
+  };
+  navEl.querySelector('[data-pager="prev"]').addEventListener('click', () => goChapter(prev));
+  navEl.querySelector('[data-pager="next"]').addEventListener('click', () => goChapter(next));
+  shell.appendChild(navEl);
 }
 
 document.getElementById('scrollTopBtn')?.addEventListener('click', () => {
