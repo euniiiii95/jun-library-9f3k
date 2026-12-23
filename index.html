@@ -113,11 +113,16 @@ body {
   transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
 }
 .ticker-badge.gb {
-  background: #7A3B5E;
-  border-color: #7A3B5E;
-  color: #FFFFFF;
+  background: #EDE8DE;
+  border-color: #CEC6B8;
+  color: #2B2925;
   font-family: 'Pretendard', sans-serif;
   letter-spacing: 0.04em;
+}
+.ticker-badge.is-new {
+  background: #FAF6EC;
+  border-color: #A68A55;
+  color: #6B552D;
 }
 
 .ticker-viewport {
@@ -300,11 +305,12 @@ body {
 }
 
 .menu-dot {
-  width: 6px;
-  height: 6px;
+  width: 4px;
+  height: 4px;
   border-radius: 50%;
   display: inline-block;
   flex: 0 0 auto;
+  opacity: 0.78;
 }
 
 .cover-menu-top,
@@ -2449,6 +2455,7 @@ function startTicker(slides, root) {
       if (bar) bar.classList.toggle('is-gb', !!s.isGb);
       badge.textContent = s.badge;
       badge.classList.toggle('gb', !!s.isGb);
+      badge.classList.toggle('is-new', !!s.isNew);
       textEl.innerHTML = s.html;
       dots.forEach((d, i) => d.classList.toggle('active', i === idx));
       textEl.classList.remove('swap-out');
@@ -2554,6 +2561,7 @@ function render() {
     const latestWish = wishes[0];
     const recent = (db.recentComments || []).slice(0, 3);
 
+    const latestWork = works.filter(w => w.genre !== 'article')[0];
     const tickerSlides = [];
     if (bestWork) {
       tickerSlides.push({
@@ -2563,8 +2571,17 @@ function render() {
         onClick: () => go('reader', { workId: bestWork.id })
       });
     }
+    if (latestWork && (!bestWork || latestWork.id !== bestWork.id)) {
+      tickerSlides.push({
+        badge: 'NEW',
+        isGb: false,
+        isNew: true,
+        html: `<strong>〈${escapeHtml(latestWork.title)}〉</strong> · ${GENRE_META[bestWork.genre].label} · ${escapeHtml(formatYear(latestWork.date))}`,
+        onClick: () => go('reader', { workId: latestWork.id })
+      });
+    }
     tickerSlides.push({
-      badge: '💌 방명록',
+      badge: '방명록',
       isGb: true,
       html: latestWish
         ? `“${escapeHtml(latestWish.text)}” — <strong>${escapeHtml(latestWish.name || '가족')}</strong>`
@@ -2610,7 +2627,7 @@ function render() {
 
             <div class="cover-side-col right">
               <button type="button" class="cover-menu-btn right m-blue" data-open-genre="article">
-                <span class="cover-menu-en">02. ARTICLES<i class="menu-dot"></i></span>
+                <span class="cover-menu-en"><i class="menu-dot"></i>02. ARTICLES</span>
                 <span class="cover-menu-ko">기사<span class="menu-chev">›</span></span>
               </button>
               <button type="button" class="cover-menu-btn right m-plum" id="sideAwardGbBtn">
