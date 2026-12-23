@@ -79,8 +79,8 @@ body {
   transition: background 280ms ease, border-color 280ms ease;
 }
 .ticker-bar.is-gb {
-  background: #233040;
-  border-bottom-color: #1A2430;
+  background: rgba(246, 244, 239, 0.96);
+  border-bottom-color: var(--line);
 }
 
 .ticker-inner {
@@ -106,23 +106,23 @@ body {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   padding: 3px 8px;
-  border: 1px solid var(--line-strong);
-  color: var(--ink);
-  background: var(--surface);
+  border: 1px solid #4D627A;
+  color: #F6F4EF;
+  background: #4D627A;
   white-space: nowrap;
   transition: background 240ms ease, color 240ms ease, border-color 240ms ease;
 }
 .ticker-badge.gb {
-  background: transparent;
-  border-color: rgba(226, 197, 138, 0.72);
-  color: #E2C58A;
+  background: #4D627A;
+  border-color: #4D627A;
+  color: #F6F4EF;
   font-family: 'Pretendard', sans-serif;
   letter-spacing: 0.04em;
 }
 .ticker-badge.is-new {
-  background: #FAF6EC;
-  border-color: #A68A55;
-  color: #6B552D;
+  background: #4D627A;
+  border-color: #4D627A;
+  color: #F6F4EF;
 }
 
 .ticker-viewport {
@@ -142,10 +142,10 @@ body {
 }
 .ticker-bar.is-gb .ticker-text {
   font-family: 'Hahmlet', Georgia, serif;
-  color: #F6F4EF;
+  color: var(--ink);
 }
 .ticker-bar.is-gb .ticker-chev {
-  color: #E2C58A;
+  color: var(--soft);
 }
 .ticker-text.swap-out {
   opacity: 0;
@@ -172,10 +172,10 @@ body {
   background: var(--ink);
 }
 .ticker-bar.is-gb .ticker-dot {
-  background: rgba(246, 244, 239, 0.32);
+  background: rgba(20, 20, 20, 0.18);
 }
 .ticker-bar.is-gb .ticker-dot.active {
-  background: #E2C58A;
+  background: #4D627A;
 }
 
 .ticker-chev {
