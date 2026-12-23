@@ -232,35 +232,59 @@ body {
 .cover-orbit-grid {
   width: 100%;
   display: grid;
-  grid-template-columns: 104px 1fr 104px;
+  grid-template-columns: 114px 1fr 114px;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
 }
 
 .cover-side-col {
   display: flex;
   flex-direction: column;
-  gap: 36px;
+  gap: 22px;
 }
-.cover-side-col.left { align-items: flex-start; }
-.cover-side-col.right { align-items: flex-end; }
+.cover-side-col.left { align-items: stretch; }
+.cover-side-col.right { align-items: stretch; }
+
+@keyframes menuBreath {
+  0%, 100% { box-shadow: 0 3px 10px rgba(20, 20, 20, 0.06); border-color: rgba(20, 20, 20, 0.16); }
+  50% { box-shadow: 0 5px 14px rgba(158, 132, 82, 0.18); border-color: rgba(158, 132, 82, 0.42); }
+}
 
 .cover-menu-btn {
-  min-height: 44px;
-  padding: 4px 2px;
-  border: none;
-  background: transparent;
+  min-height: 48px;
+  width: 100%;
+  padding: 9px 11px;
+  border: 1px solid rgba(20, 20, 20, 0.16);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  box-shadow: 0 3px 10px rgba(20, 20, 20, 0.06);
   cursor: pointer;
   display: inline-flex;
   flex-direction: column;
   justify-content: center;
   gap: 3px;
   font-family: inherit;
-  transition: transform 150ms ease, opacity 150ms ease;
+  animation: menuBreath 3.8s ease-in-out infinite;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease, box-shadow 160ms ease;
 }
-.cover-menu-btn:active { transform: scale(0.95); opacity: 0.65; }
+.cover-side-col.right .cover-menu-btn:first-child { animation-delay: 0.9s; }
+.cover-side-col.left .cover-menu-btn:last-child { animation-delay: 1.8s; }
+.cover-side-col.right .cover-menu-btn:last-child { animation-delay: 2.7s; }
+.cover-menu-btn:hover {
+  background: #141414;
+  border-color: #141414;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(20, 20, 20, 0.18);
+  animation: none;
+}
+.cover-menu-btn:hover .cover-menu-ko,
+.cover-menu-btn:hover .menu-chev { color: #F6F4EF; }
+.cover-menu-btn:hover .cover-menu-en { color: #D7CFC0; }
+.cover-menu-btn:active { transform: scale(0.96); opacity: 0.85; }
 .cover-menu-btn.left { align-items: flex-start; text-align: left; }
-.cover-menu-btn.right { align-items: flex-end; text-align: right; }
+.cover-menu-btn.right { align-items: flex-start; text-align: left; }
 
 .cover-menu-en {
   font-family: 'Barlow Condensed', 'Pretendard', sans-serif;
@@ -2587,11 +2611,11 @@ function render() {
             <div class="cover-side-col right">
               <button type="button" class="cover-menu-btn right m-blue" data-open-genre="article">
                 <span class="cover-menu-en">02. ARTICLES<i class="menu-dot"></i></span>
-                <span class="cover-menu-ko"><span class="menu-chev">‹</span>기사</span>
+                <span class="cover-menu-ko">기사<span class="menu-chev">›</span></span>
               </button>
               <button type="button" class="cover-menu-btn right m-plum" id="sideAwardGbBtn">
-                <span class="cover-menu-en">04. ARCHIVE<i class="menu-dot"></i></span>
-                <span class="cover-menu-ko"><span class="menu-chev">‹</span>방명록</span>
+                <span class="cover-menu-en"><i class="menu-dot"></i>04. ARCHIVE</span>
+                <span class="cover-menu-ko">방명록<span class="menu-chev">›</span></span>
               </button>
             </div>
           </div>
