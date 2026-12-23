@@ -277,7 +277,6 @@ body {
   justify-content: center;
   gap: 3px;
   font-family: inherit;
-  animation: menuWave 3.6s ease-in-out infinite;
   transition: transform 160ms ease, opacity 160ms ease;
 }
 .cover-side-col.left { align-items: flex-start; }
@@ -1675,7 +1674,7 @@ body {
 }
 .author-tabs {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr 1.25fr 0.95fr;
   border: 1.5px solid var(--ink);
   background: var(--surface);
   overflow: hidden;
@@ -2789,7 +2788,7 @@ function render() {
 
   /* ---------------- AUTHOR BIO (수상 기록 | 당선소감 · 심사평) ---------------- */
   if (state.view === 'author') {
-    const curTab = state.authorTab === 'review' ? 'review' : 'award';
+    const curTab = state.authorTab === 'review' ? 'review' : (state.authorTab === 'books' ? 'books' : 'award');
     root.innerHTML = `
       <main class="page-shell">
         <header class="top-bar">
@@ -2797,12 +2796,26 @@ function render() {
           <span class="section-meta">PROFILE · 장동준</span>
         </header>
 
-        <div class="author-tabs" role="tablist" aria-label="수상 기록 및 당선소감·심사평" style="margin-bottom:18px;">
-          <button type="button" class="author-tab ${curTab==='award'?'active':''}" data-atab="award">수상 기록</button>
-          <button type="button" class="author-tab ${curTab==='review'?'active':''}" data-atab="review">당선소감 · 심사평</button>
+        <div class="author-tabs" role="tablist" aria-label="수상 기록, 당선소감·심사평, 출간 도서" style="margin-bottom:18px;">
+          <button type="button" class="author-tab ${curTab==='award'?'active':''}" data-atab="award" style="font-size:13.5px;padding:0 4px;">수상 기록</button>
+          <button type="button" class="author-tab ${curTab==='review'?'active':''}" data-atab="review" style="font-size:13.5px;padding:0 4px;">당선소감 · 심사평</button>
+          <button type="button" class="author-tab ${curTab==='books'?'active':''}" data-atab="books" style="font-size:13.5px;padding:0 4px;">출간 도서</button>
         </div>
 
-        ${curTab === 'award' ? `
+        ${curTab === 'books' ? `
+          <article class="lit-doc-card" style="padding:16px;">
+            <div class="lit-doc-kicker">BIBLIOGRAPHY · 2025 — 2026</div>
+            <h2 class="lit-doc-title" style="margin-bottom:4px;">삶을 엮는 네 권의 문장</h2>
+            <div class="lit-doc-sub" style="margin-bottom:14px;">수필가 장동준의 출간·수록 도서 4권</div>
+            <img src="books-shelf.jpg" alt="장동준 출간·수록 도서 4권" style="width:100%;display:block;border:1px solid var(--line);margin-bottom:16px;">
+            <div class="info-card" style="border:none;padding:0;background:transparent;gap:12px;">
+              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">01</span><span><strong style="color:var(--ink);">강남글숲 17호</strong> <span style="color:var(--soft);">(2026)</span><br><span style="font-size:12.5px;color:var(--soft);">詩人모임 강남글숲 동인지</span></span></div>
+              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">02</span><span><strong style="color:var(--ink);">강남글숲 16호</strong> <span style="color:var(--soft);">(2025)</span><br><span style="font-size:12.5px;color:var(--soft);">詩人모임 강남글숲 동인지</span></span></div>
+              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">03</span><span><strong style="color:var(--ink);">나의 꿈 나의 인생 (제3집)</strong><br><span style="font-size:12.5px;color:var(--soft);">12명의 라이프 스토리 공저</span></span></div>
+              <div class="info-row"><span class="info-lbl" style="font-family:'Barlow Condensed',sans-serif;letter-spacing:0.08em;">04</span><span><strong style="color:var(--ink);">현대계간문학</strong> <span style="color:var(--soft);">(2026 가을 · 41호)</span><br><span style="font-size:12.5px;color:var(--soft);">제41회 신인문학상 수필부문 당선작 수록</span></span></div>
+            </div>
+          </article>
+        ` : curTab === 'award' ? `
           <section class="author-hero" style="padding:12px 14px;gap:14px;">
             <img src="jun-portrait.png" class="author-avatar-lg" alt="장동준 작가님 일러스트">
             <div style="display:flex;flex-direction:column;gap:5px;min-width:0;">
