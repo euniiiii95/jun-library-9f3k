@@ -2687,7 +2687,7 @@ function render() {
               <span class="circle-num">4</span>
               <div class="index-body">
                 <span class="index-label">작가 소개</span>
-                <span class="index-sub">장동준 · 수필가 · 실버넷뉴스 기자 · 수상 기록</span>
+                <span class="index-sub">장동준 · 수필가 · 실버넷뉴스 기자 · 출간 도서</span>
               </div>
               <span class="index-arrow">→</span>
             </button>
@@ -2695,7 +2695,7 @@ function render() {
               <span class="circle-num">5</span>
               <div class="index-body">
                 <span class="index-label">방명록${wishes.length > 0 ? '<span class="new-badge n-dot">N</span>' : ''}</span>
-                <span class="index-sub">2026.09 신인문학상 시상날 사진 4장 · 응원 ${wishes.length}개</span>
+                <span class="index-sub">신인문학상 수상 스케치 · 응원 ${wishes.length}개</span>
               </div>
               <span class="index-arrow">→</span>
             </button>
@@ -2744,7 +2744,7 @@ function render() {
         </header>
 
         <div class="section-head">
-          <h1>수상 · 방명록</h1>
+          <h1>방명록</h1>
           <span class="section-meta">${wishes.length}개의 응원</span>
         </div>
 
@@ -2752,8 +2752,8 @@ function render() {
           <img src="award-1-plaque.jpg" class="award-jump-thumb" alt="신인문학상 등단패">
           <div class="award-jump-body">
             <span class="award-jump-kicker">ARCHIVE · 2026.09.12</span>
-            <span class="award-jump-title">신인문학상 시상날 화보 보기</span>
-            <span style="font-size:12.5px;color:var(--soft);">등단패 · 축하 화보 사진 4장</span>
+            <span class="award-jump-title">신인문학상 수상 스케치</span>
+            <span style="font-size:12.5px;color:var(--soft);">등단패 · 축하 사진 4장 · 당선소감 · 심사평</span>
           </div>
           <span style="font-size:18px;color:var(--soft);">›</span>
         </button>
@@ -2781,7 +2781,7 @@ function render() {
     syncBottomNav();
     root.querySelector('#toCover').addEventListener('click', () => go('cover'));
     root.querySelector('#openAuthorBtn').addEventListener('click', () => go('author'));
-    root.querySelector('#openAwardFromGb').addEventListener('click', () => { state.authorTab = 'award'; saveState(); go('author'); });
+    root.querySelector('#openAwardFromGb').addEventListener('click', () => { state.authorTab = 'review'; saveState(); go('author'); });
     bindWishForm(root, 'wishForm', 'wishName', 'wishText', 'wishSubmit');
     return;
   }
@@ -2796,9 +2796,9 @@ function render() {
           <span class="section-meta">PROFILE · 장동준</span>
         </header>
 
-        <div class="author-tabs" role="tablist" aria-label="수상 기록, 당선소감·심사평, 출간 도서" style="margin-bottom:18px;">
-          <button type="button" class="author-tab ${curTab==='award'?'active':''}" data-atab="award" style="font-size:13.5px;padding:0 4px;">수상 기록</button>
-          <button type="button" class="author-tab ${curTab==='review'?'active':''}" data-atab="review" style="font-size:13.5px;padding:0 4px;">당선소감 · 심사평</button>
+        <div class="author-tabs" role="tablist" aria-label="작가 소개, 수상·소감, 출간 도서" style="margin-bottom:18px;">
+          <button type="button" class="author-tab ${curTab==='award'?'active':''}" data-atab="award" style="font-size:13.5px;padding:0 4px;">작가 소개</button>
+          <button type="button" class="author-tab ${curTab==='review'?'active':''}" data-atab="review" style="font-size:13.5px;padding:0 4px;">수상 · 소감</button>
           <button type="button" class="author-tab ${curTab==='books'?'active':''}" data-atab="books" style="font-size:13.5px;padding:0 4px;">출간 도서</button>
         </div>
 
@@ -2842,16 +2842,28 @@ function render() {
             </div>
           </section>
 
-          <section class="info-card" style="padding:12px 14px;gap:8px;">
-            <div class="info-row"><span class="info-lbl">소개</span><span style="line-height:1.58;">평생 금융 현장에서 숫자와 사람을 마주했습니다.<br><br>일상의 작은 순간에서도 의미를 찾고 깊이 사유하며 글을 빚습니다.<br><br>제41회 현대계간문학 신인문학상 수필 부문으로 등단했으며, 현재 실버넷뉴스 기자로 활동하며 시와 수필에 사람과 세상을 향한 따뜻한 시선을 담고 있습니다.</span></div>
-            <div class="info-row"><span class="info-lbl">활동</span><span>詩人모임 〈강남글숲〉 회원 · 실버넷뉴스 기자</span></div>
+          <section class="info-card" style="padding:14px 14px;gap:10px;">
+            <div class="info-row"><span class="info-lbl">소개</span><span style="line-height:1.6;font-weight:700;color:var(--ink);">평생 금융 현장에서 숫자와 사람을 마주했습니다.<br><br>일상의 작은 순간에서도 의미를 찾고 깊이 사유하며 글을 빚습니다.<br><br>제41회 현대계간문학 신인문학상 수필 부문으로 등단했으며, 현재 실버넷뉴스 기자로 활동하며 시와 수필에 사람과 세상을 향한 따뜻한 시선을 담고 있습니다.</span></div>
+            <div class="info-row"><span class="info-lbl">활동</span><span style="font-weight:700;color:var(--ink);">詩人모임 〈강남글숲〉 회원 · 실버넷뉴스 기자</span></div>
           </section>
 
-          <section class="info-card" style="border-color:rgba(158,132,82,0.6);background:var(--surface);padding:12px 14px;gap:8px;">
+          <button type="button" id="jumpToAwardPhotos" style="width:100%;min-height:54px;margin-top:2px;padding:7px 14px 7px 8px;border:1px solid rgba(158,132,82,0.6);background:var(--surface);color:var(--ink);font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;">
+            <span style="display:flex;align-items:center;gap:10px;">
+              <span style="display:inline-flex;align-items:center;gap:3px;">
+                <img src="award-1-plaque.jpg" alt="" style="width:36px;height:36px;object-fit:cover;border:1px solid var(--line);display:block;">
+                <img src="award-4-flowers.jpg" alt="" style="width:36px;height:36px;object-fit:cover;border:1px solid var(--line);display:block;">
+              </span>
+              <span>신인문학상 수상 스케치</span>
+            </span>
+            <span style="color:#8A6F3C;font-size:16px;">→</span>
+          </button>
+        ` : `
+          <section class="info-card" style="border-color:rgba(158,132,82,0.6);background:var(--surface);padding:12px 14px;gap:8px;margin-bottom:14px;">
             <div class="info-row"><span class="info-lbl">수상</span><span style="font-weight:700;color:var(--ink);">제41회 현대계간문학 신인문학상 수필부문 당선 <span style="font-weight:500;color:var(--soft);white-space:nowrap;">(2026년 9월)</span></span></div>
             <div class="info-row"><span class="info-lbl">등단패</span><span>제26-13호 · 성명 장동준</span></div>
           </section>
 
+          <div style="font-family:'Barlow Condensed',sans-serif;font-size:11.5px;font-weight:700;letter-spacing:0.12em;color:var(--soft);margin:2px 0 8px;">신인문학상 수상 스케치</div>
           <div class="gallery-list">
             ${AWARD_PHOTOS.map((p, idx) => `
               <button type="button" class="gallery-card" data-zoom="${idx}">
@@ -2863,17 +2875,7 @@ function render() {
               </button>
             `).join('')}
           </div>
-        ` : `
-          <button type="button" id="jumpToAwardPhotos" style="width:100%;min-height:52px;margin-bottom:14px;padding:7px 14px 7px 8px;border:1px solid rgba(158,132,82,0.55);background:var(--surface);color:var(--ink);font-family:'Pretendard',sans-serif;font-size:13.5px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;">
-            <span style="display:flex;align-items:center;gap:10px;">
-              <span style="display:inline-flex;align-items:center;gap:3px;">
-                <img src="award-1-plaque.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border:1px solid var(--line);display:block;">
-                <img src="award-4-flowers.jpg" alt="" style="width:34px;height:34px;object-fit:cover;border:1px solid var(--line);display:block;">
-              </span>
-              <span>수상 사진 4장 보기</span>
-            </span>
-            <span style="color:#8A6F3C;font-size:16px;">→</span>
-          </button>
+          <div style="height:18px;"></div>
           <article class="lit-doc-card">
             <div class="lit-doc-kicker">ACCEPTANCE SPEECH · 《현대계간문학》 수록</div>
             <h2 class="lit-doc-title">당선소감</h2>
@@ -2934,13 +2936,10 @@ function render() {
     const jumpPhotosBtn = root.querySelector('#jumpToAwardPhotos');
     if (jumpPhotosBtn) {
       jumpPhotosBtn.addEventListener('click', () => {
-        state.authorTab = 'award';
+        state.authorTab = 'review';
         saveState();
         render();
-        setTimeout(() => {
-          const gal = root.querySelector('.gallery-list');
-          if (gal) gal.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 60);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     }
     const zoomBooksBtn = root.querySelector('#zoomBooksBtn');
@@ -2971,7 +2970,7 @@ function render() {
         </header>
 
         <div class="section-head">
-          <h1>신인문학상 시상날</h1>
+          <h1>신인문학상 수상 스케치</h1>
           <span class="section-meta">2026.09</span>
         </div>
 
