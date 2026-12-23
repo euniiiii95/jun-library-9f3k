@@ -1024,6 +1024,58 @@ body {
   transform: scale(0.92);
   opacity: 0.85;
 }
+.chapter-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0 0 26px;
+  padding: 14px;
+  background: #F4F1EA;
+  border: 1px solid rgba(20, 20, 20, 0.14);
+}
+.chapter-nav-label {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+.chapter-jump-btn {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid rgba(20, 20, 20, 0.12);
+  background: #fff;
+  color: #141414;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+}
+.chapter-jump-btn:active {
+  background: #141414;
+  color: #F6F4EF;
+}
+.chapter-heading {
+  margin: 38px 0 18px;
+  padding-top: 22px;
+  border-top: 1px solid rgba(20, 20, 20, 0.16);
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 1.16em;
+  font-weight: 700;
+  line-height: 1.45;
+  color: #141414;
+  scroll-margin-top: 20px;
+}
+.chapter-heading:first-child {
+  margin-top: 8px;
+  padding-top: 0;
+  border-top: none;
+}
 
 /* ---------- Author & Award ---------- */
 .author-hero {
@@ -2167,8 +2219,8 @@ function render() {
         </section>
 
         <section class="info-card">
-          <div class="info-row"><span class="info-lbl">이력</span><span>오랜 세월 은행원으로 일한 뒤, 삶과 사람의 이야기를 글로 기록하며 실버넷뉴스 기자로 활동하고 있습니다.</span></div>
-          <div class="info-row"><span class="info-lbl">대표작</span><span>〈어머니의 걸레질〉, 〈돈의 얼굴〉</span></div>
+          <div class="info-row"><span class="info-lbl">소개</span><span>평생 금융 현장에서 숫자와 사람의 결을 읽어 왔습니다. 제41회 현대계간문학 신인문학상 수필부문으로 등단한 뒤, 이제는 그 따뜻한 시선으로 시와 수필, 그리고 우리 곁의 이야기를 기록하며 실버넷뉴스 기자로 활동하고 있습니다. 삶의 무게를 과장 없이 담담히 길어 올리는 문장을 씁니다.</span></div>
+          <div class="info-row"><span class="info-lbl">대표작</span><span>〈어머니의 걸레질〉, 〈돈의 얼굴〉, 〈하늘을 꿈꾸던 소년, 다른 항로를 날다〉, 〈심연의 꽃〉</span></div>
         </section>
 
         <div class="author-tabs" role="tablist" aria-label="수상 기록 및 축하 방명록">
@@ -2366,10 +2418,28 @@ function render() {
         <h1 class="article-title">${escapeHtml(work.title)}</h1>
         <div class="article-byline">${escapeHtml(work.author)} · ${escapeHtml(work.date)}</div>
 
-        <div class="article-body ${work.genre === 'poem' ? 'poem' : ''}">${work.genre === 'poem'
-            ? escapeHtml(work.body.join('\n\n').trim())
-            : work.body.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')
-          }</div>
+        ${(() => {
+          if (work.genre === 'poem') {
+            return `<div class="article-body poem">${escapeHtml(work.body.join('\n\n').trim())}</div>`;
+          }
+          const chapters = [];
+          const rendered = work.body.map((p, idx) => {
+            const m = String(p || '').trim().match(/^(\d+)\.\s+(.+)$/);
+            if (m) {
+              const cid = 'ch-' + m[1] + '-' + idx;
+              chapters.push({ id: cid, num: m[1], title: m[2] });
+              return `<h2 class="chapter-heading" id="${cid}">${escapeHtml(p)}</h2>`;
+            }
+            return `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`;
+          }).join('');
+          const navHtml = chapters.length >= 2 ? `
+            <nav class="chapter-nav" aria-label="차례 바로가기">
+              <span class="chapter-nav-label">차례 · 원하는 부로 바로 이동</span>
+              ${chapters.map(c => `<button type="button" class="chapter-jump-btn" data-jump-ch="${c.id}"><span>${escapeHtml(c.num)}부 · ${escapeHtml(c.title)}</span><span>↓</span></button>`).join('')}
+            </nav>
+          ` : '';
+          return navHtml + `<div class="article-body">${rendered}</div>`;
+        })()}
         <div class="static-link-wrap" id="articleLinkSlot"></div>
       </article>
 
@@ -2416,6 +2486,12 @@ function render() {
   }
 
   root.querySelector('#toList').addEventListener('click', () => go('list', { genre: work.genre }));
+  root.querySelectorAll('[data-jump-ch]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = root.querySelector('#' + btn.dataset.jumpCh);
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
   root.querySelectorAll('[data-fs]').forEach(btn => {
     btn.addEventListener('click', () => { sessionStorage.setItem('jun_fsize', btn.dataset.fs); render(); });
   });
