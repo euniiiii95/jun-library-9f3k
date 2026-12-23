@@ -6,21 +6,21 @@
 <title>준의 서재</title>
 <meta name="description" content="장동준 문집 · 제41회 현대계간문학 신인문학상 수필부문 당선 · 시, 수필, 기사 모음">
 <meta name="robots" content="noindex, nofollow">
-<link rel="canonical" href="https://euniiiii95.github.io/jun-library/">
+<link rel="canonical" href="https://euniiiii95.github.io/jun-library-9f3k/">
 <!-- OpenGraph (KakaoTalk link preview) -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="준의 서재">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:title" content="준의 서재 — 장동준 문집">
 <meta property="og:description" content="제41회 현대계간문학 신인문학상 수필부문 당선 · 시, 수필, 기사 모음">
-<meta property="og:image" content="https://euniiiii95.github.io/jun-library/og-cover.jpg">
+<meta property="og:image" content="https://euniiiii95.github.io/jun-library-9f3k/og-cover.jpg">
 <meta property="og:image:width" content="1080">
 <meta property="og:image:height" content="1350">
-<meta property="og:url" content="https://euniiiii95.github.io/jun-library/">
+<meta property="og:url" content="https://euniiiii95.github.io/jun-library-9f3k/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="준의 서재 — 장동준 문집">
 <meta name="twitter:description" content="제41회 현대계간문학 신인문학상 수필부문 당선 · 시, 수필, 기사 모음">
-<meta name="twitter:image" content="https://euniiiii95.github.io/jun-library/og-cover.jpg">
+<meta name="twitter:image" content="https://euniiiii95.github.io/jun-library-9f3k/og-cover.jpg">
 <!-- Web fonts: Pickle app had these built in; standalone browsers load them from CDN -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -979,6 +979,51 @@ body {
   font-weight: 700;
   letter-spacing: 0.01em;
 }
+.scroll-fab-wrap {
+  position: fixed;
+  right: 14px;
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 45;
+  display: none;
+  flex-direction: column;
+  gap: 8px;
+}
+.scroll-fab-wrap.show {
+  display: flex;
+}
+.scroll-fab {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.9);
+  background: rgba(20, 20, 20, 0.90);
+  color: #F6F4EF;
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.05;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.24);
+  cursor: pointer;
+  transition: transform 140ms ease, opacity 140ms ease;
+}
+.scroll-fab svg {
+  width: 18px;
+  height: 18px;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.scroll-fab:active {
+  transform: scale(0.92);
+  opacity: 0.85;
+}
 
 /* ---------- Author & Award ---------- */
 .author-hero {
@@ -1413,6 +1458,17 @@ body {
   <a id="static-link-news-starlight-2026" class="source-link" href="https://www.silvernetnews.com/news/articleView.html?idxno=54065">실버넷뉴스 원문 보기 ↗</a>
 </div>
 
+<div class="scroll-fab-wrap" id="scrollFabWrap" aria-label="위아래 이동">
+  <button type="button" class="scroll-fab" id="scrollTopBtn" aria-label="맨 위로">
+    <svg viewBox="0 0 24 24"><path d="M18 15l-6-6-6 6"/></svg>
+    <span>위</span>
+  </button>
+  <button type="button" class="scroll-fab" id="scrollBottomBtn" aria-label="맨 아래로">
+    <svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg>
+    <span>아래</span>
+  </button>
+</div>
+
 <nav class="bottom-nav" id="bottomNav" aria-label="서재 메뉴">
   <button type="button" class="bnav-btn" data-nav="lit">
     <svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>
@@ -1454,8 +1510,6 @@ const GENRE_META = {
 
 const AWARD_PHOTOS = [
   { src: 'award-stage.jpg', cap: '제41회 현대계간문학 신인문학상 시상식 현장 (2026.09.12)' },
-  { src: 'award-couple.jpg', cap: '“아빠.. 이제 작가야?” 가족 축하 기념사진' },
-  { src: 'award-cert.jpg', cap: '신인문학상 등단패와 등단증서 · 제26-13호' },
   { src: 'award-plaque-flowers.jpg', cap: '축하 꽃바구니와 신인문학상 등단패' },
   { src: 'award-banners.jpg', cap: '가족들이 정성껏 만든 축하 현수막' }
 ];
@@ -1791,7 +1845,23 @@ function syncBottomNav() {
   nav.querySelectorAll('[data-nav]').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.nav === activeKey);
   });
+  const fab = document.getElementById('scrollFabWrap');
+  if (fab) fab.classList.toggle('show', state.view === 'reader');
 }
+
+document.getElementById('scrollTopBtn')?.addEventListener('click', () => {
+  const topEl = document.querySelector('.topbar') || document.body;
+  topEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+document.getElementById('scrollBottomBtn')?.addEventListener('click', () => {
+  const targets = document.querySelectorAll('#app .comment-card, #app .react-box, #app .article-wrap, #app main > *:last-child');
+  const last = targets.length ? targets[targets.length - 1] : null;
+  if (last) {
+    last.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  } else {
+    window.scrollTo({ top: document.body.offsetHeight, behavior: 'smooth' });
+  }
+});
 
 function go(view, opts = {}) {
   state.view = view;
@@ -1999,7 +2069,7 @@ function render() {
         </div>
 
         <button type="button" class="award-jump-card" id="openAwardFromGb">
-          <img src="award-couple.jpg" class="award-jump-thumb" alt="신인문학상 시상날 사진">
+          <img src="award-stage.jpg" class="award-jump-thumb" alt="신인문학상 시상날 사진">
           <div class="award-jump-body">
             <span class="award-jump-kicker">ARCHIVE · 2026.09.12</span>
             <span class="award-jump-title">신인문학상 시상날 화보 보기</span>
