@@ -2960,7 +2960,7 @@ function render() {
         </div>
 
         ${(() => {
-          const hint = `<div class="tap-quote-hint">마음에 드는 문장(시는 한 줄)을 톡 눌러 카드로 저장할 수 있어요 · 여러 개 선택 가능</div>`;
+          const hint = `<div class="tap-quote-hint">마음에 드는 문장(시는 한 줄)을 톡 눌러 카드로 저장할 수 있어요 · 최대 2문장</div>`;
           const splitSentences = (text) => {
             const raw = String(text || '').trim();
             if (!raw) return [];
@@ -3080,6 +3080,10 @@ function render() {
         selectedMap.delete(idx);
         el.classList.remove('selected');
       } else {
+        if (selectedMap.size >= 2) {
+          toast('문장 카드는 최대 2문장까지 선택할 수 있어요');
+          return;
+        }
         selectedMap.set(idx, el.dataset.sentTxt || el.textContent.trim());
         el.classList.add('selected');
       }
