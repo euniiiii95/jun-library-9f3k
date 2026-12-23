@@ -3125,7 +3125,15 @@ function render() {
         clearHl();
         openQuoteCardModal(work, chosen);
       });
-      hlBar.querySelector('#hlCancel').addEventListener('click', clearHl);
+      hlBar.querySelector('#hlCancel').addEventListener('click', () => {
+        const keys = Array.from(selectedMap.keys());
+        if (!keys.length) return;
+        const lastKey = keys[keys.length - 1];
+        selectedMap.delete(lastKey);
+        const lastEl = root.querySelector(`.hl-sent[data-sent-idx="${lastKey}"]`);
+        if (lastEl) lastEl.classList.remove('selected');
+        syncHlBar();
+      });
     } else {
       hlBar.querySelector('#hlMakeCard').textContent = label;
     }
