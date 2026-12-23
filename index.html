@@ -1378,17 +1378,18 @@ body {
 /* ---------- Author & Award ---------- */
 .author-hero {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  text-align: center;
-  padding: 20px 14px;
+  text-align: left;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   background: var(--surface);
-  gap: 8px;
+  gap: 16px;
 }
 .author-avatar-lg {
-  width: 140px;
-  height: 164px;
+  width: 78px;
+  height: 94px;
+  flex-shrink: 0;
   object-fit: cover;
   object-position: top center;
   border: 1px solid var(--line);
@@ -1407,12 +1408,13 @@ body {
 }
 
 .info-card {
-  padding: 16px;
+  padding: 14px 16px;
   border: 1px solid var(--line);
   background: var(--surface);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
+  word-break: keep-all;
 }
 .info-row {
   display: grid;
@@ -2760,17 +2762,18 @@ function render() {
         ${curTab === 'award' ? `
           <section class="author-hero">
             <img src="jun-portrait.png" class="author-avatar-lg" alt="장동준 작가님 일러스트">
-            <h1 class="author-name">장동준</h1>
-            <div class="author-sub">1961년 의정부 生 · 수필가 · 실버넷뉴스 기자</div>
+            <div style="display:flex;flex-direction:column;gap:4px;min-width:0;">
+              <h1 class="author-name" style="margin:0;font-size:24px;">장동준</h1>
+              <div class="author-sub" style="font-size:13px;">의정부 生 · 수필가 · 실버넷뉴스 기자</div>
+            </div>
           </section>
 
           <section class="info-card">
             <div class="info-row"><span class="info-lbl">소개</span><span>평생 금융 현장에서 숫자와 사람을 마주했습니다.<br><br>일상의 작은 순간에서도 의미를 찾고 깊이 사유하며 글을 빚습니다.<br><br>제41회 현대계간문학 신인문학상 수필 부문으로 등단했으며, 현재 실버넷뉴스 기자로 활동하며 시와 수필에 사람과 세상을 향한 따뜻한 시선을 담고 있습니다.</span></div>
             <div class="info-row"><span class="info-lbl">활동</span><span>詩人모임 〈강남글숲〉 회원 · 실버넷뉴스 기자</span></div>
-            <div class="info-row"><span class="info-lbl">대표작</span><span>〈어머니의 걸레질〉, 〈돈의 얼굴〉, 〈하늘을 꿈꾸던 소년, 다른 항로를 날다〉, 〈심연의 꽃〉</span></div>
           </section>
 
-          <section class="info-card" style="border-color:rgba(158,132,82,0.55);background:var(--surface);">
+          <section class="info-card" style="border-color:rgba(158,132,82,0.6);background:var(--surface);">
             <div class="info-row"><span class="info-lbl">수상</span><span style="font-weight:700;color:var(--ink);">제41회 현대계간문학 신인문학상 수필부문 당선</span></div>
             <div class="info-row"><span class="info-lbl">등단패</span><span>제26-13호 · 성명 장동준</span></div>
             <div class="info-row"><span class="info-lbl">일시</span><span>2026년 9월 12일 (토) 오후 1시</span></div>
