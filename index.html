@@ -2414,7 +2414,38 @@ function getWorkTitle(workId) {
 }
 const SEED_LIKES = { 'poem-playing-alone-2025': 10 };
 function getLikes(id) { return Number((db.likes && db.likes[id]) || 0) + (SEED_LIKES[id] || 0); }
-function isLiked(id) { return (db.likedByMe || []).includes(id); }
+function getClientId() {
+  try {
+    let cid = localStorage.getItem('jun_client_id');
+    if (!cid) {
+      cid = 'web_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 10);
+      localStorage.setItem('jun_client_id', cid);
+    }
+    return cid;
+  } catch (_) {
+    return '';
+  }
+}
+function getLocalLikedIds() {
+  try {
+    const raw = localStorage.getItem('jun_liked_works');
+    const arr = raw ? JSON.parse(raw) : [];
+    return Array.isArray(arr) ? arr : [];
+  } catch (_) {
+    return [];
+  }
+}
+function setLocalLiked(id, liked) {
+  try {
+    const set = new Set(getLocalLikedIds());
+    if (liked) set.add(id);
+    else set.delete(id);
+    localStorage.setItem('jun_liked_works', JSON.stringify(Array.from(set)));
+  } catch (_) {}
+}
+function isLiked(id) {
+  return (db.likedByMe || []).includes(id) || getLocalLikedIds().includes(id);
+}
 function getComments(workId) { return (db.comments && db.comments[workId]) || []; }
 function getSavedName() { return sessionStorage.getItem('jun_reader_name') || ''; }
 function setSavedName(n) { if (n) sessionStorage.setItem('jun_reader_name', n); }
@@ -3292,13 +3323,17 @@ function render() {
       showToast('실시간 공감 저장소 연결 준비 중이에요!');
       return;
     }
+    if (isLiked(work.id)) {
+      showToast('이미 공감하신 글이에요!');
+      return;
+    }
     const btn = root.querySelector('#likeBtn');
     btn.disabled = true;
     try {
       const res = await fetch(GUESTBOOK_API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ type: 'like', workId: work.id })
+        body: JSON.stringify({ type: 'like', workId: work.id, clientId: getClientId() })
       });
       const data = await res.json();
       if (!res.ok || data.ok === false) throw new Error('like_failed');
@@ -3307,7 +3342,8 @@ function render() {
         const idx = db.likedByMe.indexOf(work.id);
         if (data.liked && idx === -1) db.likedByMe.push(work.id);
         if (!data.liked && idx !== -1) db.likedByMe.splice(idx, 1);
-        root.querySelector('#likeCount').textContent = String(data.count);
+        setLocalLiked(work.id, !!data.liked);
+        root.querySelector('#likeCount').textContent = String(getLikes(work.id));
         btn.classList.toggle('liked', !!data.liked);
       } else {
         applyServerData(data);
