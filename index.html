@@ -1227,9 +1227,9 @@ body {
   gap: 5px;
   min-height: 36px;
   padding: 0 13px;
-  border: 1px solid rgba(138, 111, 60, 0.55);
-  background: #FAF8F3;
-  color: #141414;
+  border: 1.5px solid #233040;
+  background: #F6F4EF;
+  color: #233040;
   font-family: 'Pretendard', sans-serif;
   font-size: 12.5px;
   font-weight: 700;
@@ -1450,7 +1450,7 @@ body {
   max-width: 340px;
   background: #F6F4EF;
   color: #1F1F1D;
-  border: 1px solid rgba(77, 98, 122, 0.25);
+  border: 1.5px solid #233040;
   border-radius: 16px;
   padding: 22px 20px 18px;
   box-shadow: 0 20px 44px rgba(0, 0, 0, 0.26);
@@ -3616,7 +3616,7 @@ function render() {
     if (!hlBar) {
       hlBar = document.createElement('div');
       hlBar.className = 'hl-bar';
-      hlBar.innerHTML = `<button type="button" id="hlMakeCard">${label}</button><button type="button" class="hl-cancel" id="hlCancel">해제</button>`;
+      hlBar.innerHTML = `<button type="button" id="hlMakeCard">${label}</button><button type="button" class="hl-cancel" id="hlCancel">닫기 ×</button>`;
       document.body.appendChild(hlBar);
       hlBar.querySelector('#hlMakeCard').addEventListener('click', () => {
         const chosen = Array.from(selectedMap.entries())
@@ -3627,13 +3627,7 @@ function render() {
         openQuoteCardModal(work, chosen);
       });
       hlBar.querySelector('#hlCancel').addEventListener('click', () => {
-        const keys = Array.from(selectedMap.keys());
-        if (!keys.length) return;
-        const lastKey = keys[keys.length - 1];
-        selectedMap.delete(lastKey);
-        const lastEl = root.querySelector(`.hl-sent[data-sent-idx="${lastKey}"]`);
-        if (lastEl) lastEl.classList.remove('selected');
-        syncHlBar();
+        clearHl();
       });
     } else {
       hlBar.querySelector('#hlMakeCard').textContent = label;
@@ -3647,7 +3641,7 @@ function render() {
         el.classList.remove('selected');
       } else {
         if (selectedMap.size >= 2) {
-          toast('문장 카드는 최대 2문장까지 선택할 수 있어요');
+          showToast('문장 카드는 최대 2문장까지 선택할 수 있어요');
           return;
         }
         selectedMap.set(idx, el.dataset.sentTxt || el.textContent.trim());
