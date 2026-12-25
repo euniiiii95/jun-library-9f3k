@@ -2088,6 +2088,339 @@ body {
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
 #staticLinksPool { display: none; }
+
+/* ---------- 1226: reader theme swatches, share, read badge, grid layout ---------- */
+.top-bar-tools {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.theme-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+.theme-swatch {
+  width: 26px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.theme-swatch::before {
+  content: '';
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--sw, #F6F4EF);
+  border: 1px solid rgba(20, 20, 20, 0.28);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+  box-sizing: border-box;
+}
+.theme-swatch[data-rtheme="dark"]::before { border-color: rgba(236, 232, 224, 0.40); }
+.theme-swatch.active::before {
+  box-shadow: 0 0 0 2px var(--ink), inset 0 0 0 1px rgba(255, 255, 255, 0.22);
+}
+.theme-swatch:active { transform: scale(0.94); }
+
+.share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1.5px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.share-btn:active { opacity: 0.65; }
+.share-btn svg {
+  width: 13px;
+  height: 13px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.read-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 1px 7px;
+  border: 1px solid rgba(77, 98, 122, 0.32);
+  border-radius: 999px;
+  background: rgba(77, 98, 122, 0.08);
+  color: #3E5066;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.layout-toggle {
+  display: inline-flex;
+  margin-left: 4px;
+  border: 1px solid var(--line);
+}
+.layout-btn {
+  min-width: 32px;
+  min-height: 30px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.layout-btn + .layout-btn { border-left: 1px solid var(--line); }
+.layout-btn svg {
+  width: 15px;
+  height: 15px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.layout-btn.active { background: #141414; color: #F6F4EF; }
+
+.work-cover-img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.work-cover-fallback { display: none; width: 100%; height: 100%; }
+.work-cover-fallback svg { display: block; width: 100%; height: 100%; }
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+  padding: 4px 0 8px;
+}
+.work-card-grid {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  width: 100%;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink);
+}
+.work-card-grid:active { opacity: 0.6; }
+.work-grid-cover {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 5px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(20, 20, 18, 0.14);
+  border: 1px solid rgba(31, 31, 29, 0.06);
+  background: #EAE5DA;
+}
+.work-grid-body {
+  padding: 8px 2px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.work-grid-title {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--ink);
+  word-break: keep-all;
+}
+.work-grid-title .work-year-inline { font-size: 11px; margin-left: 4px; }
+.work-grid-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+  font-size: 11.5px;
+  color: var(--soft);
+}
+
+/* Reading themes (scoped to the reader view's main.page-shell) */
+main.page-shell.theme-ivory {
+  --paper: #F6F4EF;
+  --soft: #66655F;
+  background: #F6F4EF;
+  color: #141414;
+}
+main.page-shell.theme-sepia {
+  --paper: #EFE6D5;
+  --paper-deep: #E7DCC6;
+  --surface: #F8F2E5;
+  --ink: #2A2318;
+  --muted: #4A3E2E;
+  --soft: #5C5040;
+  --line: rgba(42, 35, 24, 0.20);
+  --line-strong: rgba(42, 35, 24, 0.80);
+  --accent: #6A4A1E;
+  --accent-soft: rgba(106, 74, 30, 0.10);
+  background: #EFE6D5;
+  color: #2A2318;
+}
+main.page-shell.theme-dark {
+  --paper: #1E2124;
+  --paper-deep: #181B1E;
+  --surface: #262A2E;
+  --ink: #ECE8E0;
+  --muted: #CBC7BF;
+  --soft: #ADA9A1;
+  --line: rgba(236, 232, 224, 0.22);
+  --line-strong: rgba(236, 232, 224, 0.82);
+  --accent: #D8C48F;
+  --accent-soft: rgba(216, 196, 143, 0.12);
+  background: #1E2124;
+  color: #ECE8E0;
+}
+body[data-reader-theme="sepia"], body[data-reader-theme="sepia"] .app { background: #EFE6D5; }
+body[data-reader-theme="dark"], body[data-reader-theme="dark"] .app { background: #1E2124; }
+body[data-reader-theme="sepia"] .bottom-nav {
+  background: rgba(239, 230, 213, 0.97);
+  border-top-color: rgba(42, 35, 24, 0.20);
+}
+body[data-reader-theme="sepia"] .bnav-btn { color: #5C5040; }
+body[data-reader-theme="sepia"] .bnav-btn.active { color: #2A2318; }
+body[data-reader-theme="dark"] .bottom-nav {
+  background: rgba(30, 33, 36, 0.97);
+  border-top-color: rgba(236, 232, 224, 0.18);
+}
+body[data-reader-theme="dark"] .bnav-btn { color: #C9C5BD; }
+body[data-reader-theme="dark"] .bnav-btn.active { color: #F6F2EA; }
+body[data-reader-theme="dark"] .bnav-home-circle { background: #ECE8E0; color: #1E2124; }
+body[data-reader-theme="dark"] .bnav-home.active .bnav-home-circle {
+  background: #FFFFFF;
+  box-shadow: 0 0 0 2px #1E2124, 0 0 0 3.5px #ECE8E0, 0 8px 18px rgba(0, 0, 0, 0.3);
+}
+
+main.page-shell.theme-sepia .article-body,
+main.page-shell.theme-dark .article-body { color: var(--ink); }
+main.page-shell.theme-sepia .chapter-heading,
+main.page-shell.theme-dark .chapter-heading { color: var(--ink); border-top-color: var(--line); }
+main.page-shell.theme-sepia .chapter-nav,
+main.page-shell.theme-dark .chapter-nav { background: var(--paper-deep); border-color: var(--line); }
+main.page-shell.theme-sepia .chapter-jump-btn {
+  background: #FBF6EC;
+  color: #2A2318;
+  border-color: rgba(42, 35, 24, 0.22);
+}
+main.page-shell.theme-dark .chapter-jump-btn {
+  background: #2C3136;
+  color: #ECE8E0;
+  border-color: rgba(236, 232, 224, 0.22);
+}
+main.page-shell.theme-sepia .chapter-jump-btn:active { background: #2A2318; color: #F8F2E5; }
+main.page-shell.theme-dark .chapter-jump-btn:active { background: #ECE8E0; color: #1E2124; }
+main.page-shell.theme-sepia .quote-open-btn,
+main.page-shell.theme-sepia .share-btn {
+  background: #F8F2E5;
+  border-color: #4A3E2E;
+  color: #2A2318;
+}
+main.page-shell.theme-dark .quote-open-btn,
+main.page-shell.theme-dark .share-btn {
+  background: #2A2F34;
+  border-color: #D8C48F;
+  color: #F1EDE4;
+}
+main.page-shell.theme-sepia .quote-open-btn:active,
+main.page-shell.theme-sepia .share-btn:active { background: #E7DCC6; }
+main.page-shell.theme-dark .quote-open-btn:active,
+main.page-shell.theme-dark .share-btn:active { background: #343A40; }
+main.page-shell.theme-sepia .tap-quote-help {
+  background: rgba(248, 242, 229, 0.92);
+  border-color: rgba(74, 62, 46, 0.42);
+  color: #4A3E2E;
+}
+main.page-shell.theme-dark .tap-quote-help {
+  background: rgba(38, 42, 46, 0.92);
+  border-color: rgba(216, 196, 143, 0.45);
+  color: #D9D5CD;
+}
+main.page-shell.theme-sepia .hl-sent.selected {
+  background: rgba(180, 140, 70, 0.30);
+  box-shadow: inset 0 -2px 0 #8A6F3C;
+}
+main.page-shell.theme-dark .hl-sent.selected {
+  background: rgba(216, 196, 143, 0.22);
+  box-shadow: inset 0 -2px 0 #D8C48F;
+}
+main.page-shell.theme-sepia .gb-input::placeholder,
+main.page-shell.theme-dark .gb-input::placeholder { color: var(--soft); opacity: 1; }
+main.page-shell.theme-dark .like-btn.liked { color: #1E2124; }
+main.page-shell.theme-dark .np-next-card { border: 1px solid rgba(216, 196, 143, 0.35); }
+
+/* Share-link fallback sheet (when navigator.share / clipboard is unavailable) */
+.share-fallback-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  background: rgba(12, 12, 14, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+.share-fallback {
+  width: 100%;
+  max-width: 360px;
+  background: #F6F4EF;
+  border: 1.5px solid #141414;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.share-fallback h3 {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #141414;
+}
+.share-fallback p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: #4A4A46;
+}
+.share-link-text {
+  width: 100%;
+  min-height: 74px;
+  padding: 10px;
+  border: 1px solid rgba(20, 20, 20, 0.30);
+  background: #FFFFFF;
+  color: #141414;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 13.5px;
+  line-height: 1.5;
+  resize: none;
+  -webkit-user-select: text;
+  user-select: text;
+}
 </style>
 </head>
 <body>
@@ -2701,11 +3034,128 @@ function getSavedName() { return sessionStorage.getItem('jun_reader_name') || ''
 function setSavedName(n) { if (n) sessionStorage.setItem('jun_reader_name', n); }
 function getFontSize() { return sessionStorage.getItem('jun_fsize') || '18px'; }
 
+/* ---------- 1226: read marks, reading theme, share link, list layout ---------- */
+function getReadWorks() {
+  try {
+    const arr = JSON.parse(localStorage.getItem('jun_read_works') || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (_) { return []; }
+}
+function isWorkRead(id) { return getReadWorks().indexOf(id) !== -1; }
+function markWorkRead(id) {
+  if (!id) return;
+  const arr = getReadWorks();
+  if (arr.indexOf(id) === -1) {
+    arr.push(id);
+    try { localStorage.setItem('jun_read_works', JSON.stringify(arr)); } catch (_) {}
+  }
+}
+function getReaderTheme() {
+  try {
+    const t = localStorage.getItem('jun_reader_theme');
+    return (t === 'sepia' || t === 'dark') ? t : 'ivory';
+  } catch (_) { return 'ivory'; }
+}
+function setReaderTheme(t) {
+  const v = (t === 'sepia' || t === 'dark') ? t : 'ivory';
+  try { localStorage.setItem('jun_reader_theme', v); } catch (_) {}
+  return v;
+}
+function getListLayout() {
+  try { return localStorage.getItem('jun_list_layout') === 'grid' ? 'grid' : 'list'; } catch (_) { return 'list'; }
+}
+function setListLayout(v) {
+  const layout = v === 'grid' ? 'grid' : 'list';
+  try { localStorage.setItem('jun_list_layout', layout); } catch (_) {}
+  return layout;
+}
+const SHARE_BASE_URL = 'https://euniiiii95.github.io/jun-library-9f3k/';
+function workShareUrl(id) { return SHARE_BASE_URL + '?work=' + encodeURIComponent(id); }
+function copyTextFallback(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.top = '-9999px';
+  ta.style.left = '-9999px';
+  document.body.appendChild(ta);
+  ta.select();
+  ta.setSelectionRange(0, text.length);
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (_) { ok = false; }
+  document.body.removeChild(ta);
+  return ok;
+}
+function showShareLinkFallback(url) {
+  const existing = document.getElementById('shareFallbackBg');
+  if (existing) existing.remove();
+  const bg = document.createElement('div');
+  bg.id = 'shareFallbackBg';
+  bg.className = 'share-fallback-bg';
+  bg.innerHTML = `
+    <div class="share-fallback" role="dialog" aria-label="공유 링크">
+      <h3>공유 링크</h3>
+      <p>아래 주소를 길게 눌러 복사한 뒤 카톡에 붙여 넣어 보세요.</p>
+      <textarea class="share-link-text" id="shareLinkText" readonly rows="3">${escapeHtml(url)}</textarea>
+      <button type="button" class="back-btn" id="shareFallbackClose">닫기</button>
+    </div>`;
+  document.body.appendChild(bg);
+  const ta = bg.querySelector('#shareLinkText');
+  ta.addEventListener('focus', () => { try { ta.select(); } catch (_) {} });
+  bg.querySelector('#shareFallbackClose').addEventListener('click', () => bg.remove());
+  bg.addEventListener('click', (e) => { if (e.target === bg) bg.remove(); });
+  try { ta.focus(); ta.select(); } catch (_) {}
+}
+async function shareWork(work) {
+  const url = workShareUrl(work.id);
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: work.title, url });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      await navigator.clipboard.writeText(url);
+      showToast('링크가 복사됐어요! 카톡에 붙여 넣어 보세요');
+      return;
+    }
+  } catch (_) {}
+  if (copyTextFallback(url)) {
+    showToast('링크가 복사됐어요! 카톡에 붙여 넣어 보세요');
+    return;
+  }
+  showShareLinkFallback(url);
+  showToast('주소를 길게 눌러 복사해 주세요');
+}
+let _deepLinkApplied = false;
+function applyDeepLinkFromQuery() {
+  if (_deepLinkApplied) return;
+  try {
+    const wid = new URLSearchParams(location.search).get('work');
+    if (!wid) { _deepLinkApplied = true; return; }
+    const w = getAllWorks().find(x => x.id === wid);
+    if (!w) return;
+    _deepLinkApplied = true;
+    state.view = 'reader';
+    state.genre = w.genre;
+    state.workId = w.id;
+    saveState();
+  } catch (_) { _deepLinkApplied = true; }
+}
+function workCoverHtml(w) {
+  const id = String((w && w.id) || '');
+  return `<img class="work-cover-img" src="thumb-${escapeHtml(id)}.jpg" alt="" loading="lazy" decoding="async" onerror="this.style.display='none';this.nextElementSibling.style.display='block'"><span class="work-cover-fallback" aria-hidden="true">${getWorkThumbSvg(w)}</span>`;
+}
+
 let state = {
   view: sessionStorage.getItem('jun_view') || 'cover',
   genre: sessionStorage.getItem('jun_genre') || 'novel',
   workId: sessionStorage.getItem('jun_workId') || 'novel-mother-mopping',
-  authorTab: sessionStorage.getItem('jun_authorTab') || 'award'
+  authorTab: sessionStorage.getItem('jun_authorTab') || 'award',
+  listLayout: getListLayout()
 };
 function saveState() {
   sessionStorage.setItem('jun_view', state.view);
@@ -3010,6 +3460,8 @@ function getWorkThumbSvg(w) {
 
 function render() {
   document.querySelectorAll('.hl-bar').forEach(el => el.remove());
+  applyDeepLinkFromQuery();
+  document.body.removeAttribute('data-reader-theme');
   document.documentElement.style.setProperty('--body-size', getFontSize());
   stopTicker();
   parkStaticLinks();
@@ -3466,6 +3918,8 @@ function render() {
     const isLit = (state.genre === 'poem' || state.genre === 'novel');
     const meta = GENRE_META[state.genre] || GENRE_META.novel;
     const sortMode = state.listSort === 'best' ? 'best' : 'latest';
+    const layout = state.listLayout === 'grid' ? 'grid' : 'list';
+    const useGrid = isLit && layout === 'grid';
     const rawList = works.filter(w => w.genre === state.genre);
     const getYearNum = (w) => {
       const m = String(formatYear(w.date) || '').match(/(\d{4})/);
@@ -3497,6 +3951,14 @@ function render() {
           <div class="sort-row" role="tablist" aria-label="정렬 방식">
             <button type="button" class="sort-pill ${sortMode==='latest'?'active':''}" data-sort="latest">최신순</button>
             <button type="button" class="sort-pill ${sortMode==='best'?'active':''}" data-sort="best">베스트순</button>
+            <div class="layout-toggle" role="group" aria-label="보기 방식">
+              <button type="button" class="layout-btn ${layout==='list'?'active':''}" data-layout="list" aria-label="리스트형으로 보기" aria-pressed="${layout==='list'}" title="리스트형">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5h11M6 10h11M6 15h11"/><circle cx="3" cy="5" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>
+              </button>
+              <button type="button" class="layout-btn ${layout==='grid'?'active':''}" data-layout="grid" aria-label="그리드형으로 보기" aria-pressed="${layout==='grid'}" title="그리드형">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="3" y="3" width="5.6" height="5.6" rx="0.6"/><rect x="11.4" y="3" width="5.6" height="5.6" rx="0.6"/><rect x="3" y="11.4" width="5.6" height="5.6" rx="0.6"/><rect x="11.4" y="11.4" width="5.6" height="5.6" rx="0.6"/></svg>
+              </button>
+            </div>
           </div>
         ` : ''}
 
@@ -3510,21 +3972,39 @@ function render() {
             <div>${escapeHtml(meta.empty).replace(/\n/g, '<br>')}</div>
           </div>
         ` : `
+          ${useGrid ? `
+          <div class="work-grid">
+            ${list.map(w => `
+              <button type="button" class="work-card-grid" data-open-work="${escapeHtml(w.id)}">
+                <div class="work-grid-cover" aria-hidden="true">${workCoverHtml(w)}</div>
+                <div class="work-grid-body">
+                  <h2 class="work-grid-title">${escapeHtml(w.title)}<span class="work-year-inline">${escapeHtml(formatYear(w.date))}</span></h2>
+                  <div class="work-grid-foot">
+                    <span>공감 👍 ${getLikes(w.id)} · 댓글 ${getComments(w.id).length}</span>
+                    ${isWorkRead(w.id) ? '<span class="read-badge">읽음</span>' : ''}
+                  </div>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+          ` : `
           <div class="work-list">
             ${list.map(w => `
               <button type="button" class="work-card" data-open-work="${escapeHtml(w.id)}">
-                ${isLit ? `<div class="work-thumb" aria-hidden="true">${getWorkThumbSvg(w)}</div>` : ''}
+                ${isLit ? `<div class="work-thumb" aria-hidden="true">${workCoverHtml(w)}</div>` : ''}
                 <div class="work-card-body">
                   ${!isLit ? `<div class="work-kicker">${escapeHtml(w.tag || meta.label)}</div>` : ''}
                   <h2 class="work-title">${escapeHtml(w.title)}<span class="work-year-inline">${escapeHtml(formatYear(w.date))}</span></h2>
                   <p class="work-excerpt">${escapeHtml(w.excerpt || (w.body[0] || ''))}</p>
                   <div class="work-foot">
                     <span>${!isLit ? `${escapeHtml(w.author)} · ` : ''}공감 👍 ${getLikes(w.id)} · 댓글 ${getComments(w.id).length}</span>
+                    ${isWorkRead(w.id) ? '<span class="read-badge">읽음</span>' : ''}
                   </div>
                 </div>
               </button>
             `).join('')}
           </div>
+          `}
         `}
       </main>
     `;
@@ -3532,6 +4012,7 @@ function render() {
     root.querySelector('#toCover').addEventListener('click', () => go('cover'));
     root.querySelectorAll('[data-genre]').forEach(btn => btn.addEventListener('click', () => go('list', { genre: btn.dataset.genre })));
     root.querySelectorAll('[data-sort]').forEach(btn => btn.addEventListener('click', () => { state.listSort = btn.dataset.sort; render(); }));
+    root.querySelectorAll('[data-layout]').forEach(btn => btn.addEventListener('click', () => { state.listLayout = setListLayout(btn.dataset.layout); render(); }));
     root.querySelectorAll('[data-open-work]').forEach(btn => btn.addEventListener('click', () => go('reader', { workId: btn.dataset.openWork })));
     return;
   }
@@ -3544,15 +4025,26 @@ function render() {
   const liked = isLiked(work.id);
   const comments = getComments(work.id);
   const fsz = getFontSize();
+  const rTheme = getReaderTheme();
+  markWorkRead(work.id);
+  if (rTheme === 'ivory') document.body.removeAttribute('data-reader-theme');
+  else document.body.setAttribute('data-reader-theme', rTheme);
 
   root.innerHTML = `
-    <main class="page-shell">
+    <main class="page-shell theme-${rTheme}">
       <header class="top-bar">
         <button type="button" class="back-btn" id="toList">← ${meta.label} 목록</button>
-        <div class="font-controls" aria-label="글씨 크기 조절">
-          <button type="button" class="fbtn s1 ${fsz==='16.5px'?'active':''}" data-fs="16.5px">가</button>
-          <button type="button" class="fbtn s2 ${fsz==='18px'?'active':''}" data-fs="18px">가</button>
-          <button type="button" class="fbtn s3 ${fsz==='21.5px'?'active':''}" data-fs="21.5px">가</button>
+        <div class="top-bar-tools">
+          <div class="font-controls" aria-label="글씨 크기 조절">
+            <button type="button" class="fbtn s1 ${fsz==='16.5px'?'active':''}" data-fs="16.5px">가</button>
+            <button type="button" class="fbtn s2 ${fsz==='18px'?'active':''}" data-fs="18px">가</button>
+            <button type="button" class="fbtn s3 ${fsz==='21.5px'?'active':''}" data-fs="21.5px">가</button>
+          </div>
+          <div class="theme-swatches" role="group" aria-label="읽기 테마">
+            <button type="button" class="theme-swatch ${rTheme==='ivory'?'active':''}" data-rtheme="ivory" aria-label="아이보리 테마" aria-pressed="${rTheme==='ivory'}" title="아이보리" style="--sw:#F6F4EF"></button>
+            <button type="button" class="theme-swatch ${rTheme==='sepia'?'active':''}" data-rtheme="sepia" aria-label="세피아 테마" aria-pressed="${rTheme==='sepia'}" title="세피아" style="--sw:#EFE6D5"></button>
+            <button type="button" class="theme-swatch ${rTheme==='dark'?'active':''}" data-rtheme="dark" aria-label="밤 테마" aria-pressed="${rTheme==='dark'}" title="밤" style="--sw:#1E2124"></button>
+          </div>
         </div>
       </header>
 
@@ -3561,11 +4053,10 @@ function render() {
         <h1 class="article-title">${escapeHtml(work.title)}</h1>
         <div class="article-byline">${escapeHtml(work.author)} · ${escapeHtml(formatYear(work.date))}</div>
         ${work.sourceUrl ? `<div class="static-link-wrap" id="articleLinkSlot" style="margin:0 0 18px;"></div>` : ''}
-        ${work.genre !== 'article' ? `
-          <div class="article-action-row">
-            <button type="button" class="quote-open-btn" id="openQuoteCardBtn">문장 카드 저장</button>
-          </div>
-        ` : ''}
+        <div class="article-action-row">
+          ${work.genre !== 'article' ? `<button type="button" class="quote-open-btn" id="openQuoteCardBtn">문장 카드 저장</button>` : ''}
+          <button type="button" class="share-btn" id="shareWorkBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>공유</button>
+        </div>
 
         ${(() => {
           if (work.genre === 'article') {
@@ -3741,6 +4232,11 @@ function render() {
   root.querySelectorAll('[data-fs]').forEach(btn => {
     btn.addEventListener('click', () => { sessionStorage.setItem('jun_fsize', btn.dataset.fs); render(); });
   });
+  root.querySelectorAll('[data-rtheme]').forEach(btn => {
+    btn.addEventListener('click', () => { setReaderTheme(btn.dataset.rtheme); render(); });
+  });
+  const shareWorkBtn = root.querySelector('#shareWorkBtn');
+  if (shareWorkBtn) shareWorkBtn.addEventListener('click', () => shareWork(work));
 
   root.querySelector('#likeBtn').addEventListener('click', async () => {
     if (!GUESTBOOK_API_URL) {
