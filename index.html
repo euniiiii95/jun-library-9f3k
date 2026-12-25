@@ -373,9 +373,47 @@ body {
   padding: 0 8px;
 }
 
+.cover-top-tabs {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+  margin-top: 14px;
+  padding: 2px 6px 0;
+  background: transparent;
+  position: relative;
+  z-index: 4;
+}
+.cover-tab-btn {
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  color: #233040;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 0 4px;
+  transition: opacity 150ms ease, transform 120ms ease;
+}
+.cover-tab-btn:active { opacity: 0.55; transform: scale(0.96); }
+.cover-tab-dot {
+  display: inline-block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #233040;
+  margin: 0 3px;
+  vertical-align: middle;
+}
 .cover-j-letter {
   font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
-  font-size: clamp(114px, 30vw, 146px);
+  font-size: clamp(86px, 22.5vw, 110px);
   font-weight: 800;
   line-height: 0.88;
   letter-spacing: -0.04em;
@@ -433,9 +471,7 @@ body {
   gap: 12px;
 }
 .cover-rule-line {
-  width: 26px;
-  height: 1px;
-  background: rgba(20, 20, 20, 0.52);
+  display: none;
 }
 .cover-title-ko {
   margin: 0;
@@ -765,9 +801,31 @@ body {
   cursor: pointer;
   font-family: inherit;
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 14px;
   color: var(--ink);
+}
+.work-thumb {
+  flex-shrink: 0;
+  width: 60px;
+  height: 80px;
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 4px 10px rgba(20, 20, 18, 0.11);
+  border: 1px solid rgba(31, 31, 29, 0.06);
+  background: #EAE5DA;
+}
+.work-thumb svg { display: block; width: 100%; height: 100%; }
+.work-card-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+.work-year-inline {
+  display: inline-block;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--soft);
+  margin-left: 6px;
+  vertical-align: middle;
 }
 .work-card:active { opacity: 0.6; }
 .work-kicker {
@@ -2911,6 +2969,30 @@ function goBack() {
   }
 }
 
+function getWorkThumbSvg(w) {
+  const id = String((w && w.id) || '');
+  const map = {
+    'novel-mother-mopping': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#EFE8DC"/><path d="M0 54 L60 44 L60 80 L0 80 Z" fill="#E1D5C1"/><polygon points="10,12 38,12 52,66 16,70" fill="#FBF8F1" opacity="0.7"/><rect x="14" y="14" width="22" height="24" fill="none" stroke="#9C8469" stroke-width="1"/><line x1="25" y1="14" x2="25" y2="38" stroke="#9C8469" stroke-width="0.9"/><line x1="14" y1="26" x2="36" y2="26" stroke="#9C8469" stroke-width="0.9"/><line x1="8" y1="62" x2="52" y2="55" stroke="#B6A086" stroke-width="0.7" opacity="0.6"/></svg>',
+    'novel-face-of-money': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#2D3136"/><circle cx="30" cy="39" r="18" fill="none" stroke="#D8BF8B" stroke-width="1.2" opacity="0.85"/><circle cx="30" cy="39" r="13" fill="none" stroke="#D8BF8B" stroke-width="0.6" stroke-dasharray="2 2" opacity="0.6"/><path d="M27 29 A10 10 0 1 1 27 49 A7.5 7.5 0 1 0 27 29 Z" fill="#E6D2A6" opacity="0.78"/><line x1="18" y1="66" x2="42" y2="66" stroke="#D8BF8B" stroke-width="0.7" opacity="0.35"/></svg>',
+    'novel-boy-who-dreamed-of-sky': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><linearGradient id="skyB" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#223142"/><stop offset="100%" stop-color="#3E5670"/></linearGradient><rect width="60" height="80" fill="url(#skyB)"/><circle cx="43" cy="23" r="4.5" fill="#EAD6A8" opacity="0.85"/><path d="M4 58 Q24 38 48 28" fill="none" stroke="#E6D2A6" stroke-width="1.1" stroke-dasharray="2 2" opacity="0.85"/><path d="M45 27 L52 24 L47 31 L46 28 Z" fill="#F6F4EF" opacity="0.9"/><path d="M0 64 Q30 56 60 66 L60 80 L0 80 Z" fill="#1B2634" opacity="0.55"/></svg>',
+    'cw_1798020437669': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#2A3748"/><path d="M30 46 Q24 34 30 22 Q36 34 30 46 Z" fill="#F2EFE9" opacity="0.85"/><path d="M30 46 Q18 40 16 30 Q26 32 30 46 Z" fill="#F2EFE9" opacity="0.6"/><path d="M30 46 Q42 40 44 30 Q34 32 30 46 Z" fill="#F2EFE9" opacity="0.6"/><circle cx="30" cy="36" r="2.2" fill="#E2C58A"/><path d="M12 58 Q30 52 48 58" fill="none" stroke="#9EB0C4" stroke-width="0.9" opacity="0.6"/><path d="M18 65 Q30 61 42 65" fill="none" stroke="#9EB0C4" stroke-width="0.7" opacity="0.4"/></svg>',
+    'cw_1798020635326': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#DCE4EC"/><path d="M12 34 Q18 26 24 32 Q30 24 36 30" fill="none" stroke="#364B62" stroke-width="1.3" stroke-linecap="round"/><path d="M26 42 Q32 35 38 40 Q44 34 50 39" fill="none" stroke="#4D627A" stroke-width="1.1" stroke-linecap="round"/><path d="M0 58 Q22 50 40 57 T60 54 L60 80 L0 80 Z" fill="#C4D1DE" opacity="0.65"/></svg>',
+    'cw_1798020592709': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#E3DDD2"/><line x1="0" y1="26" x2="60" y2="26" stroke="#B6AEA0" stroke-width="0.8"/><line x1="0" y1="42" x2="60" y2="42" stroke="#B6AEA0" stroke-width="0.8"/><line x1="0" y1="58" x2="60" y2="58" stroke="#B6AEA0" stroke-width="0.8"/><line x1="20" y1="26" x2="20" y2="42" stroke="#B6AEA0" stroke-width="0.8"/><line x1="40" y1="42" x2="40" y2="58" stroke="#B6AEA0" stroke-width="0.8"/><ellipse cx="30" cy="40" rx="11" ry="15" fill="#FBF9F4" stroke="#8C8070" stroke-width="0.9"/></svg>',
+    'cw_1798020261248': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3C5A72"/><stop offset="100%" stop-color="#1B2B3A"/></linearGradient><rect width="60" height="80" fill="url(#seaG)"/><path d="M0 20 Q15 16 30 20 T60 20" fill="none" stroke="#CFE0EE" stroke-width="0.9" opacity="0.7"/><circle cx="30" cy="36" r="2.2" fill="#E9F2F9" opacity="0.75"/><circle cx="35" cy="46" r="1.6" fill="#E9F2F9" opacity="0.55"/><circle cx="28" cy="56" r="3" fill="none" stroke="#E9F2F9" stroke-width="0.9" opacity="0.65"/></svg>',
+    'poem-beyond-autumn-2026': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#ECE2D4"/><path d="M30 24 C38 30 39 40 30 48 C21 40 22 30 30 24 Z" fill="#C48766" opacity="0.7"/><line x1="30" y1="26" x2="30" y2="54" stroke="#8C593F" stroke-width="0.9" opacity="0.7"/><line x1="12" y1="62" x2="48" y2="62" stroke="#B7A38E" stroke-width="0.8"/></svg>',
+    'poem-body-moved-first-2026': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#E4E7E6"/><path d="M16 64 C22 48 38 44 42 22" fill="none" stroke="#536568" stroke-width="1.2" stroke-linecap="round"/><circle cx="16" cy="64" r="2.5" fill="#536568" opacity="0.6"/><circle cx="42" cy="22" r="3" fill="#536568"/></svg>',
+    'poem-string-2026': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#F2EDE3"/><path d="M30 0 C22 20 38 30 30 40 C22 50 38 60 30 80" fill="none" stroke="#8C735B" stroke-width="1.2"/><circle cx="30" cy="40" r="3.5" fill="none" stroke="#8C735B" stroke-width="1.1"/></svg>',
+    'poem-bulyeoilsuk-2026': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#DCE2DB"/><path d="M14 48 Q30 62 46 48 Z" fill="#637364" opacity="0.65"/><line x1="14" y1="48" x2="46" y2="48" stroke="#4B5A4C" stroke-width="1"/><path d="M24 38 Q22 30 25 24" fill="none" stroke="#6E7E6F" stroke-width="0.9" opacity="0.65"/><path d="M34 38 Q32 30 35 24" fill="none" stroke="#6E7E6F" stroke-width="0.9" opacity="0.65"/></svg>',
+    'poem-what-coffee-2025': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#E8E0D5"/><rect x="18" y="38" width="22" height="18" rx="4" fill="#6B5342" opacity="0.82"/><path d="M40 42 C46 42 46 51 40 51" fill="none" stroke="#6B5342" stroke-width="1.5"/><line x1="14" y1="58" x2="44" y2="58" stroke="#6B5342" stroke-width="1.1"/><path d="M25 32 Q23 26 26 20" fill="none" stroke="#9B826D" stroke-width="0.9"/><path d="M33 32 Q31 26 34 20" fill="none" stroke="#9B826D" stroke-width="0.9"/></svg>',
+    'poem-playing-alone-2025': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#E7E6E0"/><path d="M16 46 L44 46 L38 54 L22 54 Z" fill="#FFFFFF" stroke="#5A6673" stroke-width="1"/><path d="M30 28 L30 46 L42 46 Z" fill="#D4DCE3" opacity="0.85"/><path d="M10 60 Q30 56 50 60" fill="none" stroke="#85929F" stroke-width="0.9" opacity="0.6"/></svg>',
+    'poem-morning-window-2025': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#E1E8ED"/><rect x="14" y="18" width="32" height="42" fill="#F7F5EE" stroke="#6E7F90" stroke-width="1"/><line x1="30" y1="18" x2="30" y2="60" stroke="#6E7F90" stroke-width="0.8"/><line x1="14" y1="39" x2="46" y2="39" stroke="#6E7F90" stroke-width="0.8"/><circle cx="38" cy="28" r="5" fill="#E9CFA0" opacity="0.85"/></svg>',
+    'poem-only-i-see-2025': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#2A313C"/><path d="M32 24 A12 12 0 1 0 32 50 A8.5 8.5 0 1 1 32 24 Z" fill="#E9D7AD" opacity="0.85"/><circle cx="42" cy="28" r="1.4" fill="#F6F4EF"/><circle cx="46" cy="40" r="1" fill="#F6F4EF" opacity="0.7"/></svg>',
+    'poem-karma-2025': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#E6E3DC"/><circle cx="24" cy="40" r="11" fill="none" stroke="#5A554E" stroke-width="1"/><circle cx="36" cy="40" r="11" fill="none" stroke="#8C7E6A" stroke-width="1"/></svg>',
+    'poem-person-and-meat-2025': '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#EAE0D6"/><circle cx="30" cy="42" r="16" fill="#D4B7A0" opacity="0.45"/><circle cx="30" cy="42" r="10" fill="none" stroke="#8C624C" stroke-width="1"/><circle cx="30" cy="42" r="2.5" fill="#B56E4E" opacity="0.75"/></svg>'
+  };
+  return map[id] || '<svg viewBox="0 0 60 80" xmlns="http://www.w3.org/2000/svg"><rect width="60" height="80" fill="#EAE5DC"/><circle cx="30" cy="36" r="10" fill="none" stroke="#4D627A" stroke-width="1"/><line x1="18" y1="54" x2="42" y2="54" stroke="#4D627A" stroke-width="0.9"/></svg>';
+}
+
 function render() {
   document.querySelectorAll('.hl-bar').forEach(el => el.remove());
   document.documentElement.style.setProperty('--body-size', getFontSize());
@@ -2976,35 +3058,18 @@ function render() {
 
       <section class="cover-poster" aria-label="준의 서재 표지">
         <div class="cover-grain" aria-hidden="true"></div>
-        <div class="cover-eyebrow">ISSUE NO. 01 · 2026</div>
+        <nav class="cover-top-tabs" aria-label="주요 메뉴">
+          <button type="button" class="cover-tab-btn" data-open-genre="novel">시<i class="cover-tab-dot" aria-hidden="true"></i>수필</button>
+          <button type="button" class="cover-tab-btn" data-open-genre="article">기사</button>
+          <button type="button" class="cover-tab-btn" id="sideAuthorBtn">작가 소개</button>
+          <button type="button" class="cover-tab-btn" id="sideAwardGbBtn">방명록</button>
+        </nav>
+
+        <div class="cover-eyebrow" style="margin-top: 12px;">ISSUE NO. 01 · 2026</div>
 
         <div class="cover-center-hub">
-          <div class="cover-orbit-grid">
-            <div class="cover-side-col left">
-              <button type="button" class="cover-menu-btn left m-green" data-open-genre="novel">
-                <span class="cover-menu-en"><i class="menu-dot"></i>01. WORKS</span>
-                <span class="cover-menu-ko">시/수필<span class="menu-chev">›</span></span>
-              </button>
-              <button type="button" class="cover-menu-btn left m-amber" id="sideAuthorBtn">
-                <span class="cover-menu-en"><i class="menu-dot"></i>03. PROFILE</span>
-                <span class="cover-menu-ko">작가 소개<span class="menu-chev">›</span></span>
-              </button>
-            </div>
-
-            <div class="cover-j-wrap" aria-hidden="true">
-              <span class="cover-j-letter">J</span>
-            </div>
-
-            <div class="cover-side-col right">
-              <button type="button" class="cover-menu-btn right m-blue" data-open-genre="article">
-                <span class="cover-menu-en"><i class="menu-dot"></i>02. ARTICLES</span>
-                <span class="cover-menu-ko">기사<span class="menu-chev">›</span></span>
-              </button>
-              <button type="button" class="cover-menu-btn right m-plum" id="sideAwardGbBtn">
-                <span class="cover-menu-en"><i class="menu-dot"></i>04. ARCHIVE</span>
-                <span class="cover-menu-ko">방명록<span class="menu-chev">›</span></span>
-              </button>
-            </div>
+          <div class="cover-j-wrap" aria-hidden="true">
+            <span class="cover-j-letter">J</span>
           </div>
 
           <div class="cover-title-block">
@@ -3433,12 +3498,14 @@ function render() {
           <div class="work-list">
             ${list.map(w => `
               <button type="button" class="work-card" data-open-work="${escapeHtml(w.id)}">
-                ${!isLit ? `<div class="work-kicker">${escapeHtml(w.tag || meta.label)}</div>` : ''}
-                <h2 class="work-title">${escapeHtml(w.title)}</h2>
-                <p class="work-excerpt">${escapeHtml(w.excerpt || (w.body[0] || ''))}</p>
-                <div class="work-foot">
-                  <span>${escapeHtml(w.author)} · ${escapeHtml(formatYear(w.date))}</span>
-                  <span>공감 👍 ${getLikes(w.id)} · 댓글 ${getComments(w.id).length}</span>
+                ${isLit ? `<div class="work-thumb" aria-hidden="true">${getWorkThumbSvg(w)}</div>` : ''}
+                <div class="work-card-body">
+                  ${!isLit ? `<div class="work-kicker">${escapeHtml(w.tag || meta.label)}</div>` : ''}
+                  <h2 class="work-title">${escapeHtml(w.title)}<span class="work-year-inline">${escapeHtml(formatYear(w.date))}</span></h2>
+                  <p class="work-excerpt">${escapeHtml(w.excerpt || (w.body[0] || ''))}</p>
+                  <div class="work-foot">
+                    <span>${!isLit ? `${escapeHtml(w.author)} · ` : ''}공감 👍 ${getLikes(w.id)} · 댓글 ${getComments(w.id).length}</span>
+                  </div>
                 </div>
               </button>
             `).join('')}
