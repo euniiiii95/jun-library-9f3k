@@ -412,6 +412,15 @@ body {
   margin: 0 3px;
   vertical-align: middle;
 }
+.bnav-dot {
+  display: inline-block;
+  width: 2.5px;
+  height: 2.5px;
+  border-radius: 50%;
+  background: #141414;
+  margin: 0 2px 1px;
+  vertical-align: middle;
+}
 .cover-j-letter {
   font-family: 'Bodoni Moda', 'Hahmlet', Georgia, serif;
   font-size: clamp(86px, 22.5vw, 110px);
@@ -2108,7 +2117,7 @@ body {
   </button>
   <button type="button" class="bnav-btn" data-nav="lit">
     <svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3H12v17H4.5A2.5 2.5 0 0 0 2 22.5z"/><path d="M22 5.5A2.5 2.5 0 0 0 19.5 3H12v17h7.5a2.5 2.5 0 0 1 2.5 2.5z"/></svg>
-    <span>시·수필</span>
+    <span>시<i class="bnav-dot" aria-hidden="true"></i>수필</span>
   </button>
   <button type="button" class="bnav-home active" data-nav="cover" aria-label="홈으로">
     <span class="bnav-home-circle">
@@ -3065,8 +3074,8 @@ function render() {
       <section class="cover-poster" aria-label="준의 서재 표지">
         <div class="cover-grain" aria-hidden="true"></div>
         <nav class="cover-top-tabs" aria-label="주요 메뉴">
-          <button type="button" class="cover-tab-btn" data-open-genre="novel">시<i class="cover-tab-dot" aria-hidden="true"></i>수필</button>
           <button type="button" class="cover-tab-btn" data-open-genre="article">기사</button>
+          <button type="button" class="cover-tab-btn" data-open-genre="novel">시<i class="cover-tab-dot" aria-hidden="true"></i>수필</button>
           <button type="button" class="cover-tab-btn" id="sideAuthorBtn">작가 소개</button>
           <button type="button" class="cover-tab-btn" id="sideAwardGbBtn">방명록</button>
         </nav>
