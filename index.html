@@ -3407,9 +3407,15 @@ function openQuoteGuideModal(force) {
   el.classList.add('open');
 }
 
+const _listScrollMap = {};
 function go(view, opts = {}, isBack = false) {
+  const leavingFrom = state.view;
+  const curScroll = window.scrollY || document.documentElement.scrollTop || 0;
+  if (leavingFrom === 'list') {
+    _listScrollMap['list:' + (state.genre || 'novel')] = curScroll;
+  }
   if (!isBack && state.view && (state.view !== view || state.genre !== (opts.genre || state.genre) || state.workId !== (opts.workId || state.workId))) {
-    _navStack.push({ view: state.view, genre: state.genre, workId: state.workId, authorTab: state.authorTab });
+    _navStack.push({ view: state.view, genre: state.genre, workId: state.workId, authorTab: state.authorTab, scrollY: curScroll });
     if (_navStack.length > 24) _navStack.shift();
   }
   state.view = view;
@@ -3419,7 +3425,20 @@ function go(view, opts = {}, isBack = false) {
   recordViewTransition_(view, { genre: state.genre, workId: state.workId });
   saveState();
   render();
-  window.scrollTo(0, 0);
+  let targetY = 0;
+  if (isBack && typeof opts.scrollY === 'number') {
+    targetY = opts.scrollY;
+  } else if (view === 'list' && leavingFrom === 'reader') {
+    targetY = _listScrollMap['list:' + (state.genre || 'novel')] || 0;
+  }
+  if (targetY > 0) {
+    requestAnimationFrame(() => {
+      window.scrollTo(0, targetY);
+      setTimeout(() => window.scrollTo(0, targetY), 40);
+    });
+  } else {
+    window.scrollTo(0, 0);
+  }
 }
 function goBack() {
   if (_navStack.length) {
