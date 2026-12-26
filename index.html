@@ -1621,8 +1621,136 @@ body {
   box-decoration-break: clone;
 }
 .hl-sent.selected {
-  background: rgba(226, 197, 138, 0.36);
+  background: rgba(226, 197, 138, 0.42);
   box-shadow: inset 0 -2px 0 #8A6F3C;
+}
+main.page-shell.theme-sepia .hl-sent.selected {
+  background: rgba(184, 134, 45, 0.28);
+  box-shadow: inset 0 -2px 0 #7C5818;
+}
+main.page-shell.theme-dark .hl-sent.selected {
+  background: rgba(226, 197, 138, 0.26);
+  box-shadow: inset 0 -2px 0 #E2C58A;
+}
+.hl-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 30px;
+  padding: 0 11px;
+  border: 1px solid #C8BDA8;
+  border-radius: 999px;
+  background: rgba(226, 197, 138, 0.22);
+  color: #233040;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.hl-pill-btn:active { background: rgba(226, 197, 138, 0.42); }
+.hl-pill-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: #233040;
+  color: #F6F4EF;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.hl-modal-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 96;
+  background: rgba(15, 22, 34, 0.52);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 16px;
+}
+.hl-modal-bg.open { display: flex; }
+.hl-modal-sheet {
+  width: 100%;
+  max-width: 440px;
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  background: #F6F4EF;
+  color: #1F1F1D;
+  border: 1px solid #233040;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+}
+.hl-modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid rgba(35, 48, 64, 0.12);
+}
+.hl-modal-title { font-size: 15px; font-weight: 800; color: #233040; }
+.hl-modal-close {
+  border: none;
+  background: transparent;
+  color: #4D627A;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 8px;
+  cursor: pointer;
+}
+.hl-modal-body {
+  padding: 12px 16px 18px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.hl-empty {
+  padding: 26px 8px;
+  text-align: center;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: #6B655B;
+}
+.hl-bm-item {
+  border: 1px solid rgba(35, 48, 64, 0.14);
+  border-left: 3px solid #C6A15B;
+  border-radius: 10px;
+  background: #FFFFFF;
+  padding: 11px 12px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  cursor: pointer;
+}
+.hl-bm-item:active { background: #F2ECE1; }
+.hl-bm-text {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #1F1F1D;
+  white-space: pre-line;
+}
+.hl-bm-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11.5px;
+  color: #66707D;
+}
+.hl-bm-del {
+  border: none;
+  background: transparent;
+  color: #8A5A5A;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 2px 6px;
+  cursor: pointer;
 }
 .hl-bar {
   position: fixed;
@@ -3074,6 +3202,110 @@ function setListLayout(v) {
   try { localStorage.setItem('jun_list_layout', layout); } catch (_) {}
   return layout;
 }
+/* ---------- 1226: highlight bookmarks (localStorage) ---------- */
+const HL_KEY = 'jun_highlights';
+function getHighlights() {
+  try {
+    const arr = JSON.parse(localStorage.getItem(HL_KEY) || '[]');
+    return Array.isArray(arr) ? arr : [];
+  } catch (_) { return []; }
+}
+function setHighlights(arr) {
+  try { localStorage.setItem(HL_KEY, JSON.stringify(arr)); } catch (_) {}
+}
+function isSentenceHighlighted(workId, idx) {
+  return getHighlights().some(h => h.workId === workId && Number(h.idx) === Number(idx));
+}
+function toggleHighlight(work, idx, text) {
+  const arr = getHighlights();
+  const pos = arr.findIndex(h => h.workId === work.id && Number(h.idx) === Number(idx));
+  if (pos !== -1) {
+    arr.splice(pos, 1);
+    setHighlights(arr);
+    return false;
+  }
+  arr.unshift({
+    workId: work.id,
+    title: work.title || '',
+    genre: work.genre || 'poem',
+    idx: Number(idx),
+    text: String(text || '').trim(),
+    savedAt: Date.now()
+  });
+  setHighlights(arr);
+  return true;
+}
+function removeHighlight(workId, idx) {
+  const next = getHighlights().filter(h => !(h.workId === workId && Number(h.idx) === Number(idx)));
+  setHighlights(next);
+  return next;
+}
+function openHighlightsModal() {
+  let bg = document.getElementById('highlightsModalBg');
+  if (!bg) {
+    bg = document.createElement('div');
+    bg.id = 'highlightsModalBg';
+    bg.className = 'hl-modal-bg';
+    bg.innerHTML = `
+      <div class="hl-modal-sheet" role="dialog" aria-modal="true" aria-label="내 밑줄 모음">
+        <div class="hl-modal-head">
+          <div class="hl-modal-title" id="hlModalTitle">내 밑줄 모음</div>
+          <button type="button" class="hl-modal-close" id="hlModalClose">닫기 ×</button>
+        </div>
+        <div class="hl-modal-body" id="hlModalBody"></div>
+      </div>
+    `;
+    document.body.appendChild(bg);
+    bg.addEventListener('click', (e) => {
+      if (e.target === bg) bg.classList.remove('open');
+    });
+    bg.querySelector('#hlModalClose').addEventListener('click', () => bg.classList.remove('open'));
+  }
+  const drawList = () => {
+    const items = getHighlights();
+    bg.querySelector('#hlModalTitle').textContent = `내 밑줄 모음 (${items.length})`;
+    const body = bg.querySelector('#hlModalBody');
+    if (items.length === 0) {
+      body.innerHTML = `<div class="hl-empty">아직 저장된 밑줄이 없어요.<br>시나 수필을 읽다가 마음에 남는 문장을<br><strong>톡 누르면</strong> 여기에 차곡차곡 모여요.</div>`;
+      return;
+    }
+    const genreLabel = (g) => g === 'novel' ? '수필' : (g === 'article' ? '기사' : '시');
+    body.innerHTML = items.map(it => `
+      <div class="hl-bm-item" data-hl-open="${escapeHtml(it.workId)}" data-hl-idx="${Number(it.idx)}">
+        <div class="hl-bm-text">${escapeHtml(it.text)}</div>
+        <div class="hl-bm-meta">
+          <span>${genreLabel(it.genre)} · ${escapeHtml(it.title)}</span>
+          <button type="button" class="hl-bm-del" data-hl-del="${escapeHtml(it.workId)}" data-hl-idx="${Number(it.idx)}">삭제</button>
+        </div>
+      </div>
+    `).join('');
+    body.querySelectorAll('[data-hl-del]').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const wid = btn.dataset.hlDel;
+        const idx = Number(btn.dataset.hlIdx);
+        removeHighlight(wid, idx);
+        document.querySelectorAll(`.hl-sent[data-sent-idx="${idx}"]`).forEach(el => {
+          if (state.view === 'reader' && state.workId === wid) el.classList.remove('selected');
+        });
+        document.querySelectorAll('.hl-pill-count').forEach(c => { c.textContent = String(getHighlights().length); });
+        drawList();
+        showToast('밑줄을 지웠어요');
+      });
+    });
+    body.querySelectorAll('[data-hl-open]').forEach(card => {
+      card.addEventListener('click', () => {
+        const wid = card.dataset.hlOpen;
+        const idx = Number(card.dataset.hlIdx);
+        bg.classList.remove('open');
+        window._pendingHlScroll = { workId: wid, idx };
+        go('reader', { workId: wid });
+      });
+    });
+  };
+  drawList();
+  bg.classList.add('open');
+}
 const SHARE_BASE_URL = 'https://euniiiii95.github.io/jun-library-9f3k/';
 function workShareUrl(id) { return SHARE_BASE_URL + '?work=' + encodeURIComponent(id); }
 function copyTextFallback(text) {
@@ -3366,16 +3598,16 @@ function ensureQuoteGuideModal_() {
   el.className = 'qg-backdrop';
   el.innerHTML = `
     <div class="qg-card" role="dialog" aria-modal="true" aria-label="문장 카드 안내">
-      <div class="qg-kicker">문장 카드 안내</div>
-      <h2 class="qg-title">마음에 남는 한 줄,<br>카드로 저장해 보세요</h2>
+      <div class="qg-kicker">밑줄 북마크 안내</div>
+      <h2 class="qg-title">마음에 남는 한 줄,<br>밑줄로 남겨 두세요</h2>
       <div class="qg-demo">
         잠시 걸음을 멈추고,<br>
-        <mark>마음에 드는 문장을 두 번 톡톡 누르면</mark><br>
-        예쁜 인용 카드 이미지가 만들어져요.
+        <mark>마음에 드는 문장을 톡 누르면</mark><br>
+        금빛 밑줄 북마크로 자동 저장돼요.
       </div>
       <div class="qg-steps">
-        <div><strong>1.</strong> 시는 한 줄, 수필은 한 문장을 <strong>두 번 눌러(더블클릭) 선택</strong>하세요 (최대 2문장)</div>
-        <div><strong>2.</strong> 아래 뜨는 <strong>문장 카드 저장</strong> 버튼을 누르면 사진첩에 저장돼요 (안 누르면 자동 해제)</div>
+        <div><strong>1.</strong> 시는 한 줄, 수필은 한 문장을 <strong>톡 눌러 저장</strong>하세요 (다시 누르면 해제)</div>
+        <div><strong>2.</strong> 저장한 문장은 <strong>내 밑줄</strong>에서 모아 보고 바로 그 글로 이동할 수 있어요</div>
       </div>
       <div class="qg-actions">
         <button type="button" class="qg-btn-sub" id="qgNever">다시 보지 않기</button>
@@ -3976,6 +4208,7 @@ function render() {
           <div class="sort-row" role="tablist" aria-label="정렬 방식">
             <button type="button" class="sort-pill ${sortMode==='latest'?'active':''}" data-sort="latest">최신순</button>
             <button type="button" class="sort-pill ${sortMode==='best'?'active':''}" data-sort="best">베스트순</button>
+            <button type="button" class="hl-pill-btn" id="openHighlightsListBtn">내 밑줄 <span class="hl-pill-count">${getHighlights().length}</span></button>
             <div class="layout-toggle" role="group" aria-label="보기 방식">
               <button type="button" class="layout-btn ${layout==='list'?'active':''}" data-layout="list" aria-label="리스트형으로 보기" aria-pressed="${layout==='list'}" title="리스트형">
                 <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 5h11M6 10h11M6 15h11"/><circle cx="3" cy="5" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="10" r="1.1" fill="currentColor" stroke="none"/><circle cx="3" cy="15" r="1.1" fill="currentColor" stroke="none"/></svg>
@@ -4038,6 +4271,8 @@ function render() {
     root.querySelectorAll('[data-genre]').forEach(btn => btn.addEventListener('click', () => go('list', { genre: btn.dataset.genre })));
     root.querySelectorAll('[data-sort]').forEach(btn => btn.addEventListener('click', () => { state.listSort = btn.dataset.sort; render(); }));
     root.querySelectorAll('[data-layout]').forEach(btn => btn.addEventListener('click', () => { state.listLayout = setListLayout(btn.dataset.layout); render(); }));
+    const hlListBtn = root.querySelector('#openHighlightsListBtn');
+    if (hlListBtn) hlListBtn.addEventListener('click', openHighlightsModal);
     root.querySelectorAll('[data-open-work]').forEach(btn => btn.addEventListener('click', () => go('reader', { workId: btn.dataset.openWork })));
     return;
   }
@@ -4080,6 +4315,7 @@ function render() {
         ${work.sourceUrl ? `<div class="static-link-wrap" id="articleLinkSlot" style="margin:0 0 18px;"></div>` : ''}
         <div class="article-action-row">
           ${work.genre !== 'article' ? `<button type="button" class="quote-open-btn" id="openQuoteCardBtn">문장 카드 저장</button>` : ''}
+          ${work.genre !== 'article' ? `<button type="button" class="hl-pill-btn" id="openHighlightsBtn" style="min-height:34px;">내 밑줄 <span class="hl-pill-count">${getHighlights().length}</span></button>` : ''}
           <button type="button" class="share-btn" id="shareWorkBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>공유</button>
         </div>
 
@@ -4087,7 +4323,7 @@ function render() {
           if (work.genre === 'article') {
             return `<div class="article-body">${work.body.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
           }
-          const hint = `<div class="tap-quote-hint-row"><div class="tap-quote-hint">마음에 드는 문장(시는 한 줄)을 두 번 눌러 카드로 저장할 수 있어요 · 최대 2문장</div><button type="button" class="tap-quote-help" id="openQuoteGuideBtn">? 사용법</button></div>`;
+          const hint = `<div class="tap-quote-hint-row"><div class="tap-quote-hint">마음에 드는 문장(시는 한 줄)을 톡 누르면 금빛 밑줄 북마크로 저장돼요 · 다시 누르면 해제</div><button type="button" class="tap-quote-help" id="openQuoteGuideBtn">? 사용법</button></div>`;
           const splitSentences = (text) => {
             const raw = String(text || '').trim();
             if (!raw) return [];
@@ -4198,93 +4434,32 @@ function render() {
   }
   const qBtn = root.querySelector('#openQuoteCardBtn');
   if (qBtn) qBtn.addEventListener('click', () => openQuoteCardModal(work));
-  let hlBar = null;
-  let hlIdleTimer = null;
-  let lastTapIdx = null;
-  let lastTapAt = 0;
-  const HL_IDLE_MS = 6000;
-  const DOUBLE_TAP_MS = 380;
-  const selectedMap = new Map();
-  const clearHl = () => {
-    if (hlIdleTimer) { clearTimeout(hlIdleTimer); hlIdleTimer = null; }
-    selectedMap.clear();
-    root.querySelectorAll('.hl-sent.selected').forEach(el => el.classList.remove('selected'));
-    if (hlBar) { hlBar.remove(); hlBar = null; }
-  };
-  const resetHlIdle = () => {
-    if (hlIdleTimer) { clearTimeout(hlIdleTimer); hlIdleTimer = null; }
-    if (selectedMap.size > 0) {
-      hlIdleTimer = setTimeout(() => {
-        clearHl();
-      }, HL_IDLE_MS);
-    }
-  };
-  const onDocClickClearHl = (e) => {
-    if (selectedMap.size === 0) return;
-    if (hlBar && hlBar.contains(e.target)) return;
-    if (e.target && e.target.closest && e.target.closest('.hl-sent')) return;
-    clearHl();
-  };
-  document.addEventListener('click', onDocClickClearHl);
-  window._cleanupHl = () => {
-    document.removeEventListener('click', onDocClickClearHl);
-    clearHl();
-  };
-  const syncHlBar = () => {
-    if (selectedMap.size === 0) {
-      if (hlIdleTimer) { clearTimeout(hlIdleTimer); hlIdleTimer = null; }
-      if (hlBar) { hlBar.remove(); hlBar = null; }
-      return;
-    }
-    const label = selectedMap.size > 1 ? `선택 문장 ${selectedMap.size}개 카드 저장` : '이 문장으로 카드 저장';
-    if (!hlBar) {
-      hlBar = document.createElement('div');
-      hlBar.className = 'hl-bar';
-      hlBar.innerHTML = `<button type="button" id="hlMakeCard">${label}</button><button type="button" class="hl-cancel" id="hlCancel">닫기 ×</button>`;
-      document.body.appendChild(hlBar);
-      hlBar.querySelector('#hlMakeCard').addEventListener('click', () => {
-        const chosen = Array.from(selectedMap.entries())
-          .sort((a, b) => a[0] - b[0])
-          .map(x => x[1])
-          .join(work.genre === 'poem' ? '\n' : ' ');
-        clearHl();
-        openQuoteCardModal(work, chosen);
-      });
-      hlBar.querySelector('#hlCancel').addEventListener('click', () => {
-        clearHl();
-      });
-    } else {
-      hlBar.querySelector('#hlMakeCard').textContent = label;
-    }
-    resetHlIdle();
-  };
+  const hlBtn = root.querySelector('#openHighlightsBtn');
+  if (hlBtn) hlBtn.addEventListener('click', openHighlightsModal);
+  const savedIdxSet = new Set(
+    getHighlights().filter(h => h.workId === work.id).map(h => Number(h.idx))
+  );
   root.querySelectorAll('.hl-sent').forEach(el => {
+    const idx = Number(el.dataset.sentIdx);
+    if (savedIdxSet.has(idx)) el.classList.add('selected');
     el.addEventListener('click', () => {
-      const idx = Number(el.dataset.sentIdx);
-      const now = Date.now();
-      const isDouble = (lastTapIdx === idx && (now - lastTapAt) <= DOUBLE_TAP_MS);
-      if (!isDouble) {
-        lastTapIdx = idx;
-        lastTapAt = now;
-        return;
-      }
-      lastTapIdx = null;
-      lastTapAt = 0;
-      if (selectedMap.has(idx)) {
-        selectedMap.delete(idx);
-        el.classList.remove('selected');
-      } else {
-        if (selectedMap.size >= 2) {
-          showToast('문장 카드는 최대 2문장까지 선택할 수 있어요');
-          resetHlIdle();
-          return;
-        }
-        selectedMap.set(idx, el.dataset.sentTxt || el.textContent.trim());
-        el.classList.add('selected');
-      }
-      syncHlBar();
+      const txt = el.dataset.sentTxt || el.textContent.trim();
+      const added = toggleHighlight(work, idx, txt);
+      el.classList.toggle('selected', added);
+      document.querySelectorAll('.hl-pill-count').forEach(c => {
+        c.textContent = String(getHighlights().length);
+      });
+      showToast(added ? '밑줄로 저장했어요' : '밑줄을 지웠어요');
     });
   });
+  if (window._pendingHlScroll && window._pendingHlScroll.workId === work.id) {
+    const targetIdx = window._pendingHlScroll.idx;
+    window._pendingHlScroll = null;
+    setTimeout(() => {
+      const targetEl = root.querySelector(`.hl-sent[data-sent-idx="${targetIdx}"]`);
+      if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 120);
+  }
   root.querySelectorAll('[data-jump-ch]').forEach(btn => {
     btn.addEventListener('click', () => {
       const target = root.querySelector('#' + btn.dataset.jumpCh);
