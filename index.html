@@ -1795,10 +1795,61 @@ main.page-shell.theme-dark .hl-sent.selected {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 10px;
   padding: 14px 16px 12px;
   border-bottom: 1px solid rgba(35, 48, 64, 0.12);
 }
-.hl-modal-title { font-size: 15px; font-weight: 800; color: #233040; }
+.hl-modal-title { flex: 0 1 auto; font-size: 15px; font-weight: 800; color: #233040; white-space: nowrap; }
+.hl-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 0 0 auto;
+}
+.hl-clear-all {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 10px;
+  border: 1px solid rgba(158, 58, 50, 0.45);
+  border-radius: 8px;
+  background: transparent;
+  color: #9E3A32;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+.hl-clear-all:active { background: rgba(158, 58, 50, 0.1); }
+.hl-clear-all.is-confirming {
+  padding: 0 9px;
+  background: #9E3A32;
+  border-color: #9E3A32;
+  color: #F6F4EF;
+}
+.hl-clear-all.is-confirming:active { background: #87302A; }
+.hl-clear-cancel {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  min-height: 30px;
+  padding: 0 4px;
+  border: none;
+  background: transparent;
+  color: #4D627A;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.hl-clear-cancel:active { color: #233040; }
 .hl-modal-close {
   border: none;
   background: transparent;
@@ -3389,6 +3440,27 @@ function removeHighlight(workId, idx) {
   setHighlights(next);
   return next;
 }
+let _hlClearTimer = null;
+function resetClearAllConfirm(bg) {
+  if (_hlClearTimer) { clearTimeout(_hlClearTimer); _hlClearTimer = null; }
+  const modal = bg || document.getElementById('highlightsModalBg');
+  if (!modal) return;
+  const clearBtn = modal.querySelector('#hlClearAll');
+  const cancelBtn = modal.querySelector('#hlClearCancel');
+  const closeBtn = modal.querySelector('#hlModalClose');
+  if (clearBtn) {
+    clearBtn.classList.remove('is-confirming');
+    clearBtn.textContent = '모두 삭제';
+  }
+  if (cancelBtn) cancelBtn.style.display = 'none';
+  if (closeBtn) closeBtn.style.display = '';
+}
+function clearAllHighlights() {
+  setHighlights([]);
+  document.querySelectorAll('.hl-sent.selected').forEach(el => el.classList.remove('selected'));
+  document.querySelectorAll('.hl-pill-count').forEach(c => { c.textContent = '0'; });
+  showToast('저장한 밑줄을 모두 삭제했어요');
+}
 function openHighlightsModal() {
   let bg = document.getElementById('highlightsModalBg');
   if (!bg) {
@@ -3399,20 +3471,63 @@ function openHighlightsModal() {
       <div class="hl-modal-sheet" role="dialog" aria-modal="true" aria-label="내 밑줄 모음">
         <div class="hl-modal-head">
           <div class="hl-modal-title" id="hlModalTitle">내 밑줄 모음</div>
-          <button type="button" class="hl-modal-close" id="hlModalClose">닫기 ×</button>
+          <div class="hl-modal-actions">
+            <button type="button" class="hl-clear-all" id="hlClearAll" style="display:none;">모두 삭제</button>
+            <button type="button" class="hl-clear-cancel" id="hlClearCancel">취소</button>
+            <button type="button" class="hl-modal-close" id="hlModalClose">닫기 ×</button>
+          </div>
         </div>
         <div class="hl-modal-body" id="hlModalBody"></div>
       </div>
     `;
     document.body.appendChild(bg);
+    const clearBtn = bg.querySelector('#hlClearAll');
+    const cancelBtn = bg.querySelector('#hlClearCancel');
+    const closeBtn = bg.querySelector('#hlModalClose');
     bg.addEventListener('click', (e) => {
-      if (e.target === bg) bg.classList.remove('open');
+      if (e.target === bg) {
+        resetClearAllConfirm(bg);
+        bg.classList.remove('open');
+      }
     });
-    bg.querySelector('#hlModalClose').addEventListener('click', () => bg.classList.remove('open'));
+    closeBtn.addEventListener('click', () => {
+      resetClearAllConfirm(bg);
+      bg.classList.remove('open');
+    });
+    cancelBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      resetClearAllConfirm(bg);
+    });
+    clearBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      if (getHighlights().length === 0) return;
+      if (!clearBtn.classList.contains('is-confirming')) {
+        clearBtn.classList.add('is-confirming');
+        clearBtn.textContent = '정말 삭제할까요?';
+        cancelBtn.style.display = 'inline-flex';
+        closeBtn.style.display = 'none';
+        if (_hlClearTimer) clearTimeout(_hlClearTimer);
+        _hlClearTimer = setTimeout(() => resetClearAllConfirm(bg), 4000);
+        return;
+      }
+      resetClearAllConfirm(bg);
+      clearAllHighlights();
+      if (bg._hlDrawList) bg._hlDrawList();
+    });
+    document.addEventListener('click', (e) => {
+      if (!bg.classList.contains('open')) return;
+      if (!clearBtn.classList.contains('is-confirming')) return;
+      if (e.target === clearBtn || clearBtn.contains(e.target)) return;
+      resetClearAllConfirm(bg);
+    });
   }
   const drawList = () => {
+    bg._hlDrawList = drawList;
+    resetClearAllConfirm(bg);
     const items = getHighlights();
     bg.querySelector('#hlModalTitle').textContent = `내 밑줄 모음 (${items.length})`;
+    const clearBtn = bg.querySelector('#hlClearAll');
+    if (clearBtn) clearBtn.style.display = items.length > 0 ? 'inline-flex' : 'none';
     const body = bg.querySelector('#hlModalBody');
     if (items.length === 0) {
       body.innerHTML = `<div class="hl-empty">아직 저장된 밑줄이 없어요.<br>시나 수필을 읽다가 마음에 남는 문장을<br><strong>두 번 톡 누르면</strong> 여기에 차곡차곡 모여요.</div>`;
