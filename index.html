@@ -1524,6 +1524,7 @@ body {
   line-height: 1.45;
   word-break: keep-all;
 }
+.tap-quote-hint-more { white-space: nowrap; }
 .tap-quote-help {
   flex-shrink: 0;
   border: 1px solid rgba(77, 98, 122, 0.32);
@@ -4471,7 +4472,7 @@ function render() {
           if (work.genre === 'article') {
             return `<div class="article-body">${work.body.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
           }
-          const hint = `<div class="tap-quote-hint-row"><div class="tap-quote-hint">마음에 드는 문장을 두 번 톡 누르면 저장돼요 · [내 밑줄]에서 모아 보기</div><button type="button" class="tap-quote-help" id="openQuoteGuideBtn">? 사용법</button></div>`;
+          const hint = `<div class="tap-quote-hint-row"><div class="tap-quote-hint">마음에 드는 문장을 두 번 톡 누르면 저장돼요 · <span class="tap-quote-hint-more">[내 밑줄]에서 모아 보기</span></div><button type="button" class="tap-quote-help" id="openQuoteGuideBtn">? 사용법</button></div>`;
           const splitSentences = (text) => {
             const raw = String(text || '').trim();
             if (!raw) return [];
