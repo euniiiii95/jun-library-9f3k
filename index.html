@@ -1367,6 +1367,100 @@ body {
   color: #F6F4EF;
   border-color: #141414;
 }
+.quote-hl-section {
+  margin-bottom: 12px;
+}
+.quote-hl-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.quote-hl-title {
+  font-size: 12.5px;
+  font-weight: 800;
+  color: #233040;
+}
+.quote-hl-sub {
+  font-size: 11px;
+  color: #6B655B;
+  text-align: right;
+}
+.quote-hl-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 146px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px;
+}
+.quote-hl-item {
+  width: 100%;
+  min-height: 44px;
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid rgba(35, 48, 64, 0.18);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: #1F1F1D;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.quote-hl-item:active { background: #F1ECDF; }
+.quote-hl-item.active {
+  background: rgba(226, 197, 138, 0.30);
+  border-color: #233040;
+  box-shadow: inset 0 -2px 0 #C6A15B;
+}
+.quote-hl-num {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 999px;
+  background: #233040;
+  color: #F6F4EF;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+.quote-hl-txt {
+  flex: 1;
+  min-width: 0;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.quote-hl-src {
+  display: block;
+  margin-top: 3px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 10.5px;
+  color: #6B655B;
+}
+.quote-hl-empty {
+  padding: 8px 10px;
+  border: 1px dashed rgba(35, 48, 64, 0.22);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.6);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: #6B655B;
+}
 .quote-textarea {
   width: 100%;
   min-height: 82px;
@@ -1611,6 +1705,7 @@ body {
 .hl-sent {
   cursor: pointer;
   touch-action: manipulation;
+  -webkit-touch-callout: none;
   -webkit-tap-highlight-color: transparent;
   user-select: none;
   -webkit-user-select: none;
@@ -3014,8 +3109,15 @@ function pad2(n) { return String(n).padStart(2, '0'); }
 function openQuoteCardModal(work, overrideText) {
   const existing = document.getElementById('quoteModalBg');
   if (existing) existing.remove();
-  let theme = 'paper';
-  const defaultText = (overrideText || work.excerpt || (work.body && work.body[0]) || work.title || '').replace(/\\n/g, '\n').trim();
+  let theme = 'navy';
+  let cardWork = work;
+  const workHls = getHighlights().filter(h => h.workId === work.id).sort((a, b) => Number(a.idx) - Number(b.idx));
+  const hlFromAll = workHls.length === 0;
+  const allHls = hlFromAll ? getHighlights().slice().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)) : workHls;
+  const hlKey = (h) => h.workId + ':' + h.idx;
+  const fallbackText = (overrideText || work.excerpt || (work.body && work.body[0]) || work.title || '').replace(/\\n/g, '\n').trim();
+  const defaultText = (!overrideText && allHls.length) ? (allHls[0].text || fallbackText) : fallbackText;
+  const activeKey = (!overrideText && allHls.length) ? hlKey(allHls[0]) : '';
   const bg = document.createElement('div');
   bg.id = 'quoteModalBg';
   bg.className = 'quote-modal-bg';
@@ -3027,8 +3129,22 @@ function openQuoteCardModal(work, overrideText) {
       </div>
       <div class="quote-canvas-wrap"><canvas id="qCanvas" width="1080" height="1350"></canvas></div>
       <div class="quote-theme-row">
-        <button type="button" class="quote-theme-btn active" data-qtheme="paper">오프화이트 종이</button>
-        <button type="button" class="quote-theme-btn" data-qtheme="navy">미드나잇 네이비</button>
+        <button type="button" class="quote-theme-btn" data-qtheme="paper">오프화이트 종이</button>
+        <button type="button" class="quote-theme-btn active" data-qtheme="navy">미드나잇 네이비</button>
+      </div>
+      <div class="quote-hl-section">
+        <div class="quote-hl-head">
+          <span class="quote-hl-title">밑줄 친 문장 (${allHls.length})</span>
+          <span class="quote-hl-sub">${allHls.length ? (hlFromAll ? '다른 글의 밑줄에서 골라 보세요' : '원하는 문장을 눌러 보세요') : ''}</span>
+        </div>
+        ${allHls.length ? `<div class="quote-hl-list" role="listbox" aria-label="밑줄 친 문장 선택">
+          ${allHls.map((h, i) => `
+            <button type="button" class="quote-hl-item${hlKey(h) === activeKey ? ' active' : ''}" data-qhl-i="${i}" role="option" aria-selected="${hlKey(h) === activeKey ? 'true' : 'false'}">
+              <span class="quote-hl-num">${i + 1}</span>
+              <span class="quote-hl-txt">${escapeHtml(h.text || '')}${hlFromAll ? `<span class="quote-hl-src">${escapeHtml(h.title || '')}</span>` : ''}</span>
+            </button>
+          `).join('')}
+        </div>` : `<div class="quote-hl-empty">아직 밑줄 친 문장이 없어요. 본문에서 문장을 두 번 톡 누르면 금빛 밑줄로 저장되고, 여기에서 골라 카드로 만들 수 있어요.</div>`}
       </div>
       <textarea class="quote-textarea" id="qText">${escapeHtml(defaultText)}</textarea>
       <a class="quote-save-link" id="qSaveLink" download="jun-quote.png">이미지 카드로 저장</a>
@@ -3069,7 +3185,7 @@ function openQuoteCardModal(work, overrideText) {
     ctx.fillRect(120, H - 270, 140, 4);
     ctx.fillStyle = isNavy ? '#D7CFC0' : '#4E4A42';
     ctx.font = '34px Hahmlet, Georgia, serif';
-    ctx.fillText('〈' + (work.title || '') + '〉 · ' + (work.author || '장동준'), 120, H - 205);
+    ctx.fillText('〈' + (cardWork.title || '') + '〉 · ' + (cardWork.author || '장동준'), 120, H - 205);
     ctx.fillStyle = isNavy ? '#E2C58A' : '#8A6F3C';
     ctx.font = 'bold 24px Pretendard, sans-serif';
     ctx.fillText("JUN'S LIBRARY · 준의 서재", 120, H - 150);
@@ -3081,6 +3197,25 @@ function openQuoteCardModal(work, overrideText) {
     btn.addEventListener('click', () => {
       theme = btn.dataset.qtheme;
       bg.querySelectorAll('[data-qtheme]').forEach(b => b.classList.toggle('active', b === btn));
+      drawCard();
+    });
+  });
+  const hlItems = bg.querySelectorAll('[data-qhl-i]');
+  hlItems.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const h = allHls[Number(btn.dataset.qhlI)];
+      if (!h) return;
+      ta.value = h.text || '';
+      if (h.workId !== work.id) {
+        cardWork = getAllWorks().find(w => w.id === h.workId) || { title: h.title || work.title, author: work.author };
+      } else {
+        cardWork = work;
+      }
+      hlItems.forEach(b => {
+        const on = b === btn;
+        b.classList.toggle('active', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
       drawCard();
     });
   });
@@ -3204,6 +3339,10 @@ function setListLayout(v) {
 }
 /* ---------- 1226: highlight bookmarks (localStorage) ---------- */
 const HL_KEY = 'jun_highlights';
+const HL_DOUBLE_MS = 400;
+let _hlLastTap = null;
+let _hlDblGuardUntil = 0;
+window.addEventListener('scroll', () => { _hlLastTap = null; }, { passive: true });
 function getHighlights() {
   try {
     const arr = JSON.parse(localStorage.getItem(HL_KEY) || '[]');
@@ -3266,7 +3405,7 @@ function openHighlightsModal() {
     bg.querySelector('#hlModalTitle').textContent = `내 밑줄 모음 (${items.length})`;
     const body = bg.querySelector('#hlModalBody');
     if (items.length === 0) {
-      body.innerHTML = `<div class="hl-empty">아직 저장된 밑줄이 없어요.<br>시나 수필을 읽다가 마음에 남는 문장을<br><strong>톡 누르면</strong> 여기에 차곡차곡 모여요.</div>`;
+      body.innerHTML = `<div class="hl-empty">아직 저장된 밑줄이 없어요.<br>시나 수필을 읽다가 마음에 남는 문장을<br><strong>두 번 톡 누르면</strong> 여기에 차곡차곡 모여요.</div>`;
       return;
     }
     const genreLabel = (g) => g === 'novel' ? '수필' : (g === 'article' ? '기사' : '시');
@@ -3602,11 +3741,11 @@ function ensureQuoteGuideModal_() {
       <h2 class="qg-title">마음에 남는 한 줄,<br>밑줄로 남겨 두세요</h2>
       <div class="qg-demo">
         잠시 걸음을 멈추고,<br>
-        <mark>마음에 드는 문장을 톡 누르면</mark><br>
+        <mark>마음에 드는 문장을 두 번 톡 누르면</mark><br>
         금빛 밑줄 북마크로 자동 저장돼요.
       </div>
       <div class="qg-steps">
-        <div><strong>1.</strong> 시는 한 줄, 수필은 한 문장을 <strong>톡 눌러 저장</strong>하세요 (다시 누르면 해제)</div>
+        <div><strong>1.</strong> 시는 한 줄, 수필은 한 문장을 <strong>두 번 톡 눌러 저장</strong>하세요 (다시 두 번 누르면 해제)</div>
         <div><strong>2.</strong> 저장한 문장은 <strong>내 밑줄</strong>에서 모아 보고 바로 그 글로 이동할 수 있어요</div>
       </div>
       <div class="qg-actions">
@@ -4323,7 +4462,7 @@ function render() {
           if (work.genre === 'article') {
             return `<div class="article-body">${work.body.map(p => `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`).join('')}</div>`;
           }
-          const hint = `<div class="tap-quote-hint-row"><div class="tap-quote-hint">마음에 드는 문장(시는 한 줄)을 톡 누르면 금빛 밑줄 북마크로 저장돼요 · 다시 누르면 해제</div><button type="button" class="tap-quote-help" id="openQuoteGuideBtn">? 사용법</button></div>`;
+          const hint = `<div class="tap-quote-hint-row"><div class="tap-quote-hint">마음에 드는 문장(시는 한 줄)을 두 번 톡 누르면 금빛 밑줄로 저장돼요 · 다시 두 번 누르면 해제</div><button type="button" class="tap-quote-help" id="openQuoteGuideBtn">? 사용법</button></div>`;
           const splitSentences = (text) => {
             const raw = String(text || '').trim();
             if (!raw) return [];
@@ -4439,17 +4578,53 @@ function render() {
   const savedIdxSet = new Set(
     getHighlights().filter(h => h.workId === work.id).map(h => Number(h.idx))
   );
+  const toggleSentHighlight = (el) => {
+    const idx = Number(el.dataset.sentIdx);
+    const txt = el.dataset.sentTxt || el.textContent.trim();
+    const added = toggleHighlight(work, idx, txt);
+    el.classList.toggle('selected', added);
+    document.querySelectorAll('.hl-pill-count').forEach(c => {
+      c.textContent = String(getHighlights().length);
+    });
+    showToast(added ? '금빛 밑줄로 저장했어요' : '밑줄을 해제했어요');
+  };
+  _hlLastTap = null;
   root.querySelectorAll('.hl-sent').forEach(el => {
     const idx = Number(el.dataset.sentIdx);
     if (savedIdxSet.has(idx)) el.classList.add('selected');
-    el.addEventListener('click', () => {
-      const txt = el.dataset.sentTxt || el.textContent.trim();
-      const added = toggleHighlight(work, idx, txt);
-      el.classList.toggle('selected', added);
-      document.querySelectorAll('.hl-pill-count').forEach(c => {
-        c.textContent = String(getHighlights().length);
-      });
-      showToast(added ? '밑줄로 저장했어요' : '밑줄을 지웠어요');
+    let downX = 0, downY = 0, moved = false;
+    el.addEventListener('touchstart', (e) => {
+      const t = e.touches && e.touches[0];
+      if (t) { downX = t.clientX; downY = t.clientY; moved = false; }
+    }, { passive: true });
+    el.addEventListener('touchend', (e) => {
+      const t = e.changedTouches && e.changedTouches[0];
+      if (t && (Math.abs(t.clientX - downX) > 12 || Math.abs(t.clientY - downY) > 12)) moved = true;
+    }, { passive: true });
+    el.addEventListener('click', (e) => {
+      if (moved) { moved = false; _hlLastTap = null; return; }
+      const now = Date.now();
+      const x = Number(e.clientX) || 0;
+      const y = Number(e.clientY) || 0;
+      const prev = _hlLastTap;
+      if (prev && prev.el === el && now - prev.t <= HL_DOUBLE_MS && Math.abs(x - prev.x) <= 24 && Math.abs(y - prev.y) <= 24) {
+        _hlLastTap = null;
+        _hlDblGuardUntil = now + 480;
+        toggleSentHighlight(el);
+        return;
+      }
+      _hlLastTap = { el, t: now, x, y };
+      if (now - (el._hlHintAt || 0) > 1600) {
+        el._hlHintAt = now;
+        showToast('두 번 톡 누르면 금빛 밑줄로 저장돼요');
+      }
+    });
+    el.addEventListener('dblclick', (e) => {
+      if (Date.now() < _hlDblGuardUntil) return;
+      e.preventDefault();
+      _hlLastTap = null;
+      _hlDblGuardUntil = Date.now() + 480;
+      toggleSentHighlight(el);
     });
   });
   if (window._pendingHlScroll && window._pendingHlScroll.workId === work.id) {
