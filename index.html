@@ -1380,9 +1380,10 @@ body {
 }
 .quote-hl-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 8px;
+  gap: 2px 8px;
   margin-bottom: 6px;
 }
 .quote-hl-title {
@@ -1390,16 +1391,21 @@ body {
   font-weight: 800;
   color: #233040;
 }
+.quote-hl-count {
+  color: #8A6F3C;
+  font-variant-numeric: tabular-nums;
+}
 .quote-hl-sub {
+  flex-basis: 100%;
   font-size: 11px;
   color: #6B655B;
-  text-align: right;
+  text-align: left;
 }
 .quote-hl-list {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  max-height: 146px;
+  max-height: 172px;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   padding: 2px;
@@ -1437,17 +1443,41 @@ body {
   height: 18px;
   margin-top: 2px;
   border-radius: 999px;
-  background: #233040;
-  color: #F6F4EF;
+  background: rgba(35, 48, 64, 0.10);
+  color: #4D627A;
   font-family: 'Pretendard', sans-serif;
   font-size: 10.5px;
   font-weight: 700;
+}
+.quote-hl-item.active .quote-hl-num {
+  background: #233040;
+  color: #F6F4EF;
+  box-shadow: 0 0 0 1.5px #C9A96E;
+}
+.quote-hl-check {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 999px;
+  background: #C6A15B;
+  color: #0E1729;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+}
+.quote-hl-item.active .quote-hl-check {
+  display: inline-flex;
 }
 .quote-hl-txt {
   flex: 1;
   min-width: 0;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
   word-break: keep-all;
@@ -3176,9 +3206,15 @@ function openQuoteCardModal(work, overrideText) {
   const hlFromAll = workHls.length === 0;
   const allHls = hlFromAll ? getHighlights().slice().sort((a, b) => (b.savedAt || 0) - (a.savedAt || 0)) : workHls;
   const hlKey = (h) => h.workId + ':' + h.idx;
+  const MAX_Q = 3;
   const fallbackText = (overrideText || work.excerpt || (work.body && work.body[0]) || work.title || '').replace(/\\n/g, '\n').trim();
-  const defaultText = (!overrideText && allHls.length) ? (allHls[0].text || fallbackText) : fallbackText;
-  const activeKey = (!overrideText && allHls.length) ? hlKey(allHls[0]) : '';
+  const selectedKeys = (!overrideText && allHls.length) ? [hlKey(allHls[0])] : [];
+  const buildText = () => allHls
+    .filter(h => selectedKeys.indexOf(hlKey(h)) !== -1)
+    .map(h => String(h.text || '').trim())
+    .filter(Boolean)
+    .join('\n\n');
+  const initialText = selectedKeys.length ? (buildText() || fallbackText) : fallbackText;
   const bg = document.createElement('div');
   bg.id = 'quoteModalBg';
   bg.className = 'quote-modal-bg';
@@ -3195,19 +3231,23 @@ function openQuoteCardModal(work, overrideText) {
       </div>
       <div class="quote-hl-section">
         <div class="quote-hl-head">
-          <span class="quote-hl-title">밑줄 친 문장 (${allHls.length})</span>
-          <span class="quote-hl-sub">${allHls.length ? (hlFromAll ? '다른 글의 밑줄에서 골라 보세요' : '원하는 문장을 눌러 보세요') : ''}</span>
+          <span class="quote-hl-title">밑줄 친 문장 (${allHls.length}) · 최대 3개 선택 <span class="quote-hl-count" id="qHlSelCount">(${selectedKeys.length}/3)</span></span>
+          <span class="quote-hl-sub">${allHls.length ? (hlFromAll ? '다른 글의 밑줄에서 골라 보세요 · 다시 누르면 해제' : '마음에 드는 문장을 눌러 골라 보세요 · 다시 누르면 해제') : ''}</span>
         </div>
-        ${allHls.length ? `<div class="quote-hl-list" role="listbox" aria-label="밑줄 친 문장 선택">
-          ${allHls.map((h, i) => `
-            <button type="button" class="quote-hl-item${hlKey(h) === activeKey ? ' active' : ''}" data-qhl-i="${i}" role="option" aria-selected="${hlKey(h) === activeKey ? 'true' : 'false'}">
+        ${allHls.length ? `<div class="quote-hl-list" role="listbox" aria-multiselectable="true" aria-label="밑줄 친 문장 선택">
+          ${allHls.map((h, i) => {
+            const on = selectedKeys.indexOf(hlKey(h)) !== -1;
+            return `
+            <button type="button" class="quote-hl-item${on ? ' active' : ''}" data-qhl-i="${i}" role="option" aria-selected="${on ? 'true' : 'false'}">
               <span class="quote-hl-num">${i + 1}</span>
               <span class="quote-hl-txt">${escapeHtml(h.text || '')}${hlFromAll ? `<span class="quote-hl-src">${escapeHtml(h.title || '')}</span>` : ''}</span>
+              <span class="quote-hl-check" aria-hidden="true">✓</span>
             </button>
-          `).join('')}
+          `;
+          }).join('')}
         </div>` : `<div class="quote-hl-empty">아직 밑줄 친 문장이 없어요. 본문에서 문장을 두 번 톡 누르면 저장되고, 여기에서 골라 카드로 만들 수 있어요.</div>`}
       </div>
-      <textarea class="quote-textarea" id="qText">${escapeHtml(defaultText)}</textarea>
+      <textarea class="quote-textarea" id="qText">${escapeHtml(initialText)}</textarea>
       <a class="quote-save-link" id="qSaveLink" download="jun-quote.png">이미지 카드로 저장</a>
     </div>
   `;
@@ -3215,6 +3255,11 @@ function openQuoteCardModal(work, overrideText) {
   const canvas = bg.querySelector('#qCanvas');
   const ta = bg.querySelector('#qText');
   const saveLink = bg.querySelector('#qSaveLink');
+  const selCountEl = bg.querySelector('#qHlSelCount');
+  const autoGrow = () => {
+    ta.style.height = 'auto';
+    ta.style.height = Math.max(82, Math.min(ta.scrollHeight + 2, 320)) + 'px';
+  };
   function drawCard() {
     const ctx = canvas.getContext('2d');
     const W = 1080, H = 1350;
@@ -3224,30 +3269,88 @@ function openQuoteCardModal(work, overrideText) {
     ctx.strokeStyle = isNavy ? '#C9A96E' : '#8A6F3C';
     ctx.lineWidth = 4;
     ctx.strokeRect(56, 56, W - 112, H - 112);
-    ctx.fillStyle = isNavy ? '#E2C58A' : '#8A6F3C';
-    ctx.font = 'bold 120px Hahmlet, Georgia, serif';
-    ctx.fillText('“', 112, 230);
-    ctx.fillStyle = isNavy ? '#F6F4EF' : '#141414';
-    ctx.font = '56px Hahmlet, Georgia, serif';
-    const rawLines = (ta.value || '').split('\n');
-    const lines = [];
-    rawLines.forEach(rl => {
-      let cur = '';
-      for (const ch of rl) {
-        if (ctx.measureText(cur + ch).width > W - 240) { lines.push(cur); cur = ch; }
-        else cur += ch;
-      }
-      lines.push(cur);
+    const gold = isNavy ? '#E2C58A' : '#8A6F3C';
+    const ink = isNavy ? '#F6F4EF' : '#141414';
+
+    // 문단 나눔: 빈 줄(\n\n)은 문단 사이 간격, 한 줄 개행(\n)은 문단 안 줄바꿈으로 유지
+    const raw = String(ta.value || '').replace(/\r\n?/g, '\n').replace(/\\n/g, '\n');
+    const paragraphs = raw.split(/\n[ \t]*\n+/)
+      .map(p => p.split('\n').map(l => l.replace(/\s+$/g, '')).filter(l => l.trim().length > 0))
+      .filter(lines => lines.length > 0);
+    if (paragraphs.length === 0) paragraphs.push(['']);
+
+    const BOX_X = 120;
+    const BOX_W = W - 240;
+    const BOX_TOP = 300;
+    const BOX_BOTTOM = 1042;
+    const BOX_H = BOX_BOTTOM - BOX_TOP;
+    const SIZES = [56, 52, 49, 46, 43, 40, 37, 34, 32, 30, 28, 26];
+
+    const wrapPara = (lines, size) => {
+      ctx.font = `${size}px Hahmlet, Georgia, serif`;
+      const out = [];
+      lines.forEach(rl => {
+        let cur = '';
+        for (const ch of rl) {
+          if (cur && ctx.measureText(cur + ch).width > BOX_W) { out.push(cur); cur = ch; }
+          else cur += ch;
+        }
+        out.push(cur);
+      });
+      return out;
+    };
+
+    // 글자 수·문단 수에 맞춰 박스 안에 들어오는 가장 큰 글자 크기를 고른다 (최소 26px)
+    let lay = null;
+    for (let si = 0; si < SIZES.length; si++) {
+      const fs = SIZES[si];
+      const lh = Math.round(fs * 1.58);
+      const pg = Math.round(fs * 0.9);
+      const wrapped = paragraphs.map(p => wrapPara(p, fs));
+      let blockH = 0;
+      wrapped.forEach((lines, pi) => {
+        blockH += lines.length * lh;
+        if (pi < wrapped.length - 1) blockH += pg;
+      });
+      lay = { fs, lh, pg, wrapped, blockH };
+      if (blockH <= BOX_H) break;
+    }
+    const rows = [];
+    lay.wrapped.forEach((lines, pi) => {
+      lines.forEach((ln, li) => {
+        rows.push({ text: ln, gap: (li === lines.length - 1 && pi < lay.wrapped.length - 1) ? lay.pg : 0 });
+      });
     });
-    const shown = lines.slice(0, 9);
-    const startY = Math.max(330, 560 - (shown.length * 44));
-    shown.forEach((ln, i) => ctx.fillText(ln, 120, startY + i * 92));
+    const rowsHeight = () => rows.reduce((s, r) => s + lay.lh + r.gap, 0);
+    let cut = false;
+    while (rowsHeight() > BOX_H && rows.length > 1) { rows.pop(); cut = true; }
+    if (cut && rows.length) {
+      ctx.font = `${lay.fs}px Hahmlet, Georgia, serif`;
+      let t = rows[rows.length - 1].text;
+      while (t.length > 1 && ctx.measureText(t + '…').width > BOX_W) t = t.slice(0, -1);
+      rows[rows.length - 1].text = t + '…';
+      rows[rows.length - 1].gap = 0;
+    }
+    let y = BOX_TOP + Math.max(0, (BOX_H - rowsHeight()) / 2);
+    ctx.fillStyle = ink;
+    ctx.textBaseline = 'middle';
+    ctx.font = `${lay.fs}px Hahmlet, Georgia, serif`;
+    rows.forEach(r => {
+      ctx.fillText(r.text, BOX_X, y + lay.lh / 2);
+      y += lay.lh + r.gap;
+    });
+    ctx.textBaseline = 'alphabetic';
+
+    ctx.fillStyle = gold;
+    const qmSize = lay.fs >= 50 ? 120 : 92;
+    ctx.font = `bold ${qmSize}px Hahmlet, Georgia, serif`;
+    ctx.fillText('“', 112, qmSize === 120 ? 230 : 220);
     ctx.fillStyle = isNavy ? '#C9A96E' : '#8A6F3C';
     ctx.fillRect(120, H - 270, 140, 4);
     ctx.fillStyle = isNavy ? '#D7CFC0' : '#4E4A42';
     ctx.font = '34px Hahmlet, Georgia, serif';
-    ctx.fillText('〈' + (cardWork.title || '') + '〉 · ' + (cardWork.author || '장동준'), 120, H - 205);
-    ctx.fillStyle = isNavy ? '#E2C58A' : '#8A6F3C';
+    ctx.fillText('〈' + (cardWork.title || '') + '〉 · ' + (cardWork.author || '장동준'), 120, H - 205, W - 240);
+    ctx.fillStyle = gold;
     ctx.font = 'bold 24px Pretendard, sans-serif';
     ctx.fillText("JUN'S LIBRARY · 준의 서재", 120, H - 150);
     try { saveLink.href = canvas.toDataURL('image/png'); } catch (_) {}
@@ -3262,26 +3365,54 @@ function openQuoteCardModal(work, overrideText) {
     });
   });
   const hlItems = bg.querySelectorAll('[data-qhl-i]');
+  const refreshSelectionUI = (rewriteText) => {
+    if (rewriteText) {
+      ta.value = buildText() || fallbackText;
+      autoGrow();
+    }
+    if (selCountEl) selCountEl.textContent = `(${selectedKeys.length}/${MAX_Q})`;
+    hlItems.forEach((b, i) => {
+      const h = allHls[i];
+      const on = h ? selectedKeys.indexOf(hlKey(h)) !== -1 : false;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    const titles = [];
+    allHls.filter(h => selectedKeys.indexOf(hlKey(h)) !== -1).forEach(h => {
+      const w = h.workId === work.id ? work : (getAllWorks().find(x => x.id === h.workId) || { title: h.title || work.title });
+      const t = String(w.title || '').trim();
+      if (t && titles.indexOf(t) === -1) titles.push(t);
+    });
+    cardWork = { title: titles.join(' · ') || work.title || '', author: work.author || '장동준' };
+    drawCard();
+  };
   hlItems.forEach(btn => {
     btn.addEventListener('click', () => {
       const h = allHls[Number(btn.dataset.qhlI)];
       if (!h) return;
-      ta.value = h.text || '';
-      if (h.workId !== work.id) {
-        cardWork = getAllWorks().find(w => w.id === h.workId) || { title: h.title || work.title, author: work.author };
+      const key = hlKey(h);
+      const pos = selectedKeys.indexOf(key);
+      if (pos === -1) {
+        if (selectedKeys.length >= MAX_Q) {
+          showToast('최대 3문장까지 고를 수 있어요');
+          return;
+        }
+        selectedKeys.push(key);
+        // 본문 읽기 순서(리스트 순서)대로 정렬
+        selectedKeys.sort((a, b) => allHls.findIndex(x => hlKey(x) === a) - allHls.findIndex(x => hlKey(x) === b));
       } else {
-        cardWork = work;
+        if (selectedKeys.length <= 1) {
+          showToast('최소 1문장은 남겨 주세요');
+          return;
+        }
+        selectedKeys.splice(pos, 1);
       }
-      hlItems.forEach(b => {
-        const on = b === btn;
-        b.classList.toggle('active', on);
-        b.setAttribute('aria-selected', on ? 'true' : 'false');
-      });
-      drawCard();
+      refreshSelectionUI(true);
     });
   });
-  ta.addEventListener('input', drawCard);
-  drawCard();
+  ta.addEventListener('input', () => { autoGrow(); drawCard(); });
+  autoGrow();
+  refreshSelectionUI(false);
 }
 function formatYear(val) {
   const m = String(val || '').match(/(\d{4})/);
