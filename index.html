@@ -3286,16 +3286,32 @@ function openQuoteCardModal(work, overrideText) {
     const BOX_H = BOX_BOTTOM - BOX_TOP;
     const SIZES = [56, 52, 49, 46, 43, 40, 37, 34, 32, 30, 28, 26];
 
+    const pushWideWord = (word, out) => {
+      let part = '';
+      for (const ch of word) {
+        if (part && ctx.measureText(part + ch).width > BOX_W) { out.push(part); part = ch; }
+        else part += ch;
+      }
+      return part;
+    };
     const wrapPara = (lines, size) => {
       ctx.font = `${size}px Hahmlet, Georgia, serif`;
       const out = [];
       lines.forEach(rl => {
+        if (!rl) { out.push(''); return; }
         let cur = '';
-        for (const ch of rl) {
-          if (cur && ctx.measureText(cur + ch).width > BOX_W) { out.push(cur); cur = ch; }
-          else cur += ch;
-        }
-        out.push(cur);
+        rl.split(/\s+/).filter(Boolean).forEach(word => {
+          const cand = cur ? cur + ' ' + word : word;
+          if (cur && ctx.measureText(cand).width > BOX_W) {
+            out.push(cur);
+            cur = ctx.measureText(word).width > BOX_W ? pushWideWord(word, out) : word;
+          } else if (!cur && ctx.measureText(word).width > BOX_W) {
+            cur = pushWideWord(word, out);
+          } else {
+            cur = cand;
+          }
+        });
+        if (cur) out.push(cur);
       });
       return out;
     };
