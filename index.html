@@ -1539,6 +1539,89 @@ body {
   cursor: pointer;
   border: none;
 }
+/* 문장 카드 저장 미리보기(인앱 브라우저 폴백) */
+.quote-preview-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: rgba(12, 12, 14, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 14px calc(16px + env(safe-area-inset-bottom));
+}
+.quote-preview {
+  width: 100%;
+  max-width: 390px;
+  max-height: 94vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #F6F4EF;
+  border: 1.5px solid #141414;
+  padding: 16px 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.quote-preview-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.quote-preview-head h3 {
+  margin: 0;
+  font-family: 'Hahmlet', Georgia, serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #141414;
+}
+.quote-preview-guide {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #2c2a26;
+  text-align: center;
+  word-break: keep-all;
+}
+.quote-preview-guide b { color: #141414; font-weight: 800; }
+.quote-preview-img-wrap {
+  border: 1px solid rgba(20, 20, 20, 0.16);
+  background: #fff;
+  display: flex;
+  justify-content: center;
+  overflow: hidden;
+}
+.quote-preview-img-wrap img {
+  display: block;
+  width: 100%;
+  max-height: 56vh;
+  object-fit: contain;
+  -webkit-touch-callout: default;
+  -webkit-user-select: auto;
+  user-select: auto;
+  pointer-events: auto;
+}
+.quote-preview-retry {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #141414;
+  background: #141414;
+  color: #F6F4EF;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.quote-preview-retry:active { opacity: 0.85; }
+.quote-preview-note {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #6B5A3A;
+  text-align: center;
+  word-break: keep-all;
+}
+.quote-preview-note:empty { display: none; }
 .tap-quote-hint-row {
   display: flex;
   align-items: center;
@@ -2363,9 +2446,12 @@ main.page-shell.theme-dark .hl-sent.selected {
   padding: 10px 18px;
   opacity: 0;
   pointer-events: none;
-  z-index: 90;
+  z-index: 200;
+  max-width: min(360px, calc(100vw - 32px));
   transition: opacity 200ms ease, transform 200ms ease;
-  white-space: nowrap;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.45;
 }
 .btn-danger-ghost {
   background: transparent;
@@ -3248,13 +3334,13 @@ function openQuoteCardModal(work, overrideText) {
         </div>` : `<div class="quote-hl-empty">아직 밑줄 친 문장이 없어요. 본문에서 문장을 두 번 톡 누르면 저장되고, 여기에서 골라 카드로 만들 수 있어요.</div>`}
       </div>
       <textarea class="quote-textarea" id="qText">${escapeHtml(initialText)}</textarea>
-      <a class="quote-save-link" id="qSaveLink" download="jun-quote.png">이미지 카드로 저장</a>
+      <button type="button" class="quote-save-link" id="qSaveBtn">이미지 카드로 저장</button>
     </div>
   `;
   document.body.appendChild(bg);
   const canvas = bg.querySelector('#qCanvas');
   const ta = bg.querySelector('#qText');
-  const saveLink = bg.querySelector('#qSaveLink');
+  const saveBtn = bg.querySelector('#qSaveBtn');
   const selCountEl = bg.querySelector('#qHlSelCount');
   const autoGrow = () => {
     ta.style.height = 'auto';
@@ -3369,8 +3455,141 @@ function openQuoteCardModal(work, overrideText) {
     ctx.fillStyle = gold;
     ctx.font = 'bold 24px Pretendard, sans-serif';
     ctx.fillText("JUN'S LIBRARY · 준의 서재", 120, H - 150);
-    try { saveLink.href = canvas.toDataURL('image/png'); } catch (_) {}
   }
+  const isMobileUA = () => {
+    const ua = navigator.userAgent || '';
+    if (/iPhone|iPad|iPod|Android/i.test(ua)) return true;
+    return /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+  };
+  const isInAppBrowser = () => {
+    const ua = navigator.userAgent || '';
+    if (/KAKAOTALK|NAVER|DaumApps|FBAN|FBAV|Instagram|Line\/|Pickle|; wv\)|WebView/i.test(ua)) return true;
+    if (/iPhone|iPad|iPod/.test(ua) && !/Safari\//.test(ua)) return true;
+    return false;
+  };
+  const dataUrlToBlob = (dataUrl) => {
+    const parts = String(dataUrl || '').split(',');
+    if (parts.length < 2) return null;
+    const mime = (parts[0].match(/data:([^;]+)/) || [])[1] || 'image/png';
+    const bin = atob(parts[1]);
+    const len = bin.length;
+    const bytes = new Uint8Array(len);
+    for (let i = 0; i < len; i++) bytes[i] = bin.charCodeAt(i);
+    return new Blob([bytes], { type: mime });
+  };
+  const triggerPngDownload = (dataUrl) => {
+    try {
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = 'jun-quote.png';
+      a.rel = 'noopener';
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { document.body.removeChild(a); } catch (_) {} }, 1500);
+      return true;
+    } catch (_) { return false; }
+  };
+  const showQuotePreview = (dataUrl) => {
+    const old = document.getElementById('quotePreviewBg');
+    if (old) old.remove();
+    const pv = document.createElement('div');
+    pv.id = 'quotePreviewBg';
+    pv.className = 'quote-preview-bg';
+    pv.innerHTML = `
+      <div class="quote-preview" role="dialog" aria-label="이미지 카드 저장">
+        <div class="quote-preview-head">
+          <h3>이미지 카드 저장</h3>
+          <button type="button" class="back-btn" id="qPreviewClose">닫기</button>
+        </div>
+        <p class="quote-preview-guide">이미지를 <b>길게 눌러</b> <b>'사진에 저장'</b>을 선택하세요</p>
+        <div class="quote-preview-img-wrap">
+          <img id="qPreviewImg" src="${dataUrl}" alt="문장 인용 카드 이미지">
+        </div>
+        <button type="button" class="quote-preview-retry" id="qPreviewRetry">다운로드 다시 시도</button>
+        <p class="quote-preview-note" id="qPreviewNote"></p>
+      </div>`;
+    document.body.appendChild(pv);
+    const close = () => pv.remove();
+    pv.querySelector('#qPreviewClose').addEventListener('click', close);
+    pv.addEventListener('click', (e) => { if (e.target === pv) close(); });
+    pv.querySelector('#qPreviewRetry').addEventListener('click', () => {
+      const note = pv.querySelector('#qPreviewNote');
+      const ok = triggerPngDownload(dataUrl);
+      if (isInAppBrowser()) {
+        const msg = "이 브라우저에서는 다운로드가 막힐 수 있어요. 위 이미지를 길게 눌러 '사진에 저장'을 눌러 주세요.";
+        if (note) note.textContent = msg;
+        showToast('다운로드를 시도했어요. 안 되면 이미지를 길게 눌러 저장해 주세요');
+      } else if (ok) {
+        const msg = "다운로드를 시도했어요. 사진 앱에 보이지 않으면 위 이미지를 길게 눌러 '사진에 저장'을 눌러 주세요.";
+        if (note) note.textContent = msg;
+        showToast('다운로드를 시도했어요. 안 되면 이미지를 길게 눌러 저장해 주세요');
+      } else {
+        const msg = "다운로드를 시작하지 못했어요. 위 이미지를 길게 눌러 '사진에 저장'을 눌러 주세요.";
+        if (note) note.textContent = msg;
+      }
+    });
+  };
+  const saveQuoteCard = () => {
+    let dataUrl = '';
+    try { dataUrl = canvas.toDataURL('image/png'); } catch (_) {}
+    if (!dataUrl) { showToast('이미지를 만들지 못했어요. 다시 시도해 주세요'); return; }
+    // 1순위: PC 데스크톱 — 저장 폴더 선택 창(File System Access API) 우선, 미지원 브라우저는 <a download>
+    if (!isMobileUA()) {
+      if (typeof window.showSaveFilePicker === 'function') {
+        let desktopBlob = null;
+        try { desktopBlob = dataUrlToBlob(dataUrl); } catch (_) {}
+        if (desktopBlob) {
+          try {
+            const picker = window.showSaveFilePicker({
+              suggestedName: 'jun-quote.png',
+              types: [{ description: 'PNG Image', accept: { 'image/png': ['.png'] } }]
+            });
+            if (picker && typeof picker.then === 'function') {
+              picker.then((handle) => handle.createWritable())
+                .then((writable) => writable.write(desktopBlob).then(() => writable.close()))
+                .then(() => { showToast('갤러리에 저장되었습니다.'); })
+                .catch((err) => {
+                  if (err && err.name === 'AbortError') return;
+                  if (triggerPngDownload(dataUrl)) showToast('갤러리에 저장되었습니다.');
+                  else showQuotePreview(dataUrl);
+                });
+              return;
+            }
+          } catch (_) {}
+        }
+      }
+      if (triggerPngDownload(dataUrl)) { showToast('갤러리에 저장되었습니다.'); return; }
+      showQuotePreview(dataUrl);
+      return;
+    }
+    // 2순위: 모바일 Web Share API(파일 공유) — 공유 시트에서 '이미지 저장' 후 resolve되면 완료 안내
+    let file = null;
+    try {
+      const blob = dataUrlToBlob(dataUrl);
+      if (blob) file = new File([blob], 'jun-quote.png', { type: 'image/png' });
+    } catch (_) {}
+    if (file && navigator.share && typeof navigator.canShare === 'function') {
+      let canShareFile = false;
+      try { canShareFile = navigator.canShare({ files: [file] }); } catch (_) { canShareFile = false; }
+      if (canShareFile) {
+        try {
+          const p = navigator.share({ files: [file], title: '준의 서재 · 문장 인용 카드' });
+          if (p && typeof p.then === 'function') {
+            p.then(() => { showToast('갤러리에 저장되었습니다.'); })
+             .catch((err) => {
+               if (err && err.name === 'AbortError') return;
+               showQuotePreview(dataUrl);
+             });
+          }
+          return;
+        } catch (_) {}
+      }
+    }
+    // 3순위: 인앱 브라우저 등 폴백 — 길게 눌러 저장하는 미리보기 시트
+    showQuotePreview(dataUrl);
+  };
+  saveBtn.addEventListener('click', saveQuoteCard);
   bg.querySelector('#qCloseBtn').addEventListener('click', () => bg.remove());
   bg.addEventListener('click', (e) => { if (e.target === bg) bg.remove(); });
   bg.querySelectorAll('[data-qtheme]').forEach(btn => {
