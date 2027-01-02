@@ -3182,7 +3182,9 @@ let db = {
   recentComments: [],
   wishes: [],
   customWorks: [],
-  workOverrides: {}
+  workOverrides: {},
+  hiddenPhotos: [],
+  deletedWorks: []
 };
 
 function applyServerData(data) {
@@ -3194,6 +3196,8 @@ function applyServerData(data) {
   if (Array.isArray(data.wishes)) db.wishes = data.wishes;
   if (Array.isArray(data.customWorks)) db.customWorks = data.customWorks;
   if (data.workOverrides && typeof data.workOverrides === 'object') db.workOverrides = data.workOverrides;
+  if (Array.isArray(data.hiddenPhotos)) db.hiddenPhotos = data.hiddenPhotos;
+  if (Array.isArray(data.deletedWorks)) db.deletedWorks = data.deletedWorks.map(d => (typeof d === 'string' ? d : (d && d.id) || '')).filter(Boolean);
 }
 
 function guestbookReadyNoteHtml(message) {
@@ -3669,6 +3673,7 @@ function isBaseWork(id) {
 }
 function getAllWorks() {
   const ovMap = db.workOverrides || {};
+  const deletedIds = Array.isArray(db.deletedWorks) ? db.deletedWorks : [];
   const mergedBase = BASE_WORKS.map(w => {
     const ov = ovMap[w.id];
     if (!ov) return w;
@@ -3684,7 +3689,44 @@ function getAllWorks() {
       sourceUrl: w.sourceUrl
     };
   });
-  return [...(db.customWorks || []), ...mergedBase];
+  return sortWorksByLatest([...(db.customWorks || []).filter(w => !deletedIds.includes(w.id)), ...mergedBase]);
+}
+
+/* Newest first: date (YYYY[.MM[.DD]]) > created/updated time > original order */
+function workDateKey(w) {
+  const nums = String((w && w.date) || '').match(/\d+/g) || [];
+  const y = Number(nums[0]) || 0;
+  const m = Number(nums[1]) || 0;
+  const d = Number(nums[2]) || 0;
+  return y * 10000 + m * 100 + d;
+}
+function workCreatedKey(w) {
+  return Number((w && (w.created || w.updated)) || 0);
+}
+function sortWorksByLatest(list) {
+  return list.map((w, i) => ({ w, i })).sort((A, B) => {
+    const d = workDateKey(B.w) - workDateKey(A.w);
+    if (d !== 0) return d;
+    const c = workCreatedKey(B.w) - workCreatedKey(A.w);
+    if (c !== 0) return c;
+    return A.i - B.i;
+  }).map(x => x.w);
+}
+function sortWorksByBest(list, getLikesFn) {
+  return list.map((w, i) => ({ w, i })).sort((A, B) => {
+    const la = getLikesFn(A.w.id);
+    const lb = getLikesFn(B.w.id);
+    if (lb !== la) return lb - la;
+    const d = workDateKey(B.w) - workDateKey(A.w);
+    if (d !== 0) return d;
+    const c = workCreatedKey(B.w) - workCreatedKey(A.w);
+    if (c !== 0) return c;
+    return A.i - B.i;
+  }).map(x => x.w);
+}
+function visibleAwardPhotos() {
+  const hidden = Array.isArray(db.hiddenPhotos) ? db.hiddenPhotos : [];
+  return AWARD_PHOTOS.filter(p => !hidden.includes(p.src));
 }
 function getWorkTitle(workId) {
   const w = getAllWorks().find(x => x.id === workId);
@@ -4383,7 +4425,7 @@ function render() {
         badge: 'NEW',
         isGb: false,
         isNew: true,
-        html: `<strong>〈${escapeHtml(latestWork.title)}〉</strong> · ${GENRE_META[bestWork.genre].label} · ${escapeHtml(formatYear(latestWork.date))}`,
+        html: `<strong>〈${escapeHtml(latestWork.title)}〉</strong> · ${GENRE_META[latestWork.genre].label} · ${escapeHtml(formatYear(latestWork.date))}`,
         onClick: () => go('reader', { workId: latestWork.id })
       });
     }
@@ -4489,6 +4531,22 @@ function render() {
             </button>
           </div>
         </div>
+
+        <section class="recent-box" aria-label="최근 올린 글">
+          <div class="ed-block-head">
+            <h3 class="ed-block-title">NEW · 최근 올린 글</h3>
+            <span class="ed-block-meta">최신 ${Math.min(3, works.length)}편</span>
+          </div>
+          ${works.slice(0, 3).map(w => `
+            <button type="button" class="recent-item" data-open-work="${escapeHtml(w.id)}">
+              <div class="recent-item-top">
+                <span>${escapeHtml(w.tag || (GENRE_META[w.genre] || {}).label || '')} · ${escapeHtml(w.title)}</span>
+                <span style="color:var(--soft);font-weight:500;">${escapeHtml(w.date || '')}</span>
+              </div>
+              <div class="recent-item-text">${escapeHtml(w.excerpt || (w.body && w.body[0]) || '')}</div>
+            </button>
+          `).join('')}
+        </section>
 
         <section class="recent-box" aria-label="최근 댓글">
           <div class="ed-block-head">
@@ -4656,7 +4714,7 @@ function render() {
             <span style="font-size:11.5px;color:var(--soft);">눌러서 크게 보기</span>
           </div>
           <div class="gallery-list">
-            ${AWARD_PHOTOS.map((p, idx) => `
+            ${visibleAwardPhotos().map((p, idx) => `
               <button type="button" class="gallery-card" data-zoom="${idx}">
                 <img src="${p.src}" alt="${escapeHtml(p.cap)}">
                 <div class="gallery-cap">
@@ -4664,7 +4722,7 @@ function render() {
                   <span class="zoom-hint">크게 보기</span>
                 </div>
               </button>
-            `).join('')}
+            `).join('') || `<div class="gb-empty">표시 중인 시상식 사진이 없어요.</div>`}
           </div>
           <div style="height:18px;"></div>
           <article class="lit-doc-card">
@@ -4739,7 +4797,7 @@ function render() {
     }
     root.querySelectorAll('[data-zoom]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const p = AWARD_PHOTOS[Number(btn.dataset.zoom)];
+        const p = visibleAwardPhotos()[Number(btn.dataset.zoom)];
         if (!p) return;
         document.getElementById('lbImg').src = p.src;
         document.getElementById('lbImg').alt = p.cap;
@@ -4772,7 +4830,7 @@ function render() {
         </section>
 
         <div class="gallery-list">
-          ${AWARD_PHOTOS.map((p, idx) => `
+          ${visibleAwardPhotos().map((p, idx) => `
             <button type="button" class="gallery-card" data-zoom="${idx}">
               <img src="${p.src}" alt="${escapeHtml(p.cap)}">
               <div class="gallery-cap">
@@ -4780,7 +4838,7 @@ function render() {
                 <span class="zoom-hint">크게 보기</span>
               </div>
             </button>
-          `).join('')}
+          `).join('') || `<div class="gb-empty">표시 중인 시상식 사진이 없어요.</div>`}
         </div>
       </main>
     `;
@@ -4789,7 +4847,7 @@ function render() {
     root.querySelector('#goGbFromAward').addEventListener('click', () => go('guestbook'));
     root.querySelectorAll('[data-zoom]').forEach(btn => {
       btn.addEventListener('click', () => {
-        const p = AWARD_PHOTOS[Number(btn.dataset.zoom)];
+        const p = visibleAwardPhotos()[Number(btn.dataset.zoom)];
         if (!p) return;
         document.getElementById('lbImg').src = p.src;
         document.getElementById('lbImg').alt = p.cap;
@@ -4808,22 +4866,9 @@ function render() {
     const layout = state.listLayout === 'grid' ? 'grid' : 'list';
     const useGrid = isLit && layout === 'grid';
     const rawList = works.filter(w => w.genre === state.genre);
-    const getYearNum = (w) => {
-      const m = String(formatYear(w.date) || '').match(/(\d{4})/);
-      return m ? Number(m[1]) : 0;
-    };
-    const list = isLit ? rawList.slice().sort((a, b) => {
-      const la = getLikes(a.id);
-      const lb = getLikes(b.id);
-      const ya = getYearNum(a);
-      const yb = getYearNum(b);
-      if (sortMode === 'best') {
-        if (lb !== la) return lb - la;
-        return yb - ya;
-      }
-      if (yb !== ya) return yb - ya;
-      return lb - la;
-    }) : rawList;
+    const list = sortMode === 'best'
+      ? sortWorksByBest(rawList, getLikes)
+      : sortWorksByLatest(rawList);
     root.innerHTML = `
       <main class="page-shell">
         <header class="top-bar">
