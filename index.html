@@ -3692,7 +3692,7 @@ function getAllWorks() {
   return sortWorksByLatest([...(db.customWorks || []).filter(w => !deletedIds.includes(w.id)), ...mergedBase]);
 }
 
-/* Newest first: date (YYYY[.MM[.DD]]) > created/updated time > original order */
+/* Newest first: posting time (created/updated) > date (missing month/day = start of that period) > original order */
 function workDateKey(w) {
   const nums = String((w && w.date) || '').match(/\d+/g) || [];
   const y = Number(nums[0]) || 0;
@@ -3703,12 +3703,21 @@ function workDateKey(w) {
 function workCreatedKey(w) {
   return Number((w && (w.created || w.updated)) || 0);
 }
+function workSortTime(w) {
+  const created = workCreatedKey(w);
+  if (created > 0) return created;
+  const nums = String((w && w.date) || '').match(/\d+/g) || [];
+  const y = Number(nums[0]) || 0;
+  const m = Number(nums[1]) || 1;
+  const d = Number(nums[2]) || 1;
+  return Date.UTC(y, m - 1, d);
+}
 function sortWorksByLatest(list) {
   return list.map((w, i) => ({ w, i })).sort((A, B) => {
+    const t = workSortTime(B.w) - workSortTime(A.w);
+    if (t !== 0) return t;
     const d = workDateKey(B.w) - workDateKey(A.w);
     if (d !== 0) return d;
-    const c = workCreatedKey(B.w) - workCreatedKey(A.w);
-    if (c !== 0) return c;
     return A.i - B.i;
   }).map(x => x.w);
 }
@@ -3717,10 +3726,10 @@ function sortWorksByBest(list, getLikesFn) {
     const la = getLikesFn(A.w.id);
     const lb = getLikesFn(B.w.id);
     if (lb !== la) return lb - la;
+    const t = workSortTime(B.w) - workSortTime(A.w);
+    if (t !== 0) return t;
     const d = workDateKey(B.w) - workDateKey(A.w);
     if (d !== 0) return d;
-    const c = workCreatedKey(B.w) - workCreatedKey(A.w);
-    if (c !== 0) return c;
     return A.i - B.i;
   }).map(x => x.w);
 }
