@@ -2480,16 +2480,119 @@ main.page-shell.theme-dark .hl-sent.selected {
   border-radius: 999px;
   border: 1px solid var(--line-strong);
   background: transparent;
-  color: var(--ink-soft);
+  color: var(--ink);
+  font-family: inherit;
   font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 .edit-work-btn:active {
   background: var(--ink);
-  color: var(--bg);
+  color: var(--paper);
 }
+.edit-work-btn.danger {
+  color: #9e3223;
+  border-color: rgba(158, 50, 35, 0.45);
+}
+.edit-work-btn.danger:active {
+  background: #9e3223;
+  border-color: #9e3223;
+  color: #ffffff;
+}
+.edit-work-btn.danger.confirm {
+  background: #9e3223;
+  border-color: #9e3223;
+  color: #ffffff;
+}
+.edit-work-btn:disabled { opacity: 0.6; cursor: default; }
+main.page-shell.theme-dark .edit-work-btn { color: #ECE8E0; border-color: rgba(236, 232, 224, 0.6); }
+main.page-shell.theme-dark .edit-work-btn.danger { color: #E9A99E; border-color: rgba(233, 169, 158, 0.55); }
+main.page-shell.theme-dark .edit-work-btn.danger.confirm { background: #9e3223; border-color: #9e3223; color: #ffffff; }
 .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ---------- Writer-only edit gate (bottom of 작가 소개) ---------- */
+.writer-gate {
+  margin-top: 4px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.writer-gate-label {
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--soft);
+}
+.writer-gate-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.writer-gate-row.unlocked { justify-content: space-between; }
+.writer-pin-input {
+  width: 132px;
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 0;
+  background: var(--surface);
+  color: var(--ink);
+  font-family: 'Pretendard', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.35em;
+  text-align: center;
+}
+.writer-pin-input::placeholder {
+  color: var(--soft);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  opacity: 1;
+}
+.writer-pin-input:focus { outline: 2px solid var(--accent); outline-offset: -2px; }
+.writer-pin-btn {
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #233040;
+  background: #233040;
+  color: #F6F4EF;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+}
+.writer-pin-btn.ghost {
+  background: transparent;
+  color: #233040;
+  border-color: rgba(35, 48, 64, 0.75);
+}
+.writer-pin-btn:active { opacity: 0.72; }
+.writer-pin-btn:disabled { opacity: 0.6; cursor: default; }
+.writer-gate-note {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--soft);
+  word-break: keep-all;
+}
+.writer-gate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.writer-gate-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4D627A;
+  display: inline-block;
+}
 
 #staticLinksPool { display: none; }
 
@@ -2872,6 +2975,38 @@ main.page-shell.theme-dark .np-next-card { border: 1px solid rgba(216, 196, 143,
   </button>
 </nav>
 
+<div class="sheet-backdrop" id="addSheet" aria-hidden="true">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetHeading">
+    <h2 id="sheetHeading">새 글 올리기</h2>
+    <label>갈래
+      <select id="fGenre">
+        <option value="poem">시</option>
+        <option value="novel" selected>수필</option>
+        <option value="article">기사</option>
+      </select>
+    </label>
+    <label>제목
+      <input id="fTitle" type="text" placeholder="작품 제목을 입력해 주세요" maxlength="120">
+    </label>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+      <label>글쓴이
+        <input id="fAuthor" type="text" value="장동준" maxlength="30">
+      </label>
+      <label>날짜
+        <input id="fDate" type="text" placeholder="2027.01" maxlength="20">
+      </label>
+    </div>
+    <label>본문 (문단은 빈 줄로 구분)
+      <textarea id="fBody" placeholder="여기에 본문을 입력해 주세요"></textarea>
+    </label>
+    <div class="btn-row" id="sheetActions">
+      <button type="button" class="btn-danger-ghost" id="deleteWorkBtn" style="display:none;">삭제</button>
+      <button type="button" class="btn-ghost" id="closeAdd">닫기</button>
+      <button type="button" class="btn-solid" id="saveAdd">등록하기</button>
+    </div>
+  </div>
+</div>
+
 <div class="lightbox" id="lightbox">
   <button type="button" class="lb-close" id="lbClose" aria-label="닫기">×</button>
   <img id="lbImg" src="" alt="">
@@ -3186,6 +3321,18 @@ let db = {
   hiddenPhotos: [],
   deletedWorks: []
 };
+
+/* ============================================================
+   Writer edit mode (작가님 전용) — code 4자리
+   - Opening the mode is verified by the Google Apps Script server (verify_pin),
+     so the code itself is NOT written in this public page.
+   - Once verified, the code is remembered in this browser's localStorage
+     (jun_editor_pin) and shown as `잠그기` to forget it.
+   - Normal visitors have editor.unlocked === false, so no edit/delete button renders.
+   ============================================================ */
+const EDITOR_PIN_KEY = 'jun_editor_pin';
+const EDITOR_UNSUPPORTED_MSG = '구글 시트 스크립트 재배포 후 웹 편집이 저장돼요';
+let editor = { pin: '', unlocked: false };
 
 function applyServerData(data) {
   if (!data || typeof data !== 'object') return;
@@ -4541,6 +4688,8 @@ function render() {
           </div>
         </div>
 
+        ${editor.unlocked ? `<button type="button" class="ed-add-btn" id="openAddBtn">+ 새 글 서재에 올리기</button>` : ''}
+
         <section class="recent-box" aria-label="최근 올린 글">
           <div class="ed-block-head">
             <h3 class="ed-block-title">NEW · 최근 올린 글</h3>
@@ -4585,6 +4734,8 @@ function render() {
     root.querySelector('#sideAuthorBtn').addEventListener('click', () => go('author'));
     root.querySelector('#idxAwardBtn').addEventListener('click', () => go('guestbook'));
     root.querySelector('#idxAuthorBtn').addEventListener('click', () => go('author'));
+    const coverAddBtn = root.querySelector('#openAddBtn');
+    if (coverAddBtn) coverAddBtn.addEventListener('click', openEditorSheet);
     return;
   }
 
@@ -4780,6 +4931,7 @@ function render() {
             </div>
           </article>
         `}
+        ${writerGateHtml()}
       </main>
     `;
     syncBottomNav();
@@ -4815,6 +4967,7 @@ function render() {
       });
     });
     bindWishForm(root, 'authorWishForm', 'awName', 'awText', 'awSubmit');
+    bindWriterGate(root);
     return;
   }
 
@@ -4882,6 +5035,7 @@ function render() {
       <main class="page-shell">
         <header class="top-bar">
           <button type="button" class="back-btn" id="toCover">← 홈</button>
+          ${editor.unlocked ? `<button type="button" class="pill-btn solid" id="openAddBtn">+ 글 등록</button>` : ''}
         </header>
 
         ${isLit ? `
@@ -4912,6 +5066,7 @@ function render() {
         ${list.length === 0 ? `
           <div class="empty-box">
             <div>${escapeHtml(meta.empty).replace(/\n/g, '<br>')}</div>
+            ${editor.unlocked ? `<button type="button" class="pill-btn solid" id="openAddEmpty" style="min-height:44px;padding:0 20px;">첫 작품 올리기</button>` : ''}
           </div>
         ` : `
           ${useGrid ? `
@@ -4957,6 +5112,10 @@ function render() {
     root.querySelectorAll('[data-layout]').forEach(btn => btn.addEventListener('click', () => { state.listLayout = setListLayout(btn.dataset.layout); render(); }));
     const hlListBtn = root.querySelector('#openHighlightsListBtn');
     if (hlListBtn) hlListBtn.addEventListener('click', openHighlightsModal);
+    const listAddBtn = root.querySelector('#openAddBtn');
+    if (listAddBtn) listAddBtn.addEventListener('click', openEditorSheet);
+    const listAddEmpty = root.querySelector('#openAddEmpty');
+    if (listAddEmpty) listAddEmpty.addEventListener('click', openEditorSheet);
     root.querySelectorAll('[data-open-work]').forEach(btn => btn.addEventListener('click', () => go('reader', { workId: btn.dataset.openWork })));
     return;
   }
@@ -5001,6 +5160,9 @@ function render() {
           ${work.genre !== 'article' ? `<button type="button" class="quote-open-btn" id="openQuoteCardBtn"><svg class="quote-card-ico" viewBox="0 0 14 18" width="14" height="18" aria-hidden="true" focusable="false"><rect x="0.75" y="0.75" width="12.5" height="16.5" rx="2" fill="#0E1729" stroke="#C9A96E" stroke-width="1.5"/><line x1="3.6" y1="6.1" x2="10.4" y2="6.1" stroke="#E2C58A" stroke-width="1" stroke-linecap="round"/><line x1="3.6" y1="9" x2="10.4" y2="9" stroke="#E2C58A" stroke-width="1" stroke-linecap="round"/><line x1="3.6" y1="11.9" x2="7.8" y2="11.9" stroke="#E2C58A" stroke-width="1" stroke-linecap="round"/></svg>문장 카드 저장</button>` : ''}
           ${work.genre !== 'article' ? `<button type="button" class="hl-pill-btn" id="openHighlightsBtn" style="min-height:34px;">내 밑줄 <span class="hl-pill-count">${getHighlights().length}</span></button>` : ''}
           <button type="button" class="share-btn" id="shareWorkBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-7"/></svg>공유</button>
+          ${editor.unlocked ? `<button type="button" class="edit-work-btn" id="editWorkBtn" style="margin:0;">글 수정</button>` : ''}
+          ${editor.unlocked && !isBaseWork(work.id) ? `<button type="button" class="edit-work-btn danger" id="readerDeleteBtn" data-label="삭제" style="margin:0;">삭제</button>` : ''}
+          ${editor.unlocked && isBaseWork(work.id) && db.workOverrides && db.workOverrides[work.id] ? `<button type="button" class="edit-work-btn danger" id="readerDeleteBtn" data-label="원문 복원" style="margin:0;">원문 복원</button>` : ''}
         </div>
 
         ${(() => {
@@ -5195,6 +5357,40 @@ function render() {
   const shareWorkBtn = root.querySelector('#shareWorkBtn');
   if (shareWorkBtn) shareWorkBtn.addEventListener('click', () => shareWork(work));
 
+  const editWorkBtn = root.querySelector('#editWorkBtn');
+  if (editWorkBtn) editWorkBtn.addEventListener('click', () => openEditSheet(work));
+  const readerDeleteBtn = root.querySelector('#readerDeleteBtn');
+  if (readerDeleteBtn) {
+    const delLabel = readerDeleteBtn.dataset.label || '삭제';
+    const isRestore = isBaseWork(work.id);
+    let armed = false;
+    let armTimer = null;
+    readerDeleteBtn.addEventListener('click', async () => {
+      if (!armed) {
+        armed = true;
+        readerDeleteBtn.classList.add('confirm');
+        readerDeleteBtn.textContent = isRestore ? '한 번 더 누르면 복원' : '한 번 더 누르면 삭제';
+        clearTimeout(armTimer);
+        armTimer = setTimeout(() => {
+          armed = false;
+          readerDeleteBtn.classList.remove('confirm');
+          readerDeleteBtn.textContent = delLabel;
+        }, 4000);
+        return;
+      }
+      clearTimeout(armTimer);
+      readerDeleteBtn.disabled = true;
+      readerDeleteBtn.textContent = '처리 중...';
+      const ok = await editorDeleteWork(work.id, work.genre, isRestore);
+      if (!ok) {
+        readerDeleteBtn.disabled = false;
+        readerDeleteBtn.classList.remove('confirm');
+        readerDeleteBtn.textContent = delLabel;
+        armed = false;
+      }
+    });
+  }
+
   root.querySelector('#likeBtn').addEventListener('click', async () => {
     if (!GUESTBOOK_API_URL) {
       showToast('실시간 공감 저장소 연결 준비 중이에요!');
@@ -5274,7 +5470,340 @@ document.querySelectorAll('#bottomNav [data-nav]').forEach(btn => {
   });
 });
 
-/* Public web edition: work register/edit/delete sheet is intentionally omitted. */
+/* ============================================================
+   Writer edit mode: gate (작가 소개 맨 아래) · 글 등록/수정/삭제
+   - Everything is sent to the Google Apps Script /exec endpoint together with the
+     verified pin (work_save / work_delete). The server checks the pin (v4.1).
+   - Before the sheet script is redeployed, the server answers verify_pin with
+     `unknown_type`, so the gate stays closed and explains what to do.
+   ============================================================ */
+const GENRE_TAGS = { poem: '시', novel: '수필', article: '기사' };
+
+function editorDateNow() {
+  const k = new Date(Date.now() + 9 * 3600 * 1000);
+  return k.getUTCFullYear() + '.' + pad2(k.getUTCMonth() + 1);
+}
+
+function loadEditorState() {
+  try {
+    const saved = localStorage.getItem(EDITOR_PIN_KEY) || '';
+    if (/^\d{4}$/.test(saved)) { editor.pin = saved; editor.unlocked = true; }
+  } catch (_) {}
+}
+
+function lockEditorState() {
+  editor.pin = '';
+  editor.unlocked = false;
+  try { localStorage.removeItem(EDITOR_PIN_KEY); } catch (_) {}
+  if (document.getElementById('addSheet').classList.contains('open')) closeEditorSheet();
+}
+
+async function editorPostJson(payload) {
+  const res = await fetch(GUESTBOOK_API_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(payload)
+  });
+  let data = {};
+  try { data = (await res.json()) || {}; } catch (_) { data = {}; }
+  return { ok: !!res.ok, data: data };
+}
+
+/* 'ok' | 'bad' | 'unsupported' (old sheet script) | 'error' */
+async function verifyEditorPin(pin) {
+  if (!GUESTBOOK_API_URL) return 'error';
+  try {
+    const out = await editorPostJson({ type: 'verify_pin', action: 'verify_pin', pin: pin });
+    if (out.ok && out.data && out.data.ok === true) return 'ok';
+    const err = (out.data && out.data.error) || '';
+    if (err === 'bad_pin' || err === 'empty_pin') return 'bad';
+    if (err === 'unknown_type') return 'unsupported';
+    return 'error';
+  } catch (_) {
+    return 'error';
+  }
+}
+
+async function recheckStoredEditorPin() {
+  if (!editor.unlocked || !editor.pin) return;
+  const status = await verifyEditorPin(editor.pin);
+  if (status === 'bad') {
+    editor.pin = '';
+    editor.unlocked = false;
+    try { localStorage.removeItem(EDITOR_PIN_KEY); } catch (_) {}
+    showToast('편집 코드가 더 이상 유효하지 않아요. 다시 입력해 주세요');
+    render();
+  }
+  // 'ok' → keep unlocked. 'unsupported' / 'error' → keep the remembered state (server may be offline).
+}
+
+function writerGateHtml() {
+  if (editor.unlocked) {
+    return `
+      <section class="writer-gate" id="writerGate" aria-label="작가님 전용 편집 코드">
+        <div class="writer-gate-label">작가님 전용 (편집·삭제)</div>
+        <div class="writer-gate-row unlocked">
+          <span class="writer-gate-status"><span class="writer-gate-dot" aria-hidden="true"></span>편집 모드가 열려 있어요</span>
+          <button type="button" class="writer-pin-btn ghost" id="writerLockBtn">잠그기</button>
+        </div>
+      </section>
+    `;
+  }
+  return `
+    <section class="writer-gate" id="writerGate" aria-label="작가님 전용 편집 코드">
+      <div class="writer-gate-label">작가님 전용 (편집·삭제)</div>
+      <form class="writer-gate-row" id="writerGateForm" autocomplete="off">
+        <input class="writer-pin-input" id="writerPinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="4자리 코드" aria-label="작가님 전용 4자리 코드" autocomplete="off">
+        <button type="submit" class="writer-pin-btn" id="writerPinSubmit">열기</button>
+      </form>
+      <div class="writer-gate-note" id="writerGateNote">글 등록·수정·삭제는 작가님만 할 수 있어요.</div>
+    </section>
+  `;
+}
+
+function bindWriterGate(root) {
+  const form = root.querySelector('#writerGateForm');
+  if (form) {
+    const input = root.querySelector('#writerPinInput');
+    const btn = root.querySelector('#writerPinSubmit');
+    const note = root.querySelector('#writerGateNote');
+    if (input) {
+      input.addEventListener('input', () => {
+        const v = String(input.value || '').replace(/\D/g, '').slice(0, 4);
+        if (v !== input.value) input.value = v;
+      });
+    }
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const pin = String((input && input.value) || '').replace(/\D/g, '').slice(0, 4);
+      if (pin.length !== 4) {
+        if (note) note.textContent = '4자리 숫자를 모두 입력해 주세요.';
+        if (input) input.focus();
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '확인 중...';
+      const status = await verifyEditorPin(pin);
+      if (status === 'ok') {
+        editor.pin = pin;
+        editor.unlocked = true;
+        try { localStorage.setItem(EDITOR_PIN_KEY, pin); } catch (_) {}
+        showToast('편집 모드가 열렸어요');
+        render();
+        return;
+      }
+      btn.disabled = false;
+      btn.textContent = '열기';
+      if (status === 'bad') {
+        if (note) note.textContent = '코드가 맞지 않아요. 다시 확인해 주세요.';
+        if (input) { input.focus(); if (input.select) input.select(); }
+        showToast('코드가 맞지 않아요');
+      } else if (status === 'unsupported') {
+        if (note) note.textContent = EDITOR_UNSUPPORTED_MSG + '.';
+        showToast(EDITOR_UNSUPPORTED_MSG);
+      } else {
+        if (note) note.textContent = '지금은 확인할 수 없어요. 잠시 후 다시 시도해 주세요.';
+        showToast('확인하지 못했어요. 잠시 후 다시 시도해 주세요');
+      }
+    });
+  }
+  const lockBtn = root.querySelector('#writerLockBtn');
+  if (lockBtn) {
+    lockBtn.addEventListener('click', () => {
+      lockEditorState();
+      showToast('편집 모드를 잠갔어요');
+      render();
+    });
+  }
+}
+
+/* ---------- Edit sheet (글 등록 · 수정 · 삭제) ---------- */
+const addSheet = document.getElementById('addSheet');
+let _editingWorkId = null;
+let _deleteArmed = false;
+
+function resetSheetDeleteBtn() {
+  _deleteArmed = false;
+  const delBtn = document.getElementById('deleteWorkBtn');
+  if (!delBtn) return;
+  delBtn.classList.remove('confirm');
+  delBtn.disabled = false;
+  delBtn.textContent = '삭제';
+  if (_editingWorkId && !isBaseWork(_editingWorkId)) {
+    delBtn.style.display = '';
+  } else if (_editingWorkId && db.workOverrides && db.workOverrides[_editingWorkId]) {
+    delBtn.style.display = '';
+    delBtn.textContent = '원문 복원';
+  } else {
+    delBtn.style.display = 'none';
+  }
+}
+
+function openEditorSheet() {
+  if (!editor.unlocked) return;
+  _editingWorkId = null;
+  document.getElementById('sheetHeading').textContent = '새 글 올리기';
+  document.getElementById('saveAdd').textContent = '등록하기';
+  const gSel = document.getElementById('fGenre');
+  if (gSel && (state.genre === 'poem' || state.genre === 'novel' || state.genre === 'article')) {
+    gSel.value = state.genre;
+  }
+  document.getElementById('fTitle').value = '';
+  document.getElementById('fAuthor').value = '장동준';
+  document.getElementById('fDate').value = editorDateNow();
+  document.getElementById('fBody').value = '';
+  resetSheetDeleteBtn();
+  addSheet.classList.add('open');
+  addSheet.setAttribute('aria-hidden', 'false');
+}
+
+function openEditSheet(work) {
+  if (!editor.unlocked || !work) return;
+  _editingWorkId = work.id;
+  document.getElementById('sheetHeading').textContent = '글 수정하기';
+  document.getElementById('saveAdd').textContent = '수정 저장';
+  document.getElementById('fGenre').value = work.genre || 'novel';
+  document.getElementById('fTitle').value = work.title || '';
+  document.getElementById('fAuthor').value = work.author || '장동준';
+  document.getElementById('fDate').value = work.date || editorDateNow();
+  document.getElementById('fBody').value = Array.isArray(work.body) ? work.body.join('\n\n') : String(work.body || '');
+  resetSheetDeleteBtn();
+  addSheet.classList.add('open');
+  addSheet.setAttribute('aria-hidden', 'false');
+}
+
+function closeEditorSheet() {
+  _editingWorkId = null;
+  _deleteArmed = false;
+  addSheet.classList.remove('open');
+  addSheet.setAttribute('aria-hidden', 'true');
+}
+
+function buildWorkPayload(workId, genre, title, author, date, rawBody) {
+  const now = Date.now();
+  const paragraphs = String(rawBody || '').replace(/\r\n/g, '\n').split('\n\n').map(s => s.trim()).filter(Boolean);
+  const body = paragraphs.length ? paragraphs : [String(rawBody || '').trim()];
+  const excerpt = body[0].slice(0, 120);
+  const tag = GENRE_TAGS[genre] || '수필';
+  if (!workId) {
+    let n = 0;
+    let id = 'cw_' + now;
+    while (isBaseWork(id) || (db.customWorks || []).some(w => w.id === id)) { n += 1; id = 'cw_' + (now + n); }
+    return { id: id, kind: 'custom', genre: genre, tag: tag, title: title, author: author, date: date, excerpt: excerpt, body: body, created: now, updated: now };
+  }
+  if (isBaseWork(workId)) {
+    return { id: workId, kind: 'override', genre: genre, tag: tag, title: title, author: author, date: date, excerpt: excerpt, body: body, created: 0, updated: now };
+  }
+  const existing = (db.customWorks || []).find(w => w.id === workId) || {};
+  const created = Number(existing.created || existing.createdAt) || now;
+  return { id: workId, kind: 'custom', genre: genre, tag: tag, title: title, author: author, date: date, excerpt: excerpt, body: body, created: created, updated: now };
+}
+
+function applyLocalWorkSave(work) {
+  if (Array.isArray(db.deletedWorks)) db.deletedWorks = db.deletedWorks.filter(id => id !== work.id);
+  if (work.kind === 'override') {
+    db.workOverrides = db.workOverrides || {};
+    db.workOverrides[work.id] = {
+      id: work.id, genre: work.genre, tag: work.tag, title: work.title, author: work.author,
+      date: work.date, excerpt: work.excerpt, body: work.body, updated: work.updated, updatedAt: work.updated
+    };
+  } else {
+    const rest = (db.customWorks || []).filter(w => w.id !== work.id);
+    db.customWorks = [work].concat(rest);
+  }
+}
+
+function handleEditorError(data, verb) {
+  const err = (data && data.error) || '';
+  if (err === 'unauthorized') {
+    lockEditorState();
+    showToast('편집 권한이 확인되지 않았어요. 작가 소개 탭에서 코드를 다시 입력해 주세요');
+    render();
+    return;
+  }
+  if (err === 'unknown_type') { showToast(EDITOR_UNSUPPORTED_MSG); return; }
+  if (err === 'empty' || err === 'empty_pin') { showToast('제목과 본문을 확인해 주세요'); return; }
+  showToast(verb + '하지 못했어요. 잠시 후 다시 시도해 주세요.');
+}
+
+async function editorSaveWork() {
+  if (!editor.unlocked) { showToast('편집 코드를 먼저 입력해 주세요'); return; }
+  const genre = document.getElementById('fGenre').value;
+  const title = document.getElementById('fTitle').value.trim();
+  const author = document.getElementById('fAuthor').value.trim() || '장동준';
+  const date = document.getElementById('fDate').value.trim() || editorDateNow();
+  const rawBody = document.getElementById('fBody').value.trim();
+  if (!title || !rawBody) { showToast('제목과 본문을 입력해 주세요'); return; }
+  const btn = document.getElementById('saveAdd');
+  btn.disabled = true;
+  btn.textContent = '저장 중...';
+  const isEdit = !!_editingWorkId;
+  const work = buildWorkPayload(_editingWorkId, genre, title, author, date, rawBody);
+  try {
+    const out = await editorPostJson({ type: 'work_save', action: 'work_save', kind: work.kind, pin: editor.pin, work: work });
+    if (!out.ok || !out.data || out.data.ok !== true) {
+      handleEditorError(out.data, isEdit ? '수정' : '등록');
+      return;
+    }
+    applyLocalWorkSave(work);
+    closeEditorSheet();
+    document.getElementById('fTitle').value = '';
+    document.getElementById('fBody').value = '';
+    go('reader', { genre: work.genre, workId: work.id });
+    showToast(isEdit ? '글 수정을 저장했어요!' : '서재에 새 글을 올렸어요!');
+  } catch (_) {
+    showToast('저장하지 못했어요. 잠시 후 다시 시도해 주세요.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = _editingWorkId ? '수정 저장' : '등록하기';
+  }
+}
+
+async function editorDeleteWork(workId, genre, isRestore) {
+  if (!editor.unlocked) return false;
+  try {
+    const out = await editorPostJson({ type: 'work_delete', action: 'work_delete', workId: workId, deletedAt: Date.now(), pin: editor.pin });
+    if (!out.ok || !out.data || out.data.ok !== true) {
+      handleEditorError(out.data, isRestore ? '복원' : '삭제');
+      return false;
+    }
+    if (Array.isArray(db.deletedWorks) && db.deletedWorks.indexOf(workId) === -1) db.deletedWorks.push(workId);
+    db.customWorks = (db.customWorks || []).filter(w => w.id !== workId);
+    if (db.workOverrides && db.workOverrides[workId]) delete db.workOverrides[workId];
+    if (addSheet.classList.contains('open')) closeEditorSheet();
+    if (isRestore) {
+      showToast('원래 글로 복원했어요');
+      render();
+    } else {
+      showToast('글을 삭제했어요');
+      go('list', { genre: genre || 'novel' });
+    }
+    return true;
+  } catch (_) {
+    showToast((isRestore ? '복원' : '삭제') + '하지 못했어요. 잠시 후 다시 시도해 주세요.');
+    return false;
+  }
+}
+
+document.getElementById('closeAdd').addEventListener('click', closeEditorSheet);
+addSheet.addEventListener('click', (e) => { if (e.target === addSheet) closeEditorSheet(); });
+document.getElementById('deleteWorkBtn').addEventListener('click', async () => {
+  if (!_editingWorkId) return;
+  const delBtn = document.getElementById('deleteWorkBtn');
+  const isBase = isBaseWork(_editingWorkId);
+  if (!_deleteArmed) {
+    _deleteArmed = true;
+    delBtn.classList.add('confirm');
+    delBtn.textContent = isBase ? '한 번 더 누르면 복원' : '한 번 더 누르면 삭제';
+    return;
+  }
+  delBtn.disabled = true;
+  delBtn.textContent = '처리 중...';
+  const genre = document.getElementById('fGenre').value || 'novel';
+  const ok = await editorDeleteWork(_editingWorkId, genre, isBase);
+  if (!ok) resetSheetDeleteBtn();
+});
+document.getElementById('saveAdd').addEventListener('click', editorSaveWork);
 
 document.getElementById('lbClose').addEventListener('click', () => document.getElementById('lightbox').classList.remove('open'));
 document.getElementById('lightbox').addEventListener('click', (e) => {
@@ -5285,6 +5814,7 @@ document.getElementById('lightbox').addEventListener('click', (e) => {
 let _swX = 0, _swY = 0, _swActive = false, _swLockedH = false, _swLastDx = 0;
 document.addEventListener('touchstart', (e) => {
   if (document.getElementById('lightbox').classList.contains('open')) return;
+  if (document.getElementById('addSheet').classList.contains('open')) return;
   const qm = document.getElementById('quoteModal');
   if (qm && qm.classList.contains('open')) return;
   if (state.view === 'cover') return;
@@ -5346,7 +5876,9 @@ document.addEventListener('touchend', (e) => {
 }, { passive: true });
 
 recordViewTransition_(state.view || 'cover', { genre: state.genre, workId: state.workId });
+loadEditorState();
 loadInitialData();
+recheckStoredEditorPin();
 </script>
 </body>
 </html>
